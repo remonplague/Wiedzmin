@@ -9207,16 +9207,16 @@ var WG_CONFIG = {
   function rolls() {
     if (B.id !== "topic" && B.id !== "send") return;
     qa("li.post").forEach(function (li) {
-      if (li.getAttribute("data-wz-roll")) return;
-      li.setAttribute("data-wz-roll", "1");
       var pid = String(li.id || "").replace(/[^0-9]/g, ""),
         cell = q("tr.center > td.right table.color td", li) || q(".post .right .color td", li);
       if (!cell) return;
+      cell = li;
       var w = d.createTreeWalker(cell, NodeFilter.SHOW_TEXT),
         nodes = [],
         t;
       while ((t = w.nextNode())) if (/\[\s*tira\s/i.test(t.nodeValue)) nodes.push(t);
-      var k = 0;
+      if (!nodes.length) return;
+      var k = qa(".wz-roll", li).length;
       nodes.forEach(function (tn) {
         var s = tn.nodeValue,
           frag = d.createDocumentFragment(),

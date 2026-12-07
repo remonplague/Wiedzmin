@@ -4635,3 +4635,4 @@ html.wg-light .wz-job b, html.wg-light .wz-job i{color:color-mix(in srgb, var(--
 .wz-job::after{content:''; position:absolute; left:0; bottom:0; height:2px; width:calc(var(--p, 0) * 100%); background:var(--vc); transition:width 1s ease}
 .wz-job.is-zero{opacity:.62}
 @media (max-width:900px){.wz-cs-races{grid-template-columns:repeat(3, minmax(0,1fr))}.wz-cs-jobs{grid-template-columns:repeat(2, minmax(0,1fr))}}
+.wz-col>div, .wz-side>div, .wz-hall>div{margin:0!important; width:auto!important; max-width:none!important; align-self:stretch}
