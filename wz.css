@@ -1710,7 +1710,7 @@ html.wg-light .wg-topbar .al-theme .av-moon{display:none}
 @keyframes avDrift{to{transform:translate(330px, 96px)}}
 @media (prefers-reduced-motion: reduce){.av-hero .av-ship{animation:none}}
 .header a{position:absolute; z-index:2; top:0; left:0; right:0; height:84%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:0 24px; text-decoration:none!important}
-.header a::before{content:'Navarre \00B7  Basgiath'; font:500 11px/1 var(--f-text); letter-spacing:.5em; text-transform:uppercase; color:var(--hero-sub)}
+.header a::before{content:'Il Continente \00B7  Wiedzmin'; font:500 11px/1 var(--f-text); letter-spacing:.5em; text-transform:uppercase; color:var(--hero-sub)}
 .header a>span:not(.wg-tagline){display:block; font:400 64px/1 var(--f-display); letter-spacing:.14em; text-transform:uppercase; color:var(--hero-title); text-shadow:0 2px 0 rgba(var(--shade-rgb),.25)}
 .header a:hover>span:not(.wg-tagline){color:var(--hero-title)}
 .wg-tagline{display:inline-flex; align-items:center; gap:14px; font:500 11px/1.4 var(--f-text); letter-spacing:.32em; text-transform:uppercase; color:var(--hero-sub)}
@@ -3058,7 +3058,7 @@ html body .al-rail-btn svg{stroke-width:1.5}
 .container>.header{filter:none}
 .header{-webkit-filter:none}
 .container>.header a{z-index:2}
-.container>.header a::before{content:'Navarre \00B7  Basgiath'!important; font:400 10px/1 var(--f-mono)!important; letter-spacing:.24em!important; color:rgba(255,255,255,.62)!important}
+.container>.header a::before{content:'Il Continente \00B7  Wiedzmin'!important; font:400 10px/1 var(--f-mono)!important; letter-spacing:.24em!important; color:rgba(255,255,255,.62)!important}
 .container>.header a>span:not(.wg-tagline){font:500 40px/1 var(--f-display)!important; letter-spacing:.3em!important; padding-left:.3em; text-transform:uppercase!important; color:transparent!important; background:linear-gradient(180deg,#ffffff 0%,#ececee 38%,#9a9aa0 50%,#6e6e74 52%,#c9c9ce 72%,#ffffff 100%); -webkit-background-clip:text; background-clip:text; text-shadow:none!important; filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
 .container>.header .wg-tagline{display:inline-flex!important; font:500 10px/1.4 var(--f-title)!important; letter-spacing:.42em!important; color:rgba(255,255,255,.78)!important}
 .container>.header .wg-tagline::before, .container>.header .wg-tagline::after{background:var(--gold)!important; opacity:1!important}
@@ -3521,7 +3521,7 @@ html body .al-rail-btn::before{clip-path:none}
 .container>.header{filter:grayscale(.35)}
 .container>.header::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px; z-index:1; background:linear-gradient(90deg, transparent, var(--ember) 30%, var(--ember) 70%, transparent)!important; opacity:.6}
 .header .wg-hero-art{display:none}
-.container>.header a::before{content:'Navarre \00B7  Collegio di Guerra di Basgiath'!important; font:500 11px/1 var(--f-mono)!important; letter-spacing:.2em!important; color:rgba(243,238,230,.7)!important}
+.container>.header a::before{content:'Il Continente \00B7  GDR play by forum'!important; font:500 11px/1 var(--f-mono)!important; letter-spacing:.2em!important; color:rgba(243,238,230,.7)!important}
 .container>.header a>span:not(.wg-tagline){font:700 54px/1 var(--f-display)!important; letter-spacing:.01em!important; padding-left:0; text-transform:none!important; color:#f3eee6!important; background:none!important; -webkit-text-fill-color:#f3eee6!important; text-shadow:0 2px 26px rgba(0,0,0,.7), 0 0 50px rgba(var(--ember-rgb),.2)!important}
 .container>.header .wg-tagline{font:600 12px/1.4 var(--f-title)!important; letter-spacing:.42em!important; color:rgba(243,238,230,.8)!important}
 .container>.header .wg-tagline::before, .container>.header .wg-tagline::after{background:var(--ember)!important}
@@ -3654,7 +3654,7 @@ html .wg-sec-head .wg-sec-link:hover{background:var(--ember)!important; color:#1
 body#forum.olf-game .wg-trow .olf-scene-st{border-radius:0!important; background:rgba(var(--storm-rgb),.14)!important; color:var(--storm)!important; box-shadow:inset 0 0 0 1px rgba(var(--storm-rgb),.5)!important; font:600 11px/1 var(--f-title)!important; letter-spacing:.18em!important}
 body#forum.olf-game .wg-trow.is-pinned .olf-scene-st{background:rgba(var(--acc-rgb),.16)!important; color:var(--gold-text)!important; box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.55)!important}
 body#forum.olf-game .wg-trow.olf-closed .olf-scene-st{background:transparent!important; color:var(--muted)!important; box-shadow:inset 0 0 0 1px var(--line3)!important}
-body#forum .forum .big_list>li.wg-trow:not(:has(a))::after{content:'Ancora nessuna discussione. Il primo passo sul Parapetto tocca a te.'!important; font:italic 400 18px/1.4 var(--f-quote)!important; color:var(--muted)!important}
+body#forum .forum .big_list>li.wg-trow:not(:has(a))::after{content:'Ancora nessuna discussione. La prima storia di questa strada tocca a te.'!important; font:italic 400 18px/1.4 var(--f-quote)!important; color:var(--muted)!important}
 
 /* ---------- stemma dello schieramento: un rombo di metallo col simbolo ---------- */
 .al-crest{width:38px!important; height:38px!important; border-radius:0!important;  background:radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--vc) 55%, #fff) 0, var(--vc) 45%, color-mix(in srgb, var(--vc) 40%, #000) 100%)!important; border:0!important; box-shadow:none!important; -webkit-backdrop-filter:none; backdrop-filter:none}
@@ -4023,7 +4023,7 @@ li.post.vl-cx-post td.right{padding:0!important}
 .vl-cx-term b{display:block; margin:0 0 6px; font:700 21px/1.1 var(--f-display); color:var(--text-strong)}
 .vl-cx-term p{margin:0!important; font:400 16px/1.55 var(--f-quote)!important; color:var(--soft)!important}
 .vl-cx-note{position:relative; margin:8px 0 14px!important; padding:14px 18px 13px 20px; border-left:3px solid var(--ember); background:rgba(var(--acc-rgb),.08); font-style:italic!important}
-.vl-cx-note::before{content:'Nota del Comando'; display:block; margin:0 0 6px; font:600 10.5px/1 var(--f-title); font-style:normal; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-text)}
+.vl-cx-note::before{content:'Nota dello staff'; display:block; margin:0 0 6px; font:600 10.5px/1 var(--f-title); font-style:normal; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-text)}
 .vl-cx-raw{position:relative; margin:6px 0 14px}
 .vl-cx-raw .code_top, .vl-cx-raw .code-top{display:none}
 .vl-cx-raw .code, .vl-cx-raw pre, .vl-cx-raw code, .vl-cx-raw table{display:block; max-height:560px; overflow:auto; margin:0; padding:20px 22px; border:1px solid var(--line3)!important; background:#0b0b0e!important; color:#e9e3d8!important; font:400 13px/1.7 var(--f-mono)!important; white-space:pre-wrap; text-align:left}
@@ -4195,7 +4195,7 @@ html body .wg-topbar .menuwrap>ul>li.wg-nav>a>span{position:static!important; wi
 html body .wg-topbar .menuwrap>ul>li.wg-nav>a svg{width:15px!important; height:15px!important}
 html body .wg-topbar .menuwrap>ul>li.wg-nav>a:hover{height:58px!important}
 /* il conteggio delle notifiche: un sigillo di ceralacca sul nastro */
-html body .wg-topbar .menuwrap [class*="count"]:not(:empty), html body .wg-topbar .menuwrap .al-tt-n:not(:empty), html body .wg-topbar .menuwrap [class*="badge"]:not(:empty){position:absolute!important; left:50%!important; top:6px!important; right:auto!important; transform:translateX(-50%); min-width:19px; height:19px; padding:0 4px!important; display:grid!important; place-items:center; border-radius:50%!important; background:radial-gradient(circle at 35% 30%, #c9473d, #7a1f19 70%)!important; color:#fbeee6!important; font:700 10px/1 var(--f-title)!important; letter-spacing:0!important; box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,210,200,.25)!important; border:0!important}
+html body .wg-topbar .menuwrap li>a [class*="count"]:not(:empty):not([class*="account"]):not(li), html body .wg-topbar .menuwrap li>a .al-tt-n:not(:empty), html body .wg-topbar .menuwrap li>a [class*="badge"]:not(:empty):not(li){position:absolute!important; left:50%!important; top:6px!important; right:auto!important; transform:translateX(-50%); min-width:19px; height:19px; padding:0 4px!important; display:grid!important; place-items:center; border-radius:50%!important; background:radial-gradient(circle at 35% 30%, #c9473d, #7a1f19 70%)!important; color:#fbeee6!important; font:700 10px/1 var(--f-title)!important; letter-spacing:0!important; box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,210,200,.25)!important; border:0!important}
 /* l'account: un ex libris; "gioca come": il ritratto del personaggio in un ovale d'argento */
 html body .wg-topbar .menuwrap>ul>li.av-m-account>a{display:flex!important; align-items:center; gap:8px; height:56px!important; padding:0 6px!important; background:none!important; border:0!important; color:#e9e3d2!important; font:700 12px/1 var(--f-title)!important; letter-spacing:.12em!important}
 html body .wg-topbar .menuwrap>ul>li.av-m-account>a img{width:30px!important; height:30px!important; border-radius:50%!important; object-fit:cover; box-shadow:0 0 0 1.5px rgba(201,206,212,.7), 0 0 0 4px var(--bar)!important; filter:grayscale(.3)}
@@ -4234,7 +4234,7 @@ html body .wg-topbar .al-brand-name{display:flex!important; flex-direction:colum
 html body .wg-topbar .al-brand-name small{position:static!important; display:block!important; white-space:nowrap}
 .wz-wm{text-transform:none!important; -webkit-text-fill-color:#e9ebe8!important; padding:0!important}
 html body .wg-topbar .menuwrap>ul>li>a .wg-ico, html body .wg-topbar .menuwrap>ul>li>button .wg-ico{display:grid!important; place-items:center; width:20px!important; height:20px!important; margin:0!important; background:none!important; border:0!important; box-shadow:none!important; color:inherit!important; position:static!important}
-html body .wg-topbar .menuwrap>ul>li.av-m-account{position:relative!important; left:auto!important; top:auto!important; transform:none!important; order:-1; margin-right:6px!important}
+html body .wg-topbar .menuwrap>ul.left>li.av-m-account{position:relative!important; left:auto!important; top:auto!important; transform:none!important; order:-1!important; margin:0 6px 0 0!important; padding:0!important; border:0!important; background:none!important; min-width:0!important; height:auto!important}
 html body .wg-topbar .menuwrap>ul>li.av-m-account>a{width:auto!important; height:56px!important; padding:0 8px 0 2px!important; clip-path:none!important; flex-direction:row!important; justify-content:flex-start!important}
 html body .wg-topbar .menuwrap>ul>li.av-m-account>a .wg-ico{display:none!important}
 html body .wg-topbar .menuwrap>ul>li.av-m-account .avatar{display:block!important; width:32px!important; height:32px!important; border-radius:50%!important; overflow:hidden; background:#2a2520!important; box-shadow:0 0 0 1.5px rgba(201,206,212,.7), 0 0 0 4px var(--bar)!important; position:static!important; transform:none!important}
@@ -4480,7 +4480,7 @@ html.wg-light .ex-al.is-uma{color:#6d5a37!important} html.wg-light .ex-al.is-elf
 .wz-hero-bg{position:absolute; inset:-3%; z-index:-3; background:linear-gradient(180deg, rgba(10,12,11,.55), rgba(10,12,11,.2) 35%, rgba(10,12,11,.35) 70%, #0a0c0b 100%), url("https://images.unsplash.com/photo-1702474447694-e8c8dc2508e0?w=2000&q=60&auto=format&fit=crop") center 40% / cover no-repeat; filter:grayscale(.55) brightness(.45) contrast(1.15) hue-rotate(-12deg); animation:wz-drift 60s ease-in-out infinite alternate}
 @keyframes wz-drift{to{transform:scale(1.06) translateY(-1%)}}
 html.wg-light .wz-hero-bg{filter:grayscale(.45) brightness(.62) contrast(1.08) sepia(.15)}
-.wz-hero-moon{position:absolute; left:47%; top:44px; z-index:-2; width:132px; height:132px; filter:drop-shadow(0 0 30px rgba(220,232,228,.35)) drop-shadow(0 0 90px rgba(150,190,182,.25))}
+.wz-hero-moon{position:absolute; right:5%; top:22px; z-index:-2; width:104px; height:104px; filter:drop-shadow(0 0 30px rgba(220,232,228,.35)) drop-shadow(0 0 90px rgba(150,190,182,.25))}
 .wz-hero-moon span, .wz-hero-moon svg{display:block; width:100%; height:100%}
 .wz-moon-svg .dk{fill:#3a4744; opacity:.55}
 .wz-moon-svg .lt{fill:#eceee6}
