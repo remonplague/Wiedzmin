@@ -12594,6 +12594,12 @@ var RA = {
       return '<span class="lg-clue" data-i="' + i + '" style="left:' + c[0] + "%;top:" + c[1] + '%">' + ico(c[2]) + "<em>" + c[3] + "</em></span>";
     }).join("");
     pic.appendChild(layer);
+    var tags = d.createElement("div");
+    tags.className = "lg-sense-tags";
+    tags.setAttribute("aria-live", "polite");
+    tags.innerHTML = layer.innerHTML;
+    pic.appendChild(tags);
+    pic.insertAdjacentHTML("beforeend", '<i class="lg-sense-ring" aria-hidden="true"></i>');
     var wel = q(".lg-p-wel", h);
     if (wel)
       wel.insertAdjacentHTML(
@@ -12616,8 +12622,9 @@ var RA = {
     function mark(i) {
       if (found[i]) return;
       found[i] = 1;
-      var el = q('.lg-clue[data-i="' + i + '"]', layer);
-      if (el) el.classList.add("is-found");
+      qa('.lg-clue[data-i="' + i + '"]', pic).forEach(function (el) {
+        el.classList.add("is-found");
+      });
       hum();
       var n = Object.keys(found).length;
       if (cnt) cnt.textContent = n + " / " + CLUES.length;

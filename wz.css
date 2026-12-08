@@ -5769,3 +5769,18 @@ html body .wg-sec-head::after{content:''!important; position:absolute; inset:7px
  .lg-p-hs .lg-hs-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .lg-p-chron ol{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- ritocchi ---------- */
+html.lg-is-portal .lg-p-board li.skin_tbl td.mback_center .mtitle{background:none!important; -webkit-text-fill-color:currentColor!important; color:#eceff2!important; filter:none!important; text-shadow:0 1px 0 #000, 0 0 18px rgba(198,203,209,.18)}
+html.lg-is-portal .lg-p-board li.skin_tbl td.mback_center .mtitle a{color:#eceff2!important}
+html body .lg-p-hs .lg-hs .lg-hs-bars{display:flex!important; flex-direction:column!important; gap:3px!important}
+html body .lg-p-hs .lg-hs .lg-hs-bars i{width:100%!important; flex:none!important}
+/* i sensi: piu' rosso, un anello che segue lo sguardo, le tracce trovate restano */
+.lg-sense{filter:grayscale(1) sepia(1) hue-rotate(-38deg) saturate(4.2) brightness(.85) contrast(1.45)!important}
+.lg-sense-ring{position:absolute; z-index:2; left:var(--mx,-400px); top:var(--my,-400px); width:300px; height:300px; margin:-150px 0 0 -150px; border-radius:50%; pointer-events:none; opacity:0; transition:opacity .4s; box-shadow:0 0 0 1px rgba(255,122,69,.45), 0 0 30px rgba(255,90,40,.25), inset 0 0 70px rgba(255,90,40,.25)}
+.lg-p-hero.is-sense:not(.is-lit) .lg-sense-ring{opacity:1}
+.lg-sense-tags{position:absolute; inset:0; z-index:3; pointer-events:none}
+.lg-sense-tags .lg-clue{opacity:0; transition:opacity .6s}
+.lg-sense-tags .lg-clue.is-found{opacity:1}
+.lg-sense-tags .lg-clue em{opacity:1}
+.lg-sense .lg-clue em{display:none}
