@@ -10941,7 +10941,7 @@ var RA = {
       next = i0 >= 0 && i0 < CH.length - 1 ? CH[i0 + 1] : null;
     var h =
       '<div class="lg-tomo" data-ch="' + esc(c.s) + '">' +
-      '<header class="lg-tm-hero"' + (c.img ? " style=\"--img:url('" + esc(photo(c.img, 1800)) + "')\"" : "") + ">" +
+      '<header class="lg-tm-hero"' + (c.img ? " style=\"--img:url('" + esc(photo(c.img, 1800)) + "')\"" : "") + ">" + CLAW +
       '<p class="lg-tm-tc"><span>Il Tomo</span>' + (c.n ? "<span>Capitolo " + ROMAN[c.n] + " di " + ROMAN[CH.length] + "</span>" : "") + "<span>" + n + (n === 1 ? " parte" : " parti") + "</span></p>" +
       '<div class="lg-tm-t"><h2>' + esc(title) + "</h2>" + (c.kick ? '<p class="lg-tm-sub">' + esc(c.kick) + "</p>" : "") + "</div></header>" +
       (doc.intro.parts.length ? '<div class="lg-tm-intro">' + partsHtml(doc.intro.parts) + "</div>" : "") +
@@ -10956,7 +10956,7 @@ var RA = {
       '<div class="lg-tm-deck" tabindex="-1">' +
       doc.secs
         .map(function (s, i) {
-          return '<section class="lg-tm-slide" id="' + s.id + '" data-i="' + i + '"><p class="lg-tm-num">' + String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0") + "</p><h3>" + esc(s.title) + "</h3>" + partsHtml(s.parts) + "</section>";
+          return '<section class="lg-tm-slide" id="' + s.id + '" data-i="' + i + '"><p class="lg-tm-num">' + sign(SIGN_K[i % 5]) + String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0") + "</p><h3>" + esc(s.title) + "</h3>" + partsHtml(s.parts) + "</section>";
         })
         .join("") +
       '<div class="lg-tm-ctrl"><button type="button" class="is-prev" aria-label="Parte precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Indietro</span></button>' +
@@ -12161,6 +12161,169 @@ var RA = {
     draw();
   };
 
+
+  /* =====================================================================
+     4. IL SAPORE DEL CONTINENTE: medaglione, Segni, graffi, nebbia, luci
+     ===================================================================== */
+  var MID = 0;
+  /* il medaglione della Scuola del Leone: argento, la testa di leone in rilievo, l'anello per la catena */
+  function medal(size) {
+    var id = "lgm" + MID++;
+    return (
+      '<svg class="lg-medal-svg" viewBox="0 0 100 118" width="' + size + '" height="' + Math.round(size * 1.18) + '" aria-hidden="true">' +
+      '<defs><radialGradient id="' + id + 'a" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f6f7fa"/><stop offset=".45" stop-color="#c3c6cf"/><stop offset=".8" stop-color="#7d818d"/><stop offset="1" stop-color="#b5b8c2"/></radialGradient>' +
+      '<radialGradient id="' + id + 'b" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#9da1ac"/><stop offset="1" stop-color="#5d616c"/></radialGradient></defs>' +
+      '<circle cx="50" cy="9" r="6.5" fill="none" stroke="url(#' + id + 'a)" stroke-width="3"/>' +
+      '<circle cx="50" cy="64" r="44" fill="url(#' + id + 'a)"/>' +
+      '<circle cx="50" cy="64" r="38" fill="url(#' + id + 'b)"/>' +
+      '<circle cx="50" cy="64" r="38" fill="none" stroke="#eef0f4" stroke-opacity=".5" stroke-width="1"/>' +
+      lionHead(50, 66, 25, "#6a6e79", "#e9ebf0") +
+      '<circle cx="50" cy="64" r="44" fill="none" stroke="#4a4d57" stroke-opacity=".6" stroke-width="1.2"/></svg>'
+    );
+  }
+  window.WZ_MEDAL = medal;
+  /* i cinque Segni, disegnati a modo nostro */
+  var SIGNS = {
+    aard: "M4 6h16L12 20zM8 10h8",
+    igni: "M12 3l9 16H3zM12 9v6",
+    yrden: "M12 3a9 9 0 1 0 0.01 0zM12 6l6 10H6z",
+    quen: "M12 3l8 5v8l-8 5-8-5V8zM12 8v8",
+    axii: "M12 4l8 14H4zM6 12h12",
+  };
+  var SIGN_K = ["aard", "igni", "yrden", "quen", "axii"];
+  function sign(k, cls) {
+    return '<svg class="lg-sign ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + SIGNS[k] + '"/></svg>';
+  }
+  window.WZ_SIGN = sign;
+  /* i graffi: tre artigli, dietro i titoli */
+  var CLAW =
+    '<svg class="lg-claw" viewBox="0 0 420 300" aria-hidden="true" preserveAspectRatio="none">' +
+    '<path d="M38 268C120 196 214 112 372 22l10 6C226 124 134 206 50 276z"/>' +
+    '<path d="M86 290C170 214 258 136 404 50l7 7C268 148 182 226 98 296z"/>' +
+    '<path d="M8 232C86 166 170 92 318 6l9 5C182 100 100 176 20 240z"/></svg>';
+  function brand() {
+    var b = q(".wg-topbar .al-brand");
+    if (!b || q(".lg-brand-medal", b)) return;
+    var m = d.createElement("span");
+    m.className = "lg-brand-medal";
+    m.innerHTML = medal(26);
+    b.insertBefore(m, b.firstChild);
+  }
+  function heroFx() {
+    var h = q(".lg-hero");
+    if (!h || h.getAttribute("data-fx")) return;
+    h.setAttribute("data-fx", "1");
+    var t = q(".lg-hero-t", h);
+    if (t) t.insertAdjacentHTML("afterbegin", CLAW);
+    h.insertAdjacentHTML(
+      "beforeend",
+      '<div class="lg-mist is-1" aria-hidden="true"></div><div class="lg-mist is-2" aria-hidden="true"></div><canvas class="lg-motes" aria-hidden="true"></canvas>' +
+        '<button type="button" class="lg-hero-medal" aria-label="Il medaglione della Scuola del Leone"><span class="lg-hm-in">' + medal(86) + '</span><span class="lg-hm-tip">Il medaglione vibra: c&rsquo;&egrave; magia nei paraggi</span></button>',
+    );
+    qa(".lg-subs a", h).forEach(function (a, i) {
+      var sm = q("small", a);
+      if (sm) sm.insertAdjacentHTML("afterend", sign(SIGN_K[i % 5]));
+    });
+    var md = q(".lg-hero-medal", h);
+    function hum() {
+      if (RM || !md) return;
+      md.classList.remove("is-hum");
+      void md.offsetWidth;
+      md.classList.add("is-hum");
+    }
+    md.addEventListener("click", hum);
+    if (!RM)
+      (function loop() {
+        setTimeout(function () {
+          hum();
+          loop();
+        }, 14000 + Math.random() * 16000);
+      })();
+    motes(q(".lg-motes", h), h);
+  }
+  /* le luci della Valle: puntini lilla e d'argento che salgono piano */
+  function motes(cv, host) {
+    if (!cv || RM || !cv.getContext) return;
+    var c = cv.getContext("2d"),
+      P = [],
+      on = true,
+      W = 0,
+      Hh = 0;
+    function size() {
+      W = cv.width = host.clientWidth;
+      Hh = cv.height = host.clientHeight;
+    }
+    size();
+    window.addEventListener("resize", size);
+    for (var i = 0; i < 34; i++)
+      P.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, s: 0.00012 + Math.random() * 0.00035, w: Math.random() * 6.28, l: Math.random() < 0.35 });
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (es) {
+        on = es[0].isIntersecting;
+        if (on) requestAnimationFrame(tick);
+      }).observe(host);
+    function tick() {
+      if (!on) return;
+      c.clearRect(0, 0, W, Hh);
+      P.forEach(function (p) {
+        p.y -= p.s;
+        p.w += 0.01;
+        if (p.y < -0.02) {
+          p.y = 1.02;
+          p.x = Math.random();
+        }
+        var x = (p.x + Math.sin(p.w) * 0.01) * W,
+          y = p.y * Hh,
+          a = Math.min(1, (1 - p.y) * 1.4) * (0.35 + 0.35 * Math.sin(p.w * 3));
+        c.beginPath();
+        c.fillStyle = p.l ? "rgba(200,179,230," + a.toFixed(3) + ")" : "rgba(233,235,240," + (a * 0.7).toFixed(3) + ")";
+        c.shadowColor = p.l ? "rgba(180,154,214,.9)" : "rgba(255,255,255,.6)";
+        c.shadowBlur = 8;
+        c.arc(x, y, p.r, 0, 6.29);
+        c.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  /* le categorie: un Segno accanto al numero dell'atto */
+  function catSigns() {
+    qa(".board>li.skin_tbl .mback_center").forEach(function (m, i) {
+      if (q(".lg-cat-sign", m)) return;
+      var s = d.createElement("span");
+      s.className = "lg-cat-sign";
+      s.innerHTML = sign(SIGN_K[i % 5]) + "<b>Atto " + esc(m.getAttribute("data-k") || ROMAN[i + 1] || "") + "</b>";
+      m.insertBefore(s, m.firstChild);
+    });
+  }
+  /* le scene della homepage: un Segno davanti a ogni titoletto */
+  function kickers() {
+    qa(".lg-home .lg-kk").forEach(function (k, i) {
+      if (k.getAttribute("data-sg")) return;
+      k.setAttribute("data-sg", "1");
+      k.insertAdjacentHTML("afterbegin", sign(SIGN_K[i % 5]));
+    });
+  }
+  /* la creatura della luna: cambia ogni giorno, presa dal bestiario */
+  function beast() {
+    var box = q("[data-wz-beast]");
+    if (!box || box.getAttribute("data-on") || !(D.beasts || []).length) return;
+    box.setAttribute("data-on", "1");
+    var dt = new Date(),
+      n = Math.floor((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000) % D.beasts.length),
+      b = D.beasts[n],
+      th = { Bassa: 1, Media: 2, Alta: 3, Mortale: 4 }[b.th] || 0;
+    box.innerHTML =
+      '<p class="lg-kk">La creatura del giorno</p><div class="lg-bs-card"><span class="lg-bs-init" aria-hidden="true">' + esc(b.n.charAt(0)) + "</span>" +
+      '<div><p class="lg-bs-fam">' + esc(b.fam) + "</p><h4>" + esc(b.n) + '</h4><p class="lg-bs-th">' + [1, 2, 3, 4].map(function (k) {
+        return '<i class="' + (k <= th ? "is-on" : "") + '"></i>';
+      }).join("") + "<small>minaccia " + esc(b.th.toLowerCase()) + "</small></p></div></div>" +
+      "<p>" + esc(b.x) + "</p>" +
+      '<dl class="lg-dl is-mini"><div><dt>Dove</dt><dd>' + esc(b.w) + "</dd></div><div><dt>Punti deboli</dt><dd>" + esc(b.weak) + "</dd></div></dl>" +
+      '<p class="lg-bs-note">' + esc(b.note) + "</p>" +
+      '<a class="lg-more" href="' + chapterHref("bestiario", "il-quaderno") + '">Il quaderno dei Leoni &rarr;</a>';
+  }
+
   /* =====================================================================
      AVVIO
      ===================================================================== */
@@ -12183,6 +12346,21 @@ var RA = {
     } catch (e) {}
     try {
       homeStrip();
+    } catch (e) {}
+    try {
+      brand();
+    } catch (e) {}
+    try {
+      heroFx();
+    } catch (e) {}
+    try {
+      catSigns();
+    } catch (e) {}
+    try {
+      beast();
+    } catch (e) {}
+    try {
+      kickers();
     } catch (e) {}
     try {
       chapter();

@@ -5035,3 +5035,115 @@ abbr.lg-el{text-decoration:none; border-bottom:1px dotted var(--lg-lilac); curso
 #f_up{display:none!important}
 .lg-dl dt::after{content:none!important}
 .lg-hs-ban{align-items:flex-start}
+/* =====================================================================
+   LILAC & GOOSEBERRIES - il Continente nelle ossa
+   Il medaglione del Leone, i cinque Segni, i graffi degli artigli, gli angoli d'argento delle
+   cornici, la carta che ha preso la pioggia, i contratti inchiodati, la nebbia e le luci della
+   Valle. E una sola misura per tutte le colonne.
+   ===================================================================== */
+:root{--f-title:'Cinzel', 'Manrope', Georgia, serif; --f-caps:'Cinzel', serif; --f-cin:'Cinzel', serif; --f-heavy:'Cinzel', serif; --f-mono:'Cinzel', serif; --lg-in:7%; --cc:rgba(180,154,214,.75)}
+html:not(.wg-light){--cc:rgba(200,179,230,.6)}
+.lg-band{--cc:rgba(200,179,230,.55)}
+
+/* ---------- la barra resta in alto (Blocca il menu principale) ---------- */
+html body div.wg-topbar.Fixed{position:fixed!important; top:0!important; left:0!important; right:0!important; width:auto!important; height:58px!important; min-height:58px!important; z-index:1000!important; display:flex!important; align-items:center!important}
+html body div.wg-topbar.Fixed div.menuwrap, html body div.wg-topbar.Fixed div.menuwrap>ul{height:58px!important; padding-top:0!important; padding-bottom:0!important; margin-top:0!important; margin-bottom:0!important; align-items:center!important}
+html body div.wg-topbar.Fixed div.menuwrap>ul>li{margin-top:0!important; margin-bottom:0!important; padding-top:0!important; padding-bottom:0!important; top:auto!important}
+html body div.wg-topbar.Fixed div.menuwrap ul li.al-theme>button{width:34px!important; height:34px!important; padding:0!important; margin:0!important}
+html body div.wg-topbar.Fixed div.menuwrap ul.left li.menu.av-m-account>a[class]{height:58px!important; padding:0 8px 0 2px!important; min-height:0!important}
+html body div.wg-topbar.Fixed div.menuwrap>ul>li.menu:not(.av-m-account):not(.olf-who)>a, html body div.wg-topbar.Fixed div.menuwrap>ul>li.menu:not(.av-m-account):not(.olf-who)>button, html body div.wg-topbar.Fixed div.menuwrap>ul>li.wg-nav>a{height:58px!important; padding-top:0!important}
+html body:has(>div.wg-topbar.Fixed){padding-top:58px!important}
+/* il medaglione accanto al nome */
+.lg-brand-medal{display:block; flex:0 0 auto; width:26px; height:31px; margin-right:2px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); transform-origin:50% 8%; transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+html body .wg-topbar .al-brand:hover .lg-brand-medal{transform:rotate(-8deg)}
+.lg-medal-svg{display:block; overflow:visible}
+
+/* ---------- i Segni ---------- */
+.lg-sign{width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; vertical-align:-.14em; flex:0 0 auto}
+.lg-kk .lg-sign{width:13px; height:13px; margin:0 9px 0 0; color:var(--lg-violet)}
+html:not(.wg-light) .lg-kk .lg-sign, .lg-band .lg-kk .lg-sign{color:var(--lg-lilac)}
+.lg-subs a .lg-sign{width:12px; height:12px; color:var(--lg-lilac); opacity:.8; margin-right:2px}
+.lg-tm-num{display:flex; align-items:center; gap:9px}
+.lg-tm-num .lg-sign{width:14px; height:14px; color:var(--gold-text)}
+
+/* ---------- le scene e le categorie: una sola colonna ---------- */
+.lg-intro, .lg-gazette, .lg-board-s, .lg-houses-s, .lg-voices, .lg-tomo-s{padding-left:var(--lg-in)!important; padding-right:var(--lg-in)!important}
+#board .board>li.skin_tbl{padding-left:var(--lg-in)!important; padding-right:var(--lg-in)!important}
+.board .mback_center{padding:54px 0 26px!important; align-items:flex-start!important}
+.board .mback_center::before, .board .mback_center::after{content:none!important; display:none!important}
+.lg-cat-sign{display:flex!important; align-items:center; gap:9px; margin:0 0 12px; font:700 10px/1 var(--f-title); letter-spacing:.3em; text-transform:uppercase; color:var(--muted)}
+.lg-cat-sign .lg-sign{width:14px; height:14px; color:var(--gold-text)}
+.lg-cat-sign b{font-weight:700}
+.board .mtitle{font-size:clamp(34px,4.4vw,52px)!important; line-height:1.02!important}
+.board .mtitle::after{font-size:18px!important}
+#board .board .big_list{margin:0 0 54px!important; width:100%!important; padding:0!important}
+.board .big_list>li.wg-card{margin:0!important}
+
+/* ---------- gli angoli d'argento: le cornici dei pannelli, come nei menu del Continente ---------- */
+.lg-cal, .lg-wx, .lg-inn, .lg-staff, .lg-census, .lg-beast, a.lg-hs, .lg-hs-card, .lg-pf-card, .lg-dice, .lg-fx, .lg-term, .lg-cat-bar, .lg-bn-out, .lg-bd-out, .lg-tm-index, html body .board .big_list>li.wg-card{
+ background-image:linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc)), linear-gradient(var(--cc),var(--cc))!important;
+ background-position:5px 5px, 5px 5px, calc(100% - 5px) 5px, calc(100% - 5px) 5px, 5px calc(100% - 5px), 5px calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) calc(100% - 5px)!important;
+ background-size:14px 1px, 1px 14px, 14px 1px, 1px 14px, 14px 1px, 1px 14px, 14px 1px, 1px 14px!important;
+ background-repeat:no-repeat!important}
+/* il rombo al centro delle righe */
+.lg-tm-slide>h3{border-bottom:0!important; padding-bottom:0!important; position:relative}
+.lg-tm-slide>h3::after{content:''!important; display:block; height:1px!important; margin:20px 0 24px!important; background:linear-gradient(90deg, var(--lg-violet) 0 64px, var(--line2) 64px)!important}
+.lg-tm-slide>h3::before{content:''; position:absolute; left:58px; bottom:21px; width:7px; height:7px; transform:rotate(45deg); background:var(--panel); box-shadow:0 0 0 1px var(--lg-violet)}
+.lg-sh h2::after, .lg-gz-h h2::after{content:''; display:block; width:120px; height:9px; margin-top:16px; background:linear-gradient(var(--gold-text),var(--gold-text)) 0 50%/52px 1px no-repeat, linear-gradient(var(--gold-text),var(--gold-text)) 100% 50%/52px 1px no-repeat, radial-gradient(circle, var(--gold-text) 2.2px, transparent 2.6px) 50% 50%/9px 9px no-repeat}
+.lg-band .lg-gz-h h2::after, .lg-band .lg-sh h2::after{background:linear-gradient(var(--lg-lilac),var(--lg-lilac)) 0 50%/52px 1px no-repeat, linear-gradient(var(--lg-lilac),var(--lg-lilac)) 100% 50%/52px 1px no-repeat, radial-gradient(circle, var(--lg-lilac) 2.2px, transparent 2.6px) 50% 50%/9px 9px no-repeat}
+
+/* ---------- la carta che ha preso la pioggia (solo di giorno) ---------- */
+html.wg-light .lg-intro, html.wg-light .lg-board-s, html.wg-light .lg-houses-s, html.wg-light .lg-tomo-s, html.wg-light #board .board>li.skin_tbl:not(.lg-dark), html.wg-light .lg-tm-body{
+ background-image:radial-gradient(ellipse 40% 30% at 12% 18%, rgba(160,122,54,.06), transparent 70%), radial-gradient(ellipse 35% 25% at 88% 74%, rgba(91,63,134,.05), transparent 70%), radial-gradient(ellipse 60% 40% at 60% 110%, rgba(60,46,30,.06), transparent 70%)!important}
+
+/* ---------- il primo fotogramma: graffi, nebbia, luci, medaglione ---------- */
+.lg-hero-t{isolation:isolate}
+.lg-claw{position:absolute; z-index:-1; left:-90px; top:-70px; width:560px; height:400px; fill:var(--lg-lilac); opacity:.2; pointer-events:none; mix-blend-mode:screen}
+.lg-tm-hero .lg-claw{left:auto; right:6%; top:30px; width:380px; height:270px; opacity:.16; z-index:0}
+.lg-mist{position:absolute; left:-30%; right:-30%; z-index:1; pointer-events:none; filter:blur(10px)}
+.lg-mist.is-1{bottom:70px; height:46%; background:radial-gradient(ellipse 30% 45% at 20% 70%, rgba(233,228,240,.22), transparent 70%), radial-gradient(ellipse 28% 40% at 62% 64%, rgba(233,228,240,.16), transparent 70%), radial-gradient(ellipse 34% 38% at 92% 76%, rgba(233,228,240,.14), transparent 70%); animation:lg-fog 48s ease-in-out infinite alternate}
+.lg-mist.is-2{bottom:120px; height:30%; opacity:.7; background:radial-gradient(ellipse 25% 40% at 40% 60%, rgba(200,179,230,.16), transparent 70%), radial-gradient(ellipse 30% 40% at 80% 50%, rgba(233,228,240,.12), transparent 70%); animation:lg-fog 64s ease-in-out infinite alternate-reverse}
+@keyframes lg-fog{to{transform:translateX(12%)}}
+.lg-motes{position:absolute; inset:0; z-index:1; pointer-events:none}
+.lg-hero-t, .lg-subs, .lg-tc{z-index:3}
+.lg-hero-medal{position:absolute; z-index:4; right:6%; bottom:118px; padding:0; border:0; background:none; cursor:pointer; transform-origin:50% 4px; animation:lg-swing 7s ease-in-out infinite}
+.lg-hm-in{display:block; filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.lg-hero-medal::before{content:''; position:absolute; left:50%; top:-120px; width:1px; height:124px; background:linear-gradient(180deg, transparent, rgba(220,222,230,.7)); transform:translateX(-50%)}
+@keyframes lg-swing{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
+.lg-hm-tip{position:absolute; right:calc(100% + 14px); top:46%; white-space:nowrap; padding:7px 12px 8px; background:rgba(15,13,18,.82); font:italic 400 15px/1 var(--f-text); color:#f6f2fa; opacity:0; transform:translateX(8px); transition:opacity .4s, transform .4s; pointer-events:none}
+.lg-hero-medal:hover .lg-hm-tip, .lg-hero-medal:focus-visible .lg-hm-tip, .lg-hero-medal.is-hum .lg-hm-tip{opacity:1; transform:none}
+.lg-hero-medal.is-hum .lg-hm-in{animation:lg-hum .08s linear 22}
+.lg-hero-medal.is-hum::after{content:''; position:absolute; left:50%; top:62%; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; box-shadow:0 0 0 1px rgba(200,179,230,.7); animation:lg-ring 1.6s ease-out forwards; pointer-events:none}
+@keyframes lg-hum{0%{translate:0 0}25%{translate:-1.4px .7px}50%{translate:1.2px -.9px}75%{translate:-.7px -1.2px}100%{translate:0 0}}
+@keyframes lg-ring{from{transform:scale(.7); opacity:1}to{transform:scale(1.9); opacity:0}}
+@media (max-width:760px){.lg-hero-medal{right:5%; bottom:auto; top:70px; transform:scale(.7)}.lg-claw{width:340px; height:240px; left:-40px}}
+@media (prefers-reduced-motion:reduce){.lg-mist, .lg-hero-medal{animation:none}}
+
+/* ---------- scena terza: i contratti inchiodati e la creatura del giorno ---------- */
+.lg-board-s{padding-top:76px; padding-bottom:80px; background:var(--panel)}
+.lg-board-g{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr); gap:44px; align-items:start}
+.lg-notices{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; padding:14px 6px 6px}
+a.lg-notice{position:relative; display:flex; flex-direction:column; gap:8px; min-height:270px; padding:34px 22px 22px; text-decoration:none!important; color:#2a2530!important; background:linear-gradient(180deg, rgba(255,255,255,.35), transparent 30%), #ece4d3; box-shadow:0 0 0 1px #cfc4af, 0 14px 28px rgba(40,25,60,.16); transform:rotate(-1.2deg); transition:transform .45s cubic-bezier(.3,1.5,.5,1), box-shadow .3s}
+a.lg-notice:nth-child(2){transform:rotate(.9deg); margin-top:16px}
+a.lg-notice:nth-child(3){transform:rotate(-.5deg); background:linear-gradient(180deg, rgba(255,255,255,.3), transparent 30%), #e6ddcc}
+a.lg-notice:hover{transform:rotate(0) translateY(-5px); box-shadow:0 0 0 1px #cfc4af, 0 22px 40px rgba(40,25,60,.24)}
+a.lg-notice::after{content:''; position:absolute; inset:8px; box-shadow:0 0 0 1px rgba(60,46,30,.18); pointer-events:none}
+a.lg-notice small{font:700 9px/1.3 var(--f-title); letter-spacing:.22em; text-transform:uppercase; color:#9c3046}
+a.lg-notice b{font:400 24px/1.08 var(--f-display); color:#15121a}
+a.lg-notice span{flex:1; font:400 15.5px/1.5 var(--f-text); color:#3b3542}
+a.lg-notice em{align-self:flex-start; margin-top:8px; padding:7px 12px 6px; font:normal 700 10px/1 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:#5b3f86; box-shadow:0 0 0 1px #5b3f86, 0 0 0 3px #ece4d3, 0 0 0 4px rgba(91,63,134,.45); transform:rotate(-2deg)}
+a.lg-notice .lg-ct-nail{top:12px}
+.lg-beast{padding:24px 24px 22px; background-color:var(--panel2); box-shadow:0 0 0 1px var(--line2)}
+.lg-bs-card{display:flex; align-items:center; gap:18px; margin-bottom:12px}
+.lg-bs-init{flex:0 0 72px; height:86px; display:grid; place-items:center; background:var(--lg-black); color:var(--lg-lilac); font:italic 400 58px/1 var(--f-display); box-shadow:0 0 0 1px rgba(185,188,198,.6), 0 0 0 4px var(--panel2), 0 0 0 5px rgba(180,154,214,.5)}
+.lg-bs-fam{margin:0; font:700 9.5px/1 var(--f-title); letter-spacing:.26em; text-transform:uppercase; color:var(--gold-text)}
+.lg-beast h4{margin:6px 0 6px; font:400 30px/1 var(--f-display); color:var(--text-strong)}
+.lg-bs-th{display:flex; align-items:center; gap:4px; margin:0}
+.lg-bs-th i{width:10px; height:10px; transform:rotate(45deg); box-shadow:0 0 0 1px var(--line3)}
+.lg-bs-th i.is-on{background:var(--lg-berry); box-shadow:none}
+.lg-bs-th small{margin-left:8px; font:700 9px/1 var(--f-title); letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.lg-beast>p:not(.lg-kk):not(.lg-bs-note){margin:0 0 6px; font:400 15.5px/1.55 var(--f-text); color:var(--soft)}
+.lg-bs-note{margin:14px 0 0; padding-left:14px; border-left:2px solid var(--lg-goose); font:500 21px/1.25 'Caveat', cursive; color:var(--gold-text)}
+.lg-beast .lg-more{color:var(--gold-text)!important}
+@media (max-width:1100px){.lg-board-g{grid-template-columns:1fr}}
+@media (max-width:760px){.lg-notices{grid-template-columns:1fr}a.lg-notice{min-height:0}}
