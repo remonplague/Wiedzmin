@@ -10,14 +10,14 @@ Personaggi originali. Contenuto fan, non ufficiale.
 
 ## L'identita'
 
-Acciaio e pergamena, come il pannello di un gioco: fondo d'ardesia, cornici d'acciaio brunito con gli angoli incisi,
-le sezioni su strisce di pergamena con uno stemma tondo e un'incisione sbiadita della loro immagine, titoli in Cinzel.
-La homepage e' un portale: il quadro di Cintra con il benvenuto e tre scorciatoie (guida, calendario, compagni di gioco),
-una fascia di icone, le sezioni a sinistra e il pannello della citta' a destra (chi vive a Cintra, ultimi arrivi, ultimi
-messaggi, contratti, Sette Case, creatura del giorno), in fondo la mappa con il meteo, una frase e l'invito a scrivere la scheda.
-Di giorno la colonna delle pagine interne e' pergamena; di notte e' ardesia. Il rosso sangue di bue resta per i dettagli.
-Cormorant Garamond e Cinzel per i titoli, EB Garamond per il racconto. Le vesti precedenti sono nella storia dei commit;
-la homepage precedente e' in versioni/v2.
+Acciaio e pergamena, come il pannello di un gioco: dietro la pagina un paesaggio nella nebbia che scorre, una fascia dei
+cinque Segni sotto la barra, cornici d'acciaio in rilievo con angoli a filigrana, titoli d'argento lucido, occhielli rossi.
+Le sezioni sono strisce di pergamena con uno stemma tondo e un'incisione sbiadita della loro immagine.
+La homepage e' fatta a scene: il quadro di Cintra con i sensi del witcher (il cursore rivela tracce in rosso, il medaglione
+vibra, trovate tutte compare un contratto) e l'almanacco con l'ora di Cintra, alba, tramonto, luna, cielo, festa e minaccia
+dei mostri; poi scorciatoie, icone, la cronaca della citta', la citta' oggi, le sezioni (la barra a destra le scorre),
+la bacheca dei contratti, le Sette Case come stendardi, e in fondo mappa, frase e invito.
+Cormorant Garamond e Cinzel per i titoli, EB Garamond per il racconto. Vesti precedenti nella storia dei commit e in versioni/.
 
 ## I file
 
@@ -28,7 +28,7 @@ la homepage precedente e' in versioni/v2.
 | `wz.js` | Motore (registro dei personaggi, "Chi scrive?", Tocca a te, Messaggio Iride), scheda, calendario (anno reale meno 700, luna vera, feste), cielo sopra Cintra, tiri di dado, Sette Case, Tomo a diapositive e i suoi strumenti, dati del manuale. |
 | `forumfree/1-in-cima.html` | Riquadro HTML "in cima" (tutte le pagine): carica i tre file con il codice del commit. |
 | `forumfree/2-sotto-il-logo.html` | Riquadro "sotto il logo": vuoto. |
-| `forumfree/3-homepage.html` | Riquadro "homepage": il portale (quadro con benvenuto e scorciatoie, fascia di icone, sezioni, pannello della citta', mappa-frase-invito). Il pannello (`id="lg-side"`) compare anche nelle sezioni: `data-pages` sceglie dove, aggiungere `topic` per le discussioni; qui si cambiano contratti e influenza delle Case. |
+| `forumfree/3-homepage.html` | Riquadro "homepage" (solo membri): quadro con i sensi del witcher e almanacco, scorciatoie, cronaca, la citta' oggi, sezioni, contratti con la creatura del giorno, Sette Case, mappa-frase-invito. Qui si cambiano Gazzetta, contratti, influenza delle Case e (con `data-img`) l'immagine del quadro. |
 | `forumfree/4-in-fondo.html` | Riquadro "in fondo": i titoli di coda. |
 | `forumfree/colori-e-stili.css` | Base di emergenza in Colori e stili. |
 | `versioni/v1/` | La versione precedente (Wiedzmin, il Crocevia), completa, da rimettere se serve. |
