@@ -5830,3 +5830,70 @@ html body .al3-sum .al-kick{background:color-mix(in srgb, #c9666b 85%, #000)!imp
 html body .al3-sum-h h3{font:600 24px/1.1 'Cormorant Garamond', serif!important}
 html body .al3-sum-facts>div svg{color:#c9666b!important}
 @media (max-width:860px){html body li.post td.left .al-pc-pic{max-width:150px!important}}
+/* =====================================================================
+   LILAC & GOOSEBERRIES - LE SEZIONI DI GIOCO
+   Il quadro della zona con il suo tempo (pioggia, neve, braci, lucciole, cenere, polvere, nebbia),
+   il taccuino del viandante (cielo e ora, pericolo e creature, voci di strada, luoghi), gli avvisi
+   della bacheca che riguardano la zona e le giocate su pergamena con il sigillo di cera.
+   ===================================================================== */
+/* ---------- il quadro della zona ---------- */
+html body .wg-sec-head.lg-zone-head{position:relative!important; min-height:360px!important; overflow:hidden!important; isolation:isolate}
+.lg-zone-fx{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+.lg-zone-fog{position:absolute; left:-20%; right:-20%; bottom:-10%; height:70%; z-index:1; pointer-events:none; background:radial-gradient(ellipse 40% 55% at 25% 80%, rgba(200,210,222,.14), transparent 70%), radial-gradient(ellipse 35% 45% at 75% 85%, rgba(200,210,222,.10), transparent 70%); filter:blur(6px); animation:lg-fog 50s ease-in-out infinite alternate}
+.lg-zone-head.is-mist .lg-zone-fog{height:100%; background:radial-gradient(ellipse 45% 60% at 30% 70%, rgba(210,218,228,.26), transparent 70%), radial-gradient(ellipse 40% 55% at 70% 60%, rgba(210,218,228,.20), transparent 70%)}
+.lg-zone-head.is-night::before{background:linear-gradient(90deg, rgba(8,10,16,.82), rgba(8,10,16,.35) 60%, rgba(8,10,16,.2)), linear-gradient(0deg, rgba(8,10,16,.7), transparent 50%), rgba(20,30,60,.25)!important}
+html body .wg-sec-head.lg-zone-head .wg-sec-text, html body .wg-sec-head.lg-zone-head .wg-sec-acts{position:relative; z-index:3}
+html body .wg-sec-head.lg-zone-head h2{font:600 clamp(36px,4vw,56px)/1 var(--f-cap)!important; letter-spacing:.06em!important; text-transform:uppercase; background:var(--metal); -webkit-background-clip:text; background-clip:text; color:transparent!important; -webkit-text-fill-color:transparent; filter:drop-shadow(0 3px 14px rgba(0,0,0,.75))}
+.lg-zone-k{margin:0 0 8px!important; font:700 10px/1.2 var(--f-cap)!important; letter-spacing:.28em!important; text-transform:uppercase; color:var(--kick)!important; text-shadow:0 1px 6px rgba(0,0,0,.8)}
+html body .wg-sec-head.lg-zone-head .wg-sec-acts{display:flex; flex-direction:column; align-items:flex-end; gap:10px}
+.lg-zone-go{display:inline-flex; align-items:center; gap:10px; padding:11px 18px 10px; background:linear-gradient(180deg, rgba(201,102,107,.9), rgba(140,52,58,.95)); border:1px solid #e08a8e; color:#fff!important; text-decoration:none!important; font:700 11px/1 var(--f-cap); letter-spacing:.2em; text-transform:uppercase; box-shadow:0 0 0 3px rgba(12,13,15,.6), 0 10px 24px rgba(0,0,0,.5); transition:transform .25s, box-shadow .25s}
+.lg-zone-go:hover{transform:translateY(-2px); box-shadow:0 0 0 3px rgba(12,13,15,.6), 0 14px 30px rgba(0,0,0,.55), 0 0 20px rgba(201,102,107,.45)}
+.lg-zone-go .lg-ico{width:18px; height:18px}
+
+/* ---------- il taccuino del viandante ---------- */
+.lg-zone{margin:16px 0 0}
+.lg-zone-g{display:grid; grid-template-columns:1fr 1.15fr 1.3fr 1.1fr; gap:12px}
+.lg-zt{position:relative; padding:18px 18px 16px; color:var(--st-text); background:var(--st-noise), linear-gradient(180deg, #1d2025, #15171a 60%, #121417); border:1px solid #3a4048; box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 3px #121417, inset 0 0 0 4px #2b3036, 0 16px 32px rgba(0,0,0,.4)}
+.lg-zt::before{content:''; position:absolute; inset:6px; pointer-events:none; background:var(--orn-s-tl) 0 0 / 26px no-repeat, var(--orn-s-tr) 100% 0 / 26px no-repeat, var(--orn-s-bl) 0 100% / 26px no-repeat, var(--orn-s-br) 100% 100% / 26px no-repeat; opacity:.85}
+.lg-zt-clock{display:flex; align-items:baseline; gap:12px; margin:4px 0 8px}
+.lg-zt-clock b{font:500 38px/1 var(--f-cap); color:#f1f3f5; text-shadow:0 0 16px rgba(198,203,209,.25)}
+.lg-zt-clock small{font:700 9.5px/1.2 var(--f-cap); letter-spacing:.16em; text-transform:uppercase; color:var(--kick)}
+.lg-zt .lg-wx{margin:0!important; padding:8px 0 0!important; border:0!important; border-top:1px dotted #2a2f35!important; background:none!important; box-shadow:none!important}
+.lg-zt .lg-wx-row{display:flex!important; align-items:center; gap:10px; margin:0!important}
+.lg-zt .lg-wx-row .wz-i{width:22px!important; height:22px!important; color:#c6cbd1!important}
+.lg-zt .lg-wx-row b{font:600 16px var(--f-cap)!important; color:#eef0f2!important; margin-right:6px}
+.lg-zt .lg-wx-row span{font:italic 400 14px 'EB Garamond', serif!important; color:#a9afb6!important}
+.lg-zt .lg-wx-row small{margin-left:auto; font:700 9px var(--f-cap)!important; letter-spacing:.12em; text-transform:uppercase; color:#99a0a7!important}
+.lg-zt .wz-hunt{margin:6px 0 0!important; font:italic 400 13.5px 'EB Garamond', serif!important; color:#a9afb6!important}
+.lg-zt.is-danger .lg-alm-tr{margin-top:4px}
+.lg-zt.is-danger .lg-more{display:inline-block; margin-top:10px; font:700 9.5px/1 var(--f-cap)!important; letter-spacing:.16em; text-transform:uppercase; color:#e2e5e8!important}
+.lg-zt.is-rumor q{display:block; min-height:72px; font:italic 400 17px/1.45 'EB Garamond', Georgia, serif; color:#e3e6e9; quotes:'\201C' '\201D'}
+.lg-zt.is-rumor q.is-in{animation:lg-rum .6s ease}
+@keyframes lg-rum{from{opacity:0; transform:translateY(4px)}}
+.lg-zt-more{display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:7px 12px 6px; background:none; border:1px solid #4b525b; color:#e2e5e8; font:700 9.5px/1 var(--f-cap); letter-spacing:.16em; text-transform:uppercase; cursor:pointer; transition:border-color .3s}
+.lg-zt-more:hover{border-color:#c9666b}
+.lg-zt-more .lg-ico{width:16px; height:16px; color:#c6cbd1}
+.lg-zt.is-places ul{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:5px}
+.lg-zt.is-places li{display:flex; align-items:center; gap:8px; font:400 14.5px/1.25 'EB Garamond', serif; color:#d6dade}
+.lg-zt.is-places li .lg-ico{width:14px; height:14px; color:#8e959d; flex:none}
+.lg-zone-ct{margin:14px 0 0; padding:18px 20px 22px; background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.05)), repeating-linear-gradient(90deg, #3a2c20 0 46px, #34271c 46px 48px, #3d2e21 48px 96px); border:1px solid #2a2017; box-shadow:inset 0 0 60px rgba(0,0,0,.6), 0 16px 32px rgba(0,0,0,.45)}
+.lg-zone-ct .lg-p-kick{color:#f0c9a8}
+.lg-zone-nt{display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:10px 0 0!important; padding:0!important; background:none!important; border:0!important; box-shadow:none!important}
+
+/* ---------- le giocate su pergamena, con il sigillo ---------- */
+html body.olf-game .forum .big_list{gap:14px!important}
+html body.olf-game .forum .big_list>li.wg-trow{position:relative!important; padding:20px 22px 16px!important; background:var(--st-paper), linear-gradient(180deg, #ece3d1, #e0d4bc)!important; border:1px solid #9f8f72!important; border-radius:0!important; box-shadow:inset 0 0 0 3px #e6dcc6, inset 0 0 0 4px #c6b592, inset 0 0 40px rgba(92,64,30,.25), 0 3px 0 rgba(0,0,0,.35), 0 16px 30px rgba(0,0,0,.35)!important; color:#29231d!important; transition:transform .3s, box-shadow .3s!important}
+html body.olf-game .forum .big_list>li.wg-trow:hover{transform:translateY(-3px) rotate(-.2deg)!important; box-shadow:inset 0 0 0 3px #e6dcc6, inset 0 0 0 4px #b39f78, inset 0 0 40px rgba(92,64,30,.22), 0 3px 0 rgba(0,0,0,.35), 0 22px 40px rgba(0,0,0,.45)!important}
+html body.olf-game .forum .big_list>li.wg-trow .wg-ticon{background:none!important; border:0!important; box-shadow:none!important; color:#6e6151!important}
+html body.olf-game .forum .big_list>li.wg-trow h3.web a{font:600 24px/1.1 'Cormorant Garamond', Georgia, serif!important; color:#1f1a15!important}
+html body.olf-game .forum .big_list>li.wg-trow .desc{font:italic 400 15px/1.35 'EB Garamond', serif!important; color:#5a4f43!important}
+html body.olf-game .forum .big_list>li.wg-trow .xx, html body.olf-game .forum .big_list>li.wg-trow .xx a, html body.olf-game .forum .big_list>li.wg-trow .zz, html body.olf-game .forum .big_list>li.wg-trow .zz a, html body.olf-game .forum .big_list>li.wg-trow .yy span{color:#6e6151!important}
+html body.olf-game .forum .big_list>li.wg-trow .xx a, html body.olf-game .forum .big_list>li.wg-trow .zz .who a{color:#29231d!important; font-weight:600}
+html body.olf-game .forum .big_list>li.wg-trow .yy>div{background:rgba(255,255,255,.35)!important; border:1px solid #c6b592!important; box-shadow:none!important}
+html body.olf-game .forum .big_list>li.wg-trow .yy em{color:#29231d!important}
+html body.olf-game .forum .big_list>li.wg-trow .olf-scene-st{position:absolute!important; top:-10px!important; right:18px!important; width:64px; height:64px; display:grid!important; place-items:center; padding:0!important; border-radius:50% 48% 52% 47%!important; background:radial-gradient(circle at 38% 32%, #c4474e, #8c2229 60%, #6a171d)!important; border:0!important; box-shadow:0 0 0 3px rgba(140,34,41,.35), 0 6px 12px rgba(0,0,0,.4), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 3px rgba(255,255,255,.2)!important; color:#f6e1d8!important; font:700 8.5px/1.1 var(--f-cap)!important; letter-spacing:.12em!important; text-transform:uppercase; text-align:center; transform:rotate(-8deg)}
+html body.olf-game .forum .big_list>li.wg-trow .olf-scene-st::before{content:''; position:absolute; inset:7px; border-radius:50%; border:1px dashed rgba(246,225,216,.45)}
+/* nessuna giocata ancora: un invito, non un vuoto */
+html body.olf-game .forum .wg-empty, html body.olf-game .forum .big_list>li.wg-trow:not(:has(a)){padding:26px 24px!important; text-align:center!important; font:italic 400 18px/1.4 'EB Garamond', serif!important; color:#5a4f43!important}
+@media (max-width:1100px){.lg-zone-g{grid-template-columns:1fr 1fr} .lg-zone-nt{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lg-zone-g, .lg-zone-nt{grid-template-columns:1fr} html body .wg-sec-head.lg-zone-head{min-height:300px!important}}

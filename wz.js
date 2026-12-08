@@ -9465,6 +9465,7 @@ var WG_CONFIG = {
   function home() {
     prestavolti();
     houses();
+    weather();
     if (B.id !== "board") return;
     icons();
     calendar();
@@ -12674,6 +12675,240 @@ var RA = {
     a.innerHTML = '<i class="lg-fog is-1"></i><i class="lg-fog is-2"></i><i class="lg-vig"></i>';
     B.insertBefore(a, B.firstChild);
   }
+
+  /* ---------- le sezioni di gioco: il taccuino del viandante ---------- */
+  /* id sezione: [regione, effetto, pericolo 1-4, luoghi (vuoto = dai quartieri di Cintra), creature, voci] */
+  var ZONES = {
+    65123541: ["Cintra · la Rocca", "dust", 1, "", ["Spettro di mezzanotte", "Doppler", "Bruxa"], ["Il duca Cassian riceve troppe visite di notte, e nessuna dalla porta principale.", "Nella Torre del Sigillo manca una chiave da tre giorni. Il capitano dice di no.", "La principessa Ysmay è stata vista al porto vestita da mozzo."]],
+    65123542: ["Cintra · la Città Bassa", "rain", 2, "", ["Affogatore", "Katakan", "Doppler", "Arachas"], ["Alla Borsa del grano l’Assemblea delle Piazze vota contro il dazio nuovo: il Colle non ha gradito.", "Al Molo Nero le gru lavorano anche di notte. Nessuno dice per chi.", "La Vedova Merle vende di tutto, tranne quello che le chiedi ad alta voce."]],
+    65123543: ["Cintra · l’isola della Torre", "sparks", 2, "", ["Golem", "Elementale di terra"], ["Il ponte dei Dodici Archi si è alzato un’ora prima del tramonto, ieri. Nessuno l’ha ordinato.", "Al quarto piano della Biblioteca qualcuno gira le pagine. Il quarto piano è chiuso.", "Una studentessa del secondo anno ha acceso una candela con lo sguardo. Era spenta da cento anni."]],
+    65123544: ["Cintra · le scogliere del nord", "embers", 3, "", ["Grifone", "Arpia"], ["Al Sentiero dei Pendoli si è rotta una corda. L’allievo è caduto in piedi.", "La Sala dei Medaglioni ha un chiodo vuoto in più da questa primavera.", "Un grifone ha fatto il nido sopra la Fonte. I maestri dicono di lasciarlo stare. Per ora."]],
+    65123545: ["Cintra · la Valle dell’Abbondanza", "lights", 3, "", ["Leshen", "Lupo mannaro", "Nekker", "Spettro di mezzogiorno", "Le luci della Valle"], ["Al Cerchio di Pietre l’erba è bruciata in un anello perfetto. Non c’è stato nessun fuoco.", "I boscaioli di Merla lasciano il pane sulla soglia del Bosco di Gwyn. Il pane sparisce.", "Le luci sono scese più basse, la notte del raccolto. I cani di Orzo non hanno abbaiato."]],
+    65123467: ["Il Nord · Redania", "ash", 2, "Novigrad e le rovine dell’Incendio, Oxenfurt e l’Accademia, Tretogor, il porto vecchio", ["Affogatore", "Ghoul", "Doppler"], ["A Novigrad ricostruiscono il Tempio del Fuoco Eterno. Nessuno vuole lavorarci.", "All’Accademia di Oxenfurt un professore insegna a leggere la Lingua Antica. Ha pochi studenti e molte guardie."]],
+    65123468: ["Il Nord · Temeria", "mist", 3, "Vizima, Maribor, le paludi di Velen, Ellander", ["Ghoul", "Spettro di mezzanotte", "Arachas", "Lupo mannaro"], ["Nelle paludi di Velen c’è di nuovo qualcuno che vende miracoli a pagamento.", "Il re di Temeria chiede grano a Cintra. Lo chiede gentilmente, per ora."]],
+    65123469: ["Il Nord · Kaedwen", "snow", 3, "Ard Carraigh, Ban Ard, le Montagne Azzurre, le rovine di Kaer Morhen", ["Demonio", "Troll di roccia", "Grifone"], ["Sulla strada per Kaer Morhen c’è di nuovo fumo, d’inverno. Nessuno sa chi accenda il fuoco.", "A Ban Ard i maghi del re fanno domande sulla Torre Lilla. Troppe domande."]],
+    65123470: ["Il Nord · Aedirn, Lyria e Rivia", "dust", 2, "Vengerberg, il lago di Rivia, Lyria, le valli del Pontar", ["Viverna", "Troll di roccia", "Ghoul"], ["Sul lago di Rivia una barca torna a riva vuota ogni luna nuova.", "A Vengerberg la gilda dei vetrai fa specchi che non riflettono gli elfi."]],
+    65123471: ["Il Nord · le Isole Skellige", "snow", 3, "Kaer Trolde, Ard Skellig, Hindarsfjall, il mare di mezzo", ["Sirena", "Arpia", "Lupo mannaro"], ["Tre clan hanno giurato di nuovo amicizia a Cintra. Il quarto ha mandato una nave senza bandiera.", "Sulle scogliere di Hindarsfjall si canta di un drakkar che naviga senza vento."]],
+    65123472: ["Il Nord · Kovir e Poviss", "snow", 1, "Pont Vanis, Lan Exeter, le miniere di Poviss", ["Troll di roccia", "Elementale di terra"], ["A Pont Vanis i banchieri prestano oro a tutti i regni. Anche a quelli in guerra tra loro.", "Nelle miniere di Poviss si è aperta una galleria che nessuno ha scavato."]],
+    65123473: ["Le Terre Antiche · Mahakam", "embers", 2, "le Grandi Forge, le gallerie delle gilde, il passo di Mahakam", ["Troll di roccia", "Basilisco", "Elementale di terra"], ["Le forge di Mahakam lavorano per Cintra. I nani dicono che è per l’oro. Non solo.", "Un anziano dei clan ha chiuso la propria galleria e non dice perché."]],
+    65123474: ["Le Terre Antiche · Dol Blathanna e Brokilon", "lights", 3, "la Valle dei Fiori, Duén Canell, i confini di Brokilon", ["Leshen", "Demonio", "Nekker"], ["Le driadi lasciano passare i viandanti di Cintra. Solo quelli di Cintra. Nessuno sa perché.", "Nella Valle dei Fiori un elfo vecchio chiede chi abbia acceso le luci sopra la Valle."]],
+    65123475: ["Il Sud · oltre l’Amell", "dust", 2, "la Città d’Oro, il Palazzo del Sole, Vicovaro, le rive dell’Amell", ["Bruxa", "Basilisco", "Viverna"], ["L’imperatrice non ha ancora un erede. A Cintra c’è chi conta i giorni.", "A Vicovaro si studiano le luci della Valle. Con grande interesse."]],
+    65123476: ["Il Sud · le Marche libere", "dust", 3, "Sodden, Brugge, Verden, i passi dell’Amell", ["Viverna", "Ghoul", "Bruxa"], ["A Sodden ogni villaggio ha un signore diverso, e tutti chiedono un pedaggio.", "Sui passi dell’Amell i disertori nilfgaardiani vendono spade a peso."]],
+    65123477: ["Strade e confini · il Sentiero", "mist", 3, "i guadi del Pontar, le locande di strada, i crocevia, i boschi senza nome", ["Nekker", "Troll di roccia", "Ghoul", "Lupo mannaro"], ["Al guado del Pontar qualcuno lascia lanterne accese. Nessuno sa chi.", "Le locande di strada hanno ricominciato a chiudere le porte prima del tramonto."]],
+    65123478: ["Strade e confini · oltre le mappe", "mist", 4, "Zerrikania, Ofier, l’Estremo Nord, le isole senza nome", ["Striga", "Demonio", "Basilisco"], ["Una nave da Ofier ha portato a Cintra spezie, sete e un uomo che non dorme mai.", "In Zerrikania dicono che le luci della Valle si vedevano anche da lì. Mille anni fa."]],
+  };
+  var ZONE_TH = ["", "Bassa", "Media", "Alta", "Mortale"];
+  function zoneFx(cv, host, kind) {
+    if (!cv || RM || !cv.getContext) return;
+    var c = cv.getContext("2d"),
+      P = [],
+      W = 0,
+      H = 0,
+      on = true,
+      n = { rain: 140, snow: 90, embers: 46, lights: 34, ash: 70, sparks: 50, dust: 60, mist: 0 }[kind] || 0;
+    if (!n) return;
+    function size() {
+      W = cv.width = cv.clientWidth || host.clientWidth;
+      H = cv.height = cv.clientHeight || host.clientHeight;
+    }
+    size();
+    window.addEventListener("resize", size);
+    function mk(fresh) {
+      var p = { x: Math.random() * W, y: fresh ? Math.random() * H : kind === "embers" || kind === "sparks" || kind === "lights" ? H + 10 : -10, r: 0.6 + Math.random() * 1.8, s: 0.3 + Math.random(), w: Math.random() * 6.28, a: 0.2 + Math.random() * 0.6 };
+      return p;
+    }
+    for (var i = 0; i < n; i++) P.push(mk(true));
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (es) {
+        on = es[0].isIntersecting;
+        if (on) requestAnimationFrame(tick);
+      }).observe(host);
+    function tick() {
+      if (!on) return;
+      c.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        p.w += 0.02;
+        if (kind === "rain") {
+          p.x += -1.4 * p.s;
+          p.y += 9 * p.s + 4;
+          c.strokeStyle = "rgba(200,210,222," + (p.a * 0.45).toFixed(3) + ")";
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(p.x, p.y);
+          c.lineTo(p.x + 3, p.y - 14 * p.s - 6);
+          c.stroke();
+        } else {
+          var col, rr = p.r, up = kind === "embers" || kind === "sparks" || kind === "lights";
+          if (kind === "snow") (p.y += 0.6 * p.s + 0.3), (p.x += Math.sin(p.w) * 0.5), (col = "236,240,245");
+          else if (kind === "ash") (p.y += 0.4 * p.s + 0.2), (p.x += Math.sin(p.w) * 0.6 + 0.2), (col = "170,170,168");
+          else if (kind === "dust") (p.x += 0.25 * p.s + 0.1), (p.y += Math.sin(p.w) * 0.2), (col = "230,205,150");
+          else if (kind === "embers") (p.y -= 0.7 * p.s + 0.3), (p.x += Math.sin(p.w * 1.5) * 0.6), (col = "255,140,70");
+          else if (kind === "sparks") (p.y -= 0.4 * p.s + 0.15), (p.x += Math.sin(p.w) * 0.4), (col = "200,215,255");
+          else (p.y -= 0.25 * p.s + 0.08), (p.x += Math.sin(p.w * 0.7) * 0.7), (col = p.r > 1.6 ? "220,255,210" : "190,235,255"), (rr = p.r * 1.4);
+          var al = p.a * (up ? 0.55 + 0.45 * Math.sin(p.w * 3) : 0.8);
+          c.beginPath();
+          c.fillStyle = "rgba(" + col + "," + Math.max(0, al).toFixed(3) + ")";
+          c.shadowColor = "rgba(" + col + ",.9)";
+          c.shadowBlur = up ? 10 : 0;
+          c.arc(p.x, p.y, rr, 0, 6.29);
+          c.fill();
+          c.shadowBlur = 0;
+        }
+        if (p.y > H + 20 || p.y < -20 || p.x < -20 || p.x > W + 20) P[i] = mk(false);
+        if (kind === "dust" && P[i] !== p) P[i].x = -5, (P[i].y = Math.random() * H);
+        if ((kind === "rain" || kind === "snow" || kind === "ash") && P[i] !== p) P[i].x = Math.random() * (W + 60);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function zoneWx(kind, reg) {
+    try {
+      var w = JSON.parse(sessionStorage.getItem("wz:wx") || "null"),
+        code = w && w.j && w.j.current ? w.j.current.weather_code : -1;
+      if (/^Cintra/.test(reg)) {
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return "rain";
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+      }
+    } catch (e) {}
+    return kind;
+  }
+  function zoneHunt(id, box) {
+    var key = "wz:lg-notices",
+      c = null;
+    try {
+      c = JSON.parse(sessionStorage.getItem(key) || "null");
+    } catch (e) {}
+    function paint(list) {
+      var mine = (list || []).filter(function (x) {
+        return x.f === String(id);
+      });
+      if (!mine.length) return;
+      box.hidden = false;
+      q(".lg-zone-nt", box).innerHTML = mine
+        .map(function (x) {
+          return '<a class="lg-notice" href="' + esc(x.h) + '"><i class="lg-ct-nail" aria-hidden="true"></i><small>' + x.s + "</small><b>" + x.b + "</b><span>" + x.t + "</span><em>" + x.e + "</em></a>";
+        })
+        .join("");
+    }
+    if (c && Date.now() - c.at < 18e5) return paint(c.l);
+    if (!window.fetch || !window.DOMParser) return;
+    fetch("/", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        var txt;
+        try {
+          txt = new TextDecoder(d.characterSet || "windows-1252").decode(buf);
+        } catch (e) {
+          txt = new TextDecoder("utf-8").decode(buf);
+        }
+        var doc = new DOMParser().parseFromString(txt, "text/html"),
+          l = Array.prototype.map.call(doc.querySelectorAll(".lg-notice"), function (a) {
+            var m = (a.getAttribute("href") || "").match(/[?&]f=(\d+)/);
+            function h(s) {
+              var e = a.querySelector(s);
+              return e ? e.innerHTML : "";
+            }
+            return { f: m ? m[1] : "", h: a.getAttribute("href") || "#", s: h("small"), b: h("b"), t: h("span"), e: h("em") };
+          });
+        try {
+          sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), l: l }));
+        } catch (e) {}
+        paint(l);
+      })
+      .catch(function () {});
+  }
+  function zone() {
+    if (B.id !== "forum" || q(".lg-zone")) return;
+    var m = String(B.className).match(/(^|\s)f(\d+)(\s|$)/),
+      id = m && m[2],
+      Z = id && ZONES[id];
+    if (!Z) return;
+    var head = q(".container>.wg-sec-head");
+    if (!head) return;
+    var places = Z[3]
+      ? Z[3].split(/,\s*/)
+      : (D.districts || []).filter(function (x) {
+          return String(x.f || x.sec || x[2]) === id;
+        }).map(function (x) {
+          return x.n || x.name || x[1];
+        });
+    if (!Z[3] && D.districts) {
+      var extra = [];
+      D.districts.forEach(function (x) {
+        if (String(x.f || x.sec) === id && x.places) extra = extra.concat(String(x.places).split(/,\s*/));
+      });
+      places = places.concat(extra);
+    }
+    places = places.filter(Boolean).slice(0, 12);
+    var beasts = (D.beasts || []).filter(function (b) {
+        return Z[4].indexOf(b.n) >= 0;
+      }),
+      name = (q("h2", head) || {}).textContent || "",
+      lv = Z[2],
+      rum = Z[5],
+      ri = Math.floor(Math.random() * rum.length),
+      newT = q('a[href*="CODE=00"]'),
+      newH = newT ? newT.getAttribute("href") : "/?act=Post&CODE=00&f=" + id;
+    var tx = q(".wg-sec-text", head);
+    if (tx && !q(".lg-zone-k", tx)) tx.insertAdjacentHTML("afterbegin", '<p class="lg-zone-k">' + esc(Z[0]) + "</p>");
+    var acts = q(".wg-sec-acts", head);
+    if (acts && !q(".lg-zone-go", acts)) acts.insertAdjacentHTML("afterbegin", '<a class="lg-zone-go" href="' + esc(newH) + '">' + ico("quill") + "<span>Apri una giocata</span></a>");
+    var kind = zoneWx(Z[1], Z[0]);
+    head.classList.add("lg-zone-head", "is-" + kind);
+    head.insertAdjacentHTML("afterbegin", '<canvas class="lg-zone-fx" aria-hidden="true"></canvas><i class="lg-zone-fog" aria-hidden="true"></i>');
+    zoneFx(q(".lg-zone-fx", head), head, kind);
+    var box = d.createElement("section");
+    box.className = "lg-zone";
+    box.setAttribute("aria-label", "Il taccuino del viandante");
+    box.innerHTML =
+      '<div class="lg-zone-g">' +
+      '<div class="lg-zt is-sky"><p class="lg-p-kick">Il cielo sulla zona</p><div class="lg-zt-clock"><b data-zone="clock">--:--</b><small data-zone="part">&nbsp;</small></div>' +
+      '<div class="lg-wx" data-wz-wx="1"><div class="lg-wx-row"><i class="wz-i wz-wx-i" data-ico="cloud"></i><div><b class="wz-wx-t">--&deg;</b><span class="wz-wx-d">si guarda il cielo&hellip;</span></div><small>vento <i class="wz-wx-w">&ndash;</i></small></div><p class="wz-hunt"><i></i><span>&nbsp;</span></p></div></div>' +
+      '<div class="lg-zt is-danger"><p class="lg-p-kick">Pericolo nella zona</p><div class="lg-alm-tr"><span class="lg-alm-dm">' +
+      [1, 2, 3, 4].map(function (k) {
+        return '<i class="' + (k <= lv ? "is-on" : "") + '"></i>';
+      }).join("") +
+      "</span><div><b>" + ZONE_TH[lv] + "</b><small>" + (beasts.length ? "Si aggirano: " + beasts.map(function (b) {
+        return esc(b.n);
+      }).join(", ") + "." : "Niente di noto. Il che non vuol dire niente.") + '</small></div></div><a class="lg-more" href="' + chapterHref("bestiario") + '">Il quaderno dei Leoni &rarr;</a></div>' +
+      '<div class="lg-zt is-rumor"><p class="lg-p-kick">Si dice in giro</p><q data-zone="rum">' + esc(rum[ri]) + '</q><button type="button" class="lg-zt-more" data-zone="next">' + ico("tankard") + "<span>Un&rsquo;altra voce</span></button></div>" +
+      '<div class="lg-zt is-places"><p class="lg-p-kick">I luoghi di ' + esc(name) + '</p><ul>' + places.map(function (p) {
+        return "<li>" + ico("signpost") + esc(p) + "</li>";
+      }).join("") + "</ul></div>" +
+      "</div>" +
+      '<div class="lg-zone-ct" hidden><p class="lg-p-kick">Avvisi alla bacheca della zona</p><div class="lg-zone-nt lg-notices"></div></div>';
+    head.parentNode.insertBefore(box, head.nextSibling);
+    function tick() {
+      var now = new Date(),
+        r = sunMin(now, true),
+        s = sunMin(now, false);
+      var ck = q('[data-zone="clock"]', box),
+        pt = q('[data-zone="part"]', box);
+      if (ck) ck.textContent = hhmm(now);
+      if (pt) pt.textContent = dayPart(now, r, s);
+      head.classList.toggle("is-night", now < r || now > s);
+    }
+    tick();
+    setInterval(tick, 30000);
+    var nb = q('[data-zone="next"]', box);
+    if (nb)
+      nb.addEventListener("click", function () {
+        ri = (ri + 1) % rum.length;
+        var qq = q('[data-zone="rum"]', box);
+        if (qq) {
+          qq.classList.remove("is-in");
+          void qq.offsetWidth;
+          qq.textContent = rum[ri];
+          qq.classList.add("is-in");
+        }
+      });
+    zoneHunt(id, q(".lg-zone-ct", box));
+    d.documentElement.classList.add("lg-in-zone");
+  }
   function portal() {
     var p = q(".lg-portal");
     if (!p) return;
@@ -12736,6 +12971,9 @@ var RA = {
     } catch (e) {}
     try {
       portal();
+    } catch (e) {}
+    try {
+      if (window.WG && window.WG.ready) zone();
     } catch (e) {}
     try {
       emblems();
