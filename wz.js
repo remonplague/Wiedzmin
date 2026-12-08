@@ -13049,7 +13049,7 @@ var RA = {
         });
         head.insertAdjacentHTML(
           "beforeend",
-          '<span class="lg-at-sum">' + cards.length + (cards.length === 1 ? " terra" : " terre") + (nn ? " &middot; " + nn + (nn === 1 ? " avviso in bacheca" : " avvisi in bacheca") : "") + " &middot; pericolo fino a " + ZONE_TH[mx].toLowerCase() + "</span>"
+          '<span class="lg-at-sum">' + cards.length + (cards.length === 1 ? " terra" : " terre") + (nn ? " &middot; " + nn + (nn === 1 ? " avviso in bacheca" : " avvisi in bacheca") : "") + " &middot; pericolo massimo: " + ZONE_TH[mx].toLowerCase() + "</span>"
         );
       }
     });
