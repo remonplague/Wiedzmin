@@ -5548,7 +5548,7 @@ html.lg-is-portal .al-rail{display:none!important}
 .lg-p-strip a{flex:1 1 0; min-width:0; justify-content:flex-start; gap:7px; padding:11px 9px; white-space:normal; font-size:9px; line-height:1.25; letter-spacing:.1em}
 .lg-p-strip .lg-ico{width:19px; height:19px}
 html body::before, html.wg-light body::before{background:radial-gradient(ellipse 70% 45% at 50% -5%, rgba(160,175,195,.10), transparent 70%)!important}
-html.wg-light body::after{opacity:.6}
+html.wg-light body::after{display:none!important}
 html body#board .lg-p-board .board>li.skin_tbl{padding-left:0!important; padding-right:0!important; margin-left:0!important; margin-right:0!important}
 html body#board .lg-p-board .board .big_list{margin:0!important}
 .lg-p-cards small b, .lg-p-cards small i{display:inline!important; font:inherit!important; letter-spacing:0!important; text-transform:none!important; color:inherit!important}

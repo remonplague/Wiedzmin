@@ -10,12 +10,14 @@ Personaggi originali. Contenuto fan, non ufficiale.
 
 ## L'identita'
 
-Il Dipinto d'argento: il forum e' una galleria. Il quadro di Cintra appeso in apertura su una parete color sangue di
-bue con la damascatura, le sezioni come tele in cornici d'argento brunito con la targhetta incisa, i ritratti ovali.
-Di giorno (predefinito) stanze avorio alternate alla parete rossa; di notte nero caldo con accenti d'argento.
-Niente viola: argento, avorio, nero, rosso sangue di bue, e il verde dell'uvaspina per le cose vive.
-Cormorant Garamond per i titoli, EB Garamond per il racconto, Cinzel e Manrope per le etichette, Caveat per le note.
-La veste precedente (lilla e viola) e' ancora nella storia dei commit.
+Acciaio e pergamena, come il pannello di un gioco: fondo d'ardesia, cornici d'acciaio brunito con gli angoli incisi,
+le sezioni su strisce di pergamena con uno stemma tondo e un'incisione sbiadita della loro immagine, titoli in Cinzel.
+La homepage e' un portale: il quadro di Cintra con il benvenuto e tre scorciatoie (guida, calendario, compagni di gioco),
+una fascia di icone, le sezioni a sinistra e il pannello della citta' a destra (chi vive a Cintra, ultimi arrivi, ultimi
+messaggi, contratti, Sette Case, creatura del giorno), in fondo la mappa con il meteo, una frase e l'invito a scrivere la scheda.
+Di giorno la colonna delle pagine interne e' pergamena; di notte e' ardesia. Il rosso sangue di bue resta per i dettagli.
+Cormorant Garamond e Cinzel per i titoli, EB Garamond per il racconto. Le vesti precedenti sono nella storia dei commit;
+la homepage precedente e' in versioni/v2.
 
 ## I file
 
