@@ -5261,3 +5261,12 @@ html body .wg-topbar .wg-fn-kbd{color:#d9dce1!important; background:rgba(217,220
 .lg-tm-strip a{box-shadow:inset 0 0 0 6px var(--lg-black), inset 0 0 0 7px rgba(217,220,225,.55)!important}
 .lg-tm-hero{background-blend-mode:normal}
 .lg-tm-hero::before{box-shadow:inset 0 0 0 2000px rgba(107,80,56,.14)}
+/* il rombo sotto i titoli delle diapositive torna sulla sua riga */
+.lg-tm-slide>h3{position:relative; padding-bottom:1px!important}
+.lg-tm-slide>h3::before{bottom:21.5px!important}
+/* il quadro del capitolo: dentro la cornice niente fasce nere */
+.lg-tm-hero::after{box-shadow:none!important}
+.lg-tm-hero{padding-bottom:48px!important; box-shadow:0 22px 40px rgba(0,0,0,.35), inset 0 0 0 2px #2b2d31}
+/* il ritratto vuoto riempie l'ovale (prima restava un bollino in mezzo alla cornice) */
+.wz-frame-in{width:100%!important; justify-self:stretch!important; align-self:stretch!important}
+.wz-frame-in i{font-size:96px!important}
