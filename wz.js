@@ -12410,7 +12410,7 @@ var RA = {
   }
   function emblems() {
     qa(".big_list>li.wg-card").forEach(function (li) {
-      if (q(".lg-emb", li)) return;
+      if (q(".lg-emb", li) || li.classList.contains("lg-atlas")) return;
       li.classList.add("lg-row");
       li.insertAdjacentHTML("afterbegin", '<span class="lg-emb" aria-hidden="true">' + ico(embKey(li)) + "</span>");
     });
@@ -12698,14 +12698,15 @@ var RA = {
     65123478: ["Strade e confini · oltre le mappe", "mist", 4, "Zerrikania, Ofier, l’Estremo Nord, le isole senza nome", ["Striga", "Demonio", "Basilisco"], ["Una nave da Ofier ha portato a Cintra spezie, sete e un uomo che non dorme mai.", "In Zerrikania dicono che le luci della Valle si vedevano anche da lì. Mille anni fa."]],
   };
   var ZONE_TH = ["", "Bassa", "Media", "Alta", "Mortale"];
-  function zoneFx(cv, host, kind) {
+  function zoneFx(cv, host, kind, k) {
     if (!cv || RM || !cv.getContext) return;
     var c = cv.getContext("2d"),
       P = [],
       W = 0,
       H = 0,
       on = true,
-      n = { rain: 140, snow: 90, embers: 46, lights: 34, ash: 70, sparks: 50, dust: 60, mist: 0 }[kind] || 0;
+      n = { rain: 140, snow: 90, embers: 46, lights: 34, ash: 70, sparks: 50, dust: 60, mist: 0 }[kind] || 0
+    n = Math.round(n * (k || 1));
     if (!n) return;
     function size() {
       W = cv.width = cv.clientWidth || host.clientWidth;
@@ -12821,14 +12822,8 @@ var RA = {
       })
       .catch(function () {});
   }
-  function zone() {
-    if (B.id !== "forum" || q(".lg-zone")) return;
-    var m = String(B.className).match(/(^|\s)f(\d+)(\s|$)/),
-      id = m && m[2],
-      Z = id && ZONES[id];
-    if (!Z) return;
-    var head = q(".container>.wg-sec-head");
-    if (!head) return;
+  function zonePlaces(id, Z) {
+    id = String(id);
     var places = Z[3]
       ? Z[3].split(/,\s*/)
       : (D.districts || []).filter(function (x) {
@@ -12843,7 +12838,17 @@ var RA = {
       });
       places = places.concat(extra);
     }
-    places = places.filter(Boolean).slice(0, 8);
+    return places.filter(Boolean);
+  }
+  function zone() {
+    if (B.id !== "forum" || q(".lg-zone")) return;
+    var m = String(B.className).match(/(^|\s)f(\d+)(\s|$)/),
+      id = m && m[2],
+      Z = id && ZONES[id];
+    if (!Z) return;
+    var head = q(".container>.wg-sec-head");
+    if (!head) return;
+    var places = zonePlaces(id, Z).slice(0, 8);
     var beasts = (D.beasts || []).filter(function (b) {
         return Z[4].indexOf(b.n) >= 0;
       }),
@@ -12970,6 +12975,89 @@ var RA = {
       li.classList.toggle("lg-dark", i % 2 === 1);
     });
   }
+
+  /* ---------- l'atlante: in homepage le sezioni di gioco sono luoghi, non righe ---------- */
+  var AT_SPAN = { 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [3, 3, 2, 2, 2], 6: [2, 2, 2, 2, 2, 2] };
+  var AT_WX = { rain: "pioggia", snow: "neve", embers: "braci nel vento", lights: "luci nel cielo", ash: "cenere", sparks: "scintille", dust: "vento secco", mist: "nebbia" };
+  var atClock = 0;
+  function atlasNight() {
+    var now = new Date(),
+      n = now < sunMin(now, true) || now > sunMin(now, false);
+    qa(".lg-atlas").forEach(function (li) {
+      li.classList.toggle("is-night", n);
+    });
+  }
+  function atlas() {
+    var lists = [];
+    qa(".big_list>li.wg-card").forEach(function (li) {
+      if (li.classList.contains("lg-atlas")) return;
+      var a = q(".wg-card-title a", li),
+        m = a && (a.getAttribute("href") || "").match(/[?&]f=(\d+)/),
+        id = m && m[1],
+        Z = id && ZONES[id];
+      if (!Z) return;
+      var kind = zoneWx(Z[1], Z[0]),
+        lv = Z[2],
+        rx = new RegExp("[?&]f=" + id + "(\\D|$)"),
+        nts = qa(".lg-notice").filter(function (n) {
+          return rx.test(n.getAttribute("href") || "");
+        }),
+        np = zonePlaces(id, Z).length,
+        reg = Z[0].split(" · ")[0];
+      li.classList.remove("lg-row");
+      var em = q(".lg-emb", li);
+      if (em) em.parentNode.removeChild(em);
+      li.classList.add("lg-atlas", "is-" + kind);
+      li.setAttribute("data-zone", id);
+      li.setAttribute("data-lv", lv);
+      var nt = nts[0] ? (q("b", nts[0]) || nts[0]).textContent : "";
+      li.insertAdjacentHTML(
+        "afterbegin",
+        '<i class="lg-at-img" aria-hidden="true"></i><canvas class="lg-at-fx" aria-hidden="true"></canvas><i class="lg-at-fog" aria-hidden="true"></i><i class="lg-at-shade" aria-hidden="true"></i><i class="lg-at-frame" aria-hidden="true"></i>' +
+          '<span class="lg-at-dg" title="Pericolo nella zona: ' + ZONE_TH[lv] + '"><span class="lg-alm-dm">' +
+          [1, 2, 3, 4].map(function (k) {
+            return '<i class="' + (k <= lv ? "is-on" : "") + '"></i>';
+          }).join("") +
+          "</span><b>" + ZONE_TH[lv] + "</b></span>" +
+          (nt ? '<a class="lg-at-ct" href="' + esc(nts[0].getAttribute("href")) + '">' + ico("notice") + "<small>" + (nts.length > 1 ? nts.length + " avvisi" : "Avviso") + "</small><b>" + esc(nt) + "</b></a>" : "")
+      );
+      var top = q(".wg-card-top", li);
+      if (top && !q(".lg-at-k", top))
+        top.insertAdjacentHTML("afterbegin", '<p class="lg-at-k">' + esc(reg) + " &middot; " + AT_WX[kind] + (np ? " &middot; " + np + (np === 1 ? " luogo" : " luoghi") : "") + "</p>");
+      zoneFx(q(".lg-at-fx", li), li, kind, 0.38);
+      var ul = li.parentNode;
+      if (lists.indexOf(ul) < 0) lists.push(ul);
+    });
+    lists.forEach(function (ul) {
+      var cards = qa(":scope>li.lg-atlas", ul),
+        sp = AT_SPAN[cards.length] || [];
+      ul.classList.add("lg-atlas-list");
+      cards.forEach(function (li, i) {
+        li.classList.add("is-w" + (sp[i] || 2));
+      });
+      var cat = ul.closest("li.skin_tbl"),
+        head = cat && q(".mback_center", cat);
+      if (cat) cat.classList.add("lg-atlas-cat");
+      if (head && !q(".lg-at-sum", head)) {
+        var nn = 0,
+          mx = 0;
+        cards.forEach(function (li) {
+          nn += qa(".lg-notice", d).filter(function (n) {
+            return new RegExp("[?&]f=" + li.getAttribute("data-zone") + "(\\D|$)").test(n.getAttribute("href") || "");
+          }).length;
+          mx = Math.max(mx, +li.getAttribute("data-lv") || 0);
+        });
+        head.insertAdjacentHTML(
+          "beforeend",
+          '<span class="lg-at-sum">' + cards.length + (cards.length === 1 ? " terra" : " terre") + (nn ? " &middot; " + nn + (nn === 1 ? " avviso in bacheca" : " avvisi in bacheca") : "") + " &middot; pericolo fino a " + ZONE_TH[mx].toLowerCase() + "</span>"
+        );
+      }
+    });
+    if (lists.length) {
+      atlasNight();
+      if (!atClock) atClock = setInterval(atlasNight, 30000);
+    }
+  }
   function run() {
     try {
       atmo();
@@ -12979,6 +13067,9 @@ var RA = {
     } catch (e) {}
     try {
       if (window.WG && window.WG.ready) zone();
+    } catch (e) {}
+    try {
+      if (window.WG && window.WG.ready) atlas();
     } catch (e) {}
     try {
       emblems();
