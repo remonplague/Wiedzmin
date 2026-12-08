@@ -10,9 +10,12 @@ Personaggi originali. Contenuto fan, non ufficiale.
 
 ## L'identita'
 
-Una pellicola: il giorno sulla baia (avorio, predefinito) tagliato da bande nere da cinema, cornici d'argento con un
-filo lilla, il verde dell'uvaspina per le cose vive. Di notte la carta diventa viola scurissimo.
-Bodoni Moda per i titoli, Newsreader per il racconto, Manrope per le etichette, Caveat per le note a margine.
+Il Dipinto d'argento: il forum e' una galleria. Il quadro di Cintra appeso in apertura su una parete color sangue di
+bue con la damascatura, le sezioni come tele in cornici d'argento brunito con la targhetta incisa, i ritratti ovali.
+Di giorno (predefinito) stanze avorio alternate alla parete rossa; di notte nero caldo con accenti d'argento.
+Niente viola: argento, avorio, nero, rosso sangue di bue, e il verde dell'uvaspina per le cose vive.
+Cormorant Garamond per i titoli, EB Garamond per il racconto, Cinzel e Manrope per le etichette, Caveat per le note.
+La veste precedente (lilla e viola) e' ancora nella storia dei commit.
 
 ## I file
 
