@@ -5908,3 +5908,4 @@ html body#forum .forum .big_list>li.wg-trow.lg-zone-empty::before,html body#foru
 html body#forum .forum .big_list>li.wg-trow.lg-zone-empty{flex-direction:column!important; gap:16px!important; padding:34px 20px!important; text-align:center}
 .lg-zone-msg{display:block; font:italic 400 19px/1.4 'EB Garamond', Georgia, serif; color:#4a4036}
 .lg-zone-first{margin-left:0}
+.lg-zone-g>.lg-zt{width:auto!important; max-width:none!important; margin:0!important; justify-self:stretch!important; min-width:0}
