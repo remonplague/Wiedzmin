@@ -1,105 +1,75 @@
-<!-- LILAC & GOOSEBERRIES - HOMEPAGE. Una pellicola in sette scene: il primo fotogramma su Cintra (medaglione, nebbia, le luci della Valle, il menu come sottotitolo), l'invito, la Gazzetta di Cintra con il calendario e il cielo, i Contratti della Corona con la creatura del giorno, le Sette Case con l'influenza e i personaggi, le voci di piazza, il Tomo.
-     I contratti: si cambiano i blocchi "lg-notice" qui sotto.
-     Stile in wz.css, script in wz.js (GitHub: remonplague/Wiedzmin).
+<!-- LILAC & GOOSEBERRIES - HOMEPAGE "IL PORTALE": il quadro di Cintra con il benvenuto e tre scorciatoie, una fascia di icone,
+     le sezioni su pergamena a sinistra e il pannello della citta' a destra (chi vive a Cintra, ultimi arrivi, ultimi messaggi,
+     contratti, Sette Case, creatura del giorno), in fondo la mappa, una frase e l'invito a scrivere la scheda.
+     Le sezioni del forum vengono spostate qui dentro dallo script (riquadro data-wz-board).
+     I contratti: si cambiano i blocchi "lg-p-ct-i" qui sotto (luogo, titolo, testo, compenso).
+     L'influenza delle Case: data-inf="Corona,Piazze,Oro" da 0 a 10, nei blocchi "lg-inf".
      data-wz-year: vuoto = anno reale meno 700 (il 2026 e' il 1326). Per forzarlo: data-wz-year="1326".
-     La Gazzetta: si cambiano i blocchi "lg-news" qui sotto.
-     L'influenza delle Case: data-inf="Corona,Piazze,Oro" da 0 a 10, nei blocchi "lg-inf". -->
-<div class="wz-home lg-home" data-wz-cal="1" data-wz-year="">
+     Stile in wz.css, script in wz.js (GitHub: remonplague/Wiedzmin). La homepage precedente e' in versioni/v2. -->
+<div class="wz-home lg-home lg-portal" data-wz-cal="1" data-wz-year="">
 
-<section class="lg-hero" aria-label="Lilac &amp; Gooseberries">
-<div class="lg-hero-img" aria-hidden="true"></div>
-<p class="lg-tc is-l"><span>Cintra</span><span data-cal="y">anno 1326</span></p>
-<p class="lg-tc is-r"><span data-cal="d">&middot;</span> <span data-cal="m">&nbsp;</span> &middot; <span data-cal="moon-n">la luna</span></p>
-<div class="lg-hero-t">
-<p class="lg-k">The Witcher<i></i>GDR play by forum<i></i>personaggi originali</p>
-<h1 class="lg-word">Lilac <em>&amp;</em> Gooseberries</h1>
-<p class="lg-sub">Cintra &egrave; rinata. Il resto del Continente sta ancora decidendo se esserne felice.</p>
+<section class="lg-p-top" aria-label="Lilac &amp; Gooseberries">
+<div class="lg-p-hero">
+<div class="lg-p-pic"></div>
+<div class="lg-p-wel">
+<p class="lg-p-k">The Witcher &middot; GDR play by forum</p>
+<h1>Benvenuti</h1>
+<p class="lg-p-sub">nella citt&agrave; del Leone</p>
+<i class="lg-p-orn" aria-hidden="true"></i>
+<p class="lg-p-lede">Cinquant&rsquo;anni dopo le ballate, Nilfgaard &egrave; oltre l&rsquo;Amell e il cuore del Continente batte a Cintra: una regina di ventisei anni, sette casate che non si fidano l&rsquo;una dell&rsquo;altra, una torre di maghi, una fortezza di witcher e luci che scendono sulla Valle.</p>
+<p class="lg-p-go"><a href="/?f=65123483">Scrivi la scheda</a><a href="/?f=65123484">Prenota un volto</a></p>
 </div>
-<nav class="lg-subs" aria-label="I luoghi di Cintra">
-<a href="/?f=65123541"><small>I</small>La Rocca e la Corte</a>
-<a href="/?f=65123542"><small>II</small>La Citt&agrave; Bassa</a>
-<a href="/?f=65123543"><small>III</small>La Torre Lilla</a>
-<a href="/?f=65123544"><small>IV</small>Kaer Le&ograve;n</a>
-<a href="/?f=65123545"><small>V</small>La Valle dell&rsquo;Abbondanza</a>
+</div>
+<nav class="lg-p-cards" aria-label="Per cominciare">
+<a href="/?t=81309212" data-lgi="book"><span><b>Guida per i nuovi arrivati</b><small>Il Tomo in quindici capitoli: regole, citt&agrave;, scheda.</small></span></a>
+<a href="/?f=65102892" data-lgi="calendar"><span><b>Il calendario di Cintra</b><small><i data-cal="wd">&nbsp;</i> <i data-cal="d">&middot;</i> <i data-cal="m">&nbsp;</i>, <i data-cal="y">anno 1326</i>. Prossima festa: <i data-cal="feast-n">&nbsp;</i>, <i data-cal="feast">&nbsp;</i>.</small></span></a>
+<a href="/?f=65123485" data-lgi="swords"><span><b>Cerca compagni di gioco</b><small>Richieste e legami: parenti, rivali, vecchi debiti.</small></span></a>
 </nav>
 </section>
 
-<section class="lg-intro" aria-label="Benvenuti">
-<div class="lg-intro-t">
-<p class="lg-kk">Scena prima &middot; la baia</p>
-<h2>Cinquant&rsquo;anni dopo le ballate, il cuore del Continente batte a Cintra.</h2>
-<p class="lg-lede">Nilfgaard &egrave; stato respinto oltre l&rsquo;Amell, Novigrad &egrave; bruciata, e la citt&agrave; del Leone &egrave; tornata la pi&ugrave; ricca e la pi&ugrave; ascoltata dei regni. Ha una regina di ventisei anni, sette casate che non si fidano l&rsquo;una dell&rsquo;altra, una torre dove ragazze e ragazzi imparano la magia insieme, una fortezza dove si forgiano gli ultimi witcher, e un popolo che, carta alla mano, pu&ograve; dire di no a un duca. Sopra la Valle, da un anno, scendono luci che nessuno sa spiegare.</p>
-<div class="lg-cta"><a class="lg-btn is-main" href="/?f=65123483">Scrivi la scheda</a><a class="lg-btn" href="/?f=65102896">Il Tomo</a><a class="lg-btn is-ghost" href="/?f=65123484">Prenota un volto</a></div>
-</div>
-<ul class="lg-facts">
-<li><b>1326</b><span>l&rsquo;anno di gioco segue il calendario: il 2027 sar&agrave; il 1327</span></li>
-<li><b>VII</b><span>case nobili nel Consiglio, e un seggio vuoto</span></li>
-<li><b>IX</b><span>quartieri, nove Voci nell&rsquo;Assemblea delle Piazze</span></li>
-<li><b>VI</b><span>personaggi per account, nobili o gente comune</span></li>
-</ul>
-</section>
+<nav class="lg-p-strip" aria-label="Scorciatoie">
+<a href="/?t=81309212" data-lgi="compass"><span>Primi passi</span></a>
+<a href="/?f=65123466" data-lgi="users"><span>Personaggi</span></a>
+<a href="/?t=81309215" data-lgi="scales"><span>Regole e sistema</span></a>
+<a href="/?t=81309744" data-lgi="crown"><span>Le Sette Case</span></a>
+<a href="/?t=81309742" data-lgi="gate"><span>La citt&agrave;</span></a>
+<a href="/?t=81309747" data-lgi="hammer"><span>Mestieri</span></a>
+<a href="/?t=81309752" data-lgi="claws"><span>Bestiario</span></a>
+<a href="#contratti" data-lgi="contract"><span>Contratti</span></a>
+<a href="/?t=81309217" data-lgi="star"><span>Magia e Segni</span></a>
+<a href="/?t=81309749" data-lgi="flask"><span>La Bottega</span></a>
+<a href="/?f=65102892" data-lgi="mail"><span>Bacheca</span></a>
+</nav>
 
-<section class="lg-band lg-gazette" aria-label="La Gazzetta di Cintra">
-<header class="lg-gz-h"><p class="lg-kk">Scena seconda &middot; la piazza</p><h2>La Gazzetta di Cintra</h2><p class="lg-gz-d"><span data-cal="wd">&nbsp;</span> <b data-cal="d">&middot;</b> <span data-cal="m">&nbsp;</span>, <span data-cal="y">anno 1326</span></p></header>
-<div class="lg-gz-g">
-<div class="lg-news-col">
-<a class="lg-news is-lead" href="/?f=65102892"><small>Dalla Rocca</small><b>Si aprono le porte di Lilac &amp; Gooseberries</b><span>Il Tomo &egrave; completo, le schede si scrivono da subito. Il primo bando della Corona cerca nobili, mercanti, studenti della Torre, allievi di Kaer Le&ograve;n e gente del porto.</span></a>
-<a class="lg-news" href="/?f=65123483"><small>Dalla Porta del Mare</small><b>Si cercano volti nuovi</b><span>Prenota il volto, poi scrivi la scheda: il costruttore nel Tomo fa i conti al posto tuo.</span></a>
-<a class="lg-news" href="/?f=65123485"><small>Dal Colle</small><b>Le Sette Case cercano parenti</b><span>Figli cadetti, bastardi riconosciuti, vassalli e servitori: in Richieste e legami.</span></a>
-</div>
-<aside class="lg-gz-side">
-<div class="lg-cal">
-<p class="lg-kk">Il calendario</p>
-<div class="lg-cal-date"><b data-cal="d">&middot;</b><span><i data-cal="wd">&nbsp;</i><i data-cal="m">&nbsp;</i><i data-cal="y">anno 1326</i></span></div>
-<p class="lg-cal-se"><b data-cal="season">&nbsp;</b> <span data-cal="note"></span></p>
-<div class="lg-cal-moon"><span class="lg-cal-moon-i" data-cal="moon"></span><div><b data-cal="moon-n">la luna</b><small data-cal="moon-p"></small><em data-cal="moon-t"></em></div></div>
-<p class="lg-cal-feast">La prossima festa, <b data-cal="feast-n">&nbsp;</b>, &egrave; <em data-cal="feast">&nbsp;</em><small data-cal="feast-w"></small></p>
-</div>
-<div class="lg-wx" data-wz-wx="1">
-<p class="lg-kk">Il cielo sopra Cintra</p>
-<div class="lg-wx-row"><i class="wz-i wz-wx-i" data-ico="cloud"></i><div><b class="wz-wx-t">--&deg;</b><span class="wz-wx-d">il barcaiolo guarda il cielo&hellip;</span></div><small>vento <i class="wz-wx-w">&ndash;</i></small></div>
-<p class="wz-hunt"><i></i><span>Notizie dalle strade in arrivo&hellip;</span></p>
-</div>
-</aside>
-</div>
-</section>
-
-<section class="lg-board-s" aria-label="La bacheca della Porta del Mare">
-<header class="lg-sh"><p class="lg-kk">Scena terza &middot; la Porta del Mare</p><h2>Contratti della Corona</h2><p>I mostri non hanno firmato la pace. Gli avvisi si inchiodano alla Porta del Mare: chi ha una spada d&rsquo;argento, o abbastanza fegato, sa dove trovarli.</p></header>
-<div class="lg-board-g">
-<div class="lg-notices">
-<a class="lg-notice" href="/?f=65123542"><i class="lg-ct-nail" aria-hidden="true"></i><small>Contratto &middot; il Molo Nero</small><b>Affogatori sotto le banchine</b><span>Tre scaricatori spariti in una settimana. La gilda dei barcaioli paga, la Guardia guarda altrove.</span><em>150 corone</em></a>
-<a class="lg-notice" href="/?f=65123545"><i class="lg-ct-nail" aria-hidden="true"></i><small>Contratto &middot; il Bosco di Gwyn</small><b>Corna tra gli alberi</b><span>I boscaioli di Merla non tornano. Chi li ha cercati giura di aver visto un cranio di cervo che lo guardava.</span><em>400 corone</em></a>
-<a class="lg-notice" href="/?f=65123545"><i class="lg-ct-nail" aria-hidden="true"></i><small>Avviso &middot; Villa Uvaspina</small><b>Luci sul Cerchio di Pietre</b><span>Chi sa spiegare le luci sopra la Valle si presenti alla Casa Dunbrae. Si chiede discrezione.</span><em>da concordare</em></a>
-</div>
-<aside class="lg-beast" data-wz-beast="1"></aside>
-</div>
-</section>
-
-<section class="lg-houses-s" aria-label="Le Sette Case">
-<header class="lg-sh"><p class="lg-kk">Scena quarta &middot; la Sala dei Leoni</p><h2>Le Sette Case</h2><p>Favore della Corona, amore delle Piazze e oro in cassa, aggiornati a ogni luna dallo staff. Tocca uno stemma per leggere la casata.</p></header>
+<div class="lg-p-main">
+<div class="lg-p-board" data-wz-board="1"></div>
+<aside class="lg-p-side" aria-label="La citt&agrave;">
+<section class="lg-p-box"><h3><span data-cal="y">anno 1326</span> a Cintra</h3><ul class="lg-p-count" data-wz-count="1"><li class="is-none">Si contano le anime&hellip;</li></ul></section>
+<section class="lg-p-box"><h3>Ultimi arrivi</h3><ul class="lg-p-new" data-wz-new="1"><li class="is-none">Si sfoglia il registro&hellip;</li></ul></section>
+<section class="lg-p-box lg-p-hub al-latest"><div class="wg-hub"></div></section>
+<section class="lg-p-box" id="contratti"><h3>Contratti della Corona</h3><div class="lg-p-ct">
+<a class="lg-p-ct-i" href="/?f=65123542"><small>Contratto &middot; il Molo Nero</small><b>Affogatori sotto le banchine</b><span>Tre scaricatori spariti in una settimana. La gilda dei barcaioli paga, la Guardia guarda altrove.</span><em>150 corone</em></a>
+<a class="lg-p-ct-i" href="/?f=65123545"><small>Contratto &middot; il Bosco di Gwyn</small><b>Corna tra gli alberi</b><span>I boscaioli di Merla non tornano. Chi li ha cercati giura di aver visto un cranio di cervo che lo guardava.</span><em>400 corone</em></a>
+<a class="lg-p-ct-i" href="/?f=65123545"><small>Avviso &middot; Villa Uvaspina</small><b>Luci sul Cerchio di Pietre</b><span>Chi sa spiegare le luci sopra la Valle si presenti alla Casa Dunbrae. Si chiede discrezione.</span><em>da concordare</em></a>
+</div></section>
+<section class="lg-p-box lg-p-houses"><h3>Le Sette Case</h3>
 <div class="lg-inf" hidden>
 <i data-house="leonmar" data-inf="9,7,6"></i><i data-house="morvenna" data-inf="7,8,3"></i><i data-house="dunbrae" data-inf="6,6,8"></i><i data-house="corvaith" data-inf="8,3,6"></i><i data-house="ardael" data-inf="7,6,5"></i><i data-house="varn" data-inf="4,5,4"></i><i data-house="ostrade" data-inf="6,4,10"></i>
 </div>
 <div class="lg-hs-list" data-wz-houses="1"></div>
-<p class="lg-seat"><span>VIII</span>Nella Sala dei Leoni c&rsquo;&egrave; un ottavo seggio, coperto da un drappo grigio. Nessuno ne parla volentieri.</p>
 </section>
-
-<section class="lg-band lg-voices" aria-label="Voci di piazza">
-<div class="lg-vc-main al-latest">
-<p class="lg-kk">Scena quinta &middot; le voci di piazza</p>
-<h2>Ultimi messaggi</h2>
-<div class="wg-hub"></div>
-</div>
-<aside class="lg-vc-side">
-<div class="lg-inn"><p class="lg-kk">In piazza adesso</p><ul class="wz-inn-l" data-wz-online="1"><li class="is-none">Si contano i passanti&hellip;</li></ul></div>
-<div class="lg-staff"><p class="lg-kk">Lo staff</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
-<div class="wz-census lg-census"><p class="lg-kk">Chi vive a Cintra <b data-wz-pg="1">0</b></p><div data-wz-census="1"></div><a class="lg-more" href="/?f=65123466">Lo Schedario &rarr;</a></div>
+<section class="lg-p-box lg-beast" data-wz-beast="1"></section>
+<nav class="lg-p-btns" aria-label="Strumenti"><button type="button" data-lg-search="1" data-lgi="search"><span>Cerca</span></button><a href="/?f=65102896" data-lgi="book"><span>Il Tomo</span></a><a href="/?f=65123466" data-lgi="portrait"><span>Schedario</span></a></nav>
 </aside>
-</section>
+</div>
 
-<section class="lg-tomo-s" aria-label="Il Tomo">
-<header class="lg-sh"><p class="lg-kk">Scena sesta &middot; la biblioteca</p><h2>Il Tomo</h2><p>Quindici capitoli da sfogliare come diapositive: la citt&agrave;, le casate, la magia con il grimorio completo, la Bottega con il banco dell&rsquo;alchimista, il bestiario dei Leoni e il costruttore del personaggio.</p></header>
-<div class="lg-tomo-strip" data-wz-tomo="1"></div>
+<section class="lg-p-foot" aria-label="Il Continente">
+<div class="lg-p-f1"><span class="lg-p-map"><svg viewBox="0 0 132 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 64c9-3 12-14 22-17s14 6 24 3 12-16 24-15 16 9 24 7" stroke-width="1.2"/><path d="M4 72c10-2 18 0 27-3s15-9 25-8" stroke-width=".9" stroke-dasharray="2 3"/><path d="M22 40l3-6 3 6zM21 40h8M48 30l2-4 2 4zM60 52l2-4 2 4zM14 30c4-1 6 1 8 0" stroke-width=".9"/><path d="M30 56l4-3 4 3v5h-8zM34 53v-3" stroke-width="1"/><circle cx="100" cy="58" r="19" stroke-width="1"/><circle cx="100" cy="58" r="14" stroke-width=".6" stroke-dasharray="1 2.4"/><path d="M100 33l3.5 21.5L100 58l-3.5-3.5zM100 83l-3.5-21.5L100 58l3.5 3.5zM75 58l21.5-3.5L100 58l-3.5 3.5zM125 58l-21.5 3.5L100 58l3.5-3.5z" stroke-width=".9"/><path d="M100 27v-3M98.5 22.5h3" stroke-width=".9"/></g></svg></span><div>
+<p class="lg-p-stat"><b data-wz-pg="1">0</b> personaggi a Cintra &middot; <span data-cal="moon-n">la luna</span></p>
+<ul class="wz-inn-l" data-wz-online="1"><li class="is-none">Si contano i passanti&hellip;</li></ul>
+<div class="lg-wx" data-wz-wx="1"><div class="lg-wx-row"><i class="wz-i wz-wx-i" data-ico="cloud"></i><div><b class="wz-wx-t">--&deg;</b><span class="wz-wx-d">il barcaiolo guarda il cielo&hellip;</span></div><small>vento <i class="wz-wx-w">&ndash;</i></small></div><p class="wz-hunt"><i></i><span>Notizie dalle strade in arrivo&hellip;</span></p></div>
+</div></div>
+<div class="lg-p-f2"><span class="lg-p-sprig"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M16 112C40 84 56 60 92 18" stroke-width="1.4"/><path d="M42 80c-10-2-18 2-22 10 9 2 17-1 22-10zM58 58c10 0 17 6 18 15-9 0-16-6-18-15zM70 42c-8-5-17-4-23 3 8 4 16 3 23-3z" stroke-width="1"/></g><g class="lg-bloom"><circle cx="92" cy="18" r="3.4"/><circle cx="86" cy="14" r="2.8"/><circle cx="97" cy="25" r="3"/><circle cx="88" cy="24" r="3.2"/><circle cx="82" cy="20" r="2.6"/><circle cx="94" cy="32" r="2.7"/><circle cx="84" cy="29" r="2.9"/><circle cx="78" cy="26" r="2.4"/><circle cx="90" cy="38" r="2.5"/><circle cx="80" cy="35" r="2.6"/><circle cx="100" cy="18" r="2.4"/><circle cx="74" cy="32" r="2.2"/><circle cx="86" cy="44" r="2.2"/><circle cx="96" cy="12" r="2.2"/></g></svg></span><div class="lg-p-say" data-wz-say="1"><q>A Cintra anche le pietre ricordano chi le ha messe.</q><cite>detto della Citt&agrave; Bassa</cite></div></div>
+<a class="lg-p-f3" href="/?t=81309214"><span class="lg-p-arms" data-wz-arms="leonmar" data-size="84"></span><span class="lg-p-dest"><b>Scegli il tuo destino.</b><b>Scrivi la tua leggenda.</b><span class="lg-p-sword"><svg viewBox="0 0 220 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8h170l12 0-12 0" stroke-width="1"/><path d="M40 5.5h160l14 2.5-14 2.5H40z" stroke-width="1"/><path d="M60 8h138" stroke-width=".6"/><path d="M38 1v14M34 2.5l4 1.5 4-1.5M34 13.5l4-1.5 4 1.5" stroke-width="1.2"/><path d="M14 8h20" stroke-width="3"/><circle cx="9" cy="8" r="3.6" stroke-width="1.2"/></g></svg></span></span></a>
 </section>
 </div>
