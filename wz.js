@@ -12910,7 +12910,7 @@ var RA = {
     qa(".forum .big_list>li.wg-trow").forEach(function (li) {
       if (q("a", li) || q(".lg-zone-first", li)) return;
       li.classList.add("lg-zone-empty");
-      li.insertAdjacentHTML("beforeend", '<a class="lg-zone-first" href="' + esc(newH) + '">' + ico("quill") + "<span>Apri la prima giocata</span></a>");
+      li.insertAdjacentHTML("beforeend", '<span class="lg-zone-msg">Ancora nessuna giocata qui. La prima storia di questa terra tocca a te.</span><a class="lg-zone-first" href="' + esc(newH) + '">' + ico("quill") + "<span>Apri la prima giocata</span></a>");
     });
     d.documentElement.classList.add("lg-in-zone");
   }

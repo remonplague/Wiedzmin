@@ -5903,3 +5903,8 @@ html body .wg-sec-head .wg-sec-acts a.lg-zone-go{display:inline-flex!important; 
 .lg-zone-first{display:inline-flex; align-items:center; gap:10px; margin-left:16px; padding:9px 14px 8px; background:linear-gradient(180deg, #c9666b, #8c343a); border:1px solid #e08a8e; color:#fff!important; text-decoration:none!important; font:normal 700 10px/1 var(--f-cap); letter-spacing:.18em; text-transform:uppercase}
 .lg-zone-first .lg-ico{width:16px; height:16px}
 html body#forum.olf-game .forum .big_list>li.wg-trow.lg-zone-empty{grid-column:1/-1!important; display:flex!important; align-items:center!important; justify-content:center!important; flex-wrap:wrap; gap:10px; padding:28px 20px!important; background:var(--st-paper), linear-gradient(180deg, #ece3d1, #e0d4bc)!important; border:1px dashed #9f8f72!important; color:#5a4f43!important; font:italic 400 18px/1.4 'EB Garamond', serif!important}
+html body#forum .forum .big_list>li.wg-trow.lg-zone-empty>*:not(.lg-zone-msg):not(.lg-zone-first){display:none!important}
+html body#forum .forum .big_list>li.wg-trow.lg-zone-empty::before,html body#forum .forum .big_list>li.wg-trow.lg-zone-empty::after{content:none!important; display:none!important}
+html body#forum .forum .big_list>li.wg-trow.lg-zone-empty{flex-direction:column!important; gap:16px!important; padding:34px 20px!important; text-align:center}
+.lg-zone-msg{display:block; font:italic 400 19px/1.4 'EB Garamond', Georgia, serif; color:#4a4036}
+.lg-zone-first{margin-left:0}
