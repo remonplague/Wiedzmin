@@ -28,8 +28,8 @@ la homepage precedente e' in versioni/v2.
 | `wz.js` | Motore (registro dei personaggi, "Chi scrive?", Tocca a te, Messaggio Iride), scheda, calendario (anno reale meno 700, luna vera, feste), cielo sopra Cintra, tiri di dado, Sette Case, Tomo a diapositive e i suoi strumenti, dati del manuale. |
 | `forumfree/1-in-cima.html` | Riquadro HTML "in cima" (tutte le pagine): carica i tre file con il codice del commit. |
 | `forumfree/2-sotto-il-logo.html` | Riquadro "sotto il logo": vuoto. |
-| `forumfree/3-homepage.html` | Riquadro "homepage": le sei scene (fotogramma, invito, Gazzetta, Sette Case, voci di piazza, Tomo). |
-| `forumfree/4-in-fondo.html` | Riquadro "in fondo": i titoli di coda. |
+| `forumfree/3-homepage.html` | Riquadro "homepage": il portale (quadro con benvenuto e scorciatoie, fascia di icone, sezioni, mappa-frase-invito). |
+| `forumfree/4-in-fondo.html` | Riquadro "in fondo": il pannello della citta' (a destra in homepage e nelle sezioni; `data-pages` sceglie dove, aggiungere `topic` per le discussioni; qui si cambiano contratti e influenza delle Case) e i titoli di coda. |
 | `forumfree/colori-e-stili.css` | Base di emergenza in Colori e stili. |
 | `versioni/v1/` | La versione precedente (Wiedzmin, il Crocevia), completa, da rimettere se serve. |
 
