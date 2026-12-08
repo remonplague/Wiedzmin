@@ -5549,3 +5549,8 @@ html.lg-is-portal .al-rail{display:none!important}
 .lg-p-strip .lg-ico{width:19px; height:19px}
 html body::before, html.wg-light body::before{background:radial-gradient(ellipse 70% 45% at 50% -5%, rgba(160,175,195,.10), transparent 70%)!important}
 html.wg-light body::after{opacity:.6}
+html body#board .lg-p-board .board>li.skin_tbl{padding-left:0!important; padding-right:0!important; margin-left:0!important; margin-right:0!important}
+html body#board .lg-p-board .board .big_list{margin:0!important}
+.lg-p-cards small b, .lg-p-cards small i{display:inline!important; font:inherit!important; letter-spacing:0!important; text-transform:none!important; color:inherit!important}
+html body .board .big_list>li.wg-card.lg-row::before{width:56%!important; -webkit-mask-image:linear-gradient(90deg, transparent, rgba(0,0,0,.45) 45%, #000 90%)!important; mask-image:linear-gradient(90deg, transparent, rgba(0,0,0,.45) 45%, #000 90%)!important}
+:root{--row-eng-op:.3}
