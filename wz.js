@@ -12216,11 +12216,12 @@ var RA = {
     b.insertBefore(m, b.firstChild);
   }
   function heroFx() {
-    var h = q(".lg-hero");
+    var h = q(".lg-hero") || q(".lg-p-pic");
     if (!h || h.getAttribute("data-fx")) return;
     h.setAttribute("data-fx", "1");
     var t = q(".lg-hero-t", h);
     if (t) t.insertAdjacentHTML("afterbegin", CLAW);
+    else h.insertAdjacentHTML("afterbegin", CLAW);
     h.insertAdjacentHTML(
       "beforeend",
       '<div class="lg-mist is-1" aria-hidden="true"></div><div class="lg-mist is-2" aria-hidden="true"></div><canvas class="lg-motes" aria-hidden="true"></canvas>' +
@@ -12331,6 +12332,197 @@ var RA = {
   }
 
   /* =====================================================================
+     5. IL PORTALE: icone incise, stemmi delle sezioni, la homepage come il pannello di un gioco
+     ===================================================================== */
+  var ICO = {
+    book: "M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5v13",
+    calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h2M12 14h2M16 14h2M8 17h2M12 17h2",
+    swords: "M4 4l10.5 10.5M12 17l5-5M15.5 15.5L19 19M20 4L9.5 14.5M7 12l5 5M8.5 15.5L5 19",
+    quill: "M19 3C11 4 7 10 6 18l-1 3M19 3c-1 6-5 10-11 12M9 11h4",
+    link: "M9.5 14.5l5-5M8 11l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 16M16 13l2.5-2.5a3.5 3.5 0 0 0-5-5L11 8",
+    portrait: "M5 4h14v16H5zM12 7.5a2.5 2.5 0 1 0 .01 0M8 17c.8-2.4 2.2-3.5 4-3.5s3.2 1.1 4 3.5",
+    crown: "M4 18h16M4 18L3 8l5 4 4-7 4 7 5-4-1 10M12 14h.01",
+    houses: "M3 20h18M4 20v-8l4-3 4 3v8M12 20V9l4-4 4 4v11M7 20v-3h2v3M15 12h2",
+    tower: "M8 21V9h8v12M7 9h10M8 9V6h2v1.5h1.5V6h1v1.5H14V6h2v3M11 21v-4a1 1 0 0 1 2 0v4M12 1.8v2.4M10.8 3h2.4",
+    shield: "M12 3l7 2.6v5.2c0 4.7-3 8-7 10.2-4-2.2-7-5.5-7-10.2V5.6zM12 7v10M9.5 9.5h5",
+    berries: "M12 3v3M12 6c-2 0-3-1-4-2M9 9.5a2 2 0 1 0 .01 0M15 9.5a2 2 0 1 0 .01 0M12 13a2 2 0 1 0 .01 0M9 16.5a2 2 0 1 0 .01 0M15 16.5a2 2 0 1 0 .01 0",
+    gate: "M4 21V9l2-2 2 2v12M16 21V9l2-2 2 2v12M8 11h8v10M10 21v-4a2 2 0 0 1 4 0v4M8 14h8",
+    fleur: "M12 3c-2 2-2 5 0 8 2-3 2-6 0-8zM12 11c-1.5-3-5-3-6-1s1 4 3 3M12 11c1.5-3 5-3 6-1s-1 4-3 3M8 14h8M12 14v7M10 18h4",
+    mountain: "M3 19l6-10 3 4 3-5 6 11zM7.5 11.5l1.5 1 1.2-1.3M15 8l1.3 2 1.2-.8",
+    river: "M3 14l4-6 3 4 4-7 7 9M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0",
+    ship: "M4 16h16l-2 4H6zM12 3v13M12 5l6 8h-6M12 7l-5 6h5",
+    coins: "M4 7c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM4 7v4c0 1.1 2.2 2 5 2s5-.9 5-2V7M10 14c0-1.1 2.2-2 5-2s5 .9 5 2-2.2 2-5 2-5-.9-5-2zM10 14v4c0 1.1 2.2 2 5 2s5-.9 5-2v-4",
+    hammer: "M13 4l7 7-2 2-7-7zM12 7l-8 8 2 2 8-8M3 21h8",
+    tree: "M12 21v-7M12 15l-3-3M12 17l3-3M12 3c-4 0-7 3-7 6.5S8 15 12 15s7-2 7-5.5S16 3 12 3z",
+    sun: "M12 8a4 4 0 1 0 .01 0M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+    flag: "M5 21V4M5 4h12l-2.5 4L17 12H5",
+    signpost: "M12 3v18M12 5h7l2 2-2 2h-7M12 11H5l-2 2 2 2h7M9 21h6",
+    compass: "M12 3a9 9 0 1 0 .01 0M15.5 8.5l-2 5-5 2 2-5zM12 3v2M12 19v2M3 12h2M19 12h2",
+    tankard: "M5 8h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM15 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M5 8c0-2 1.5-3 3-3 .8-1 2.2-1.2 3-.5 1-.7 3-.3 3.5 1.2 1 .3 1 1.3.5 2.3M8.5 12v5M11.5 12v5",
+    dice: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10M12 6.6h.01M7.6 13.4h.01M9.4 16.6h.01M16.4 13.4h.01M14.6 16.6h.01",
+    candle: "M9 10h6v11H9zM12 10V8M12 8c-1.5-1.5-1-3.5 0-5 1 1.5 1.5 3.5 0 5zM7 21h10",
+    notice: "M5 5h14v15H5zM12 2.5v4M8.5 10h7M8.5 13h7M8.5 16h4",
+    scales: "M12 4v16M8 20h8M5 7h14M5 7l-3 6c0 1.7 1.3 3 3 3s3-1.3 3-3zM19 7l-3 6c0 1.7 1.3 3 3 3s3-1.3 3-3z",
+    star: "M12 3l2.2 6.3H21l-5.4 3.9 2.1 6.3L12 15.6l-5.7 3.9 2.1-6.3L3 9.3h6.8z",
+    flask: "M10 3h4M10 3v5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 8V3M7.5 14h9",
+    claws: "M6 4c2 5 2 11 0 16M11.5 3c2 6 2 12 0 18M17 4c2 5 2 11 0 16",
+    contract: "M6 3h10l3 3v15H6zM16 3v3h3M9 9h7M9 12h7M14 15.5a1.8 1.8 0 1 0 .01 0M13 17.2l-.8 2.8 1.8-1 1.8 1-.8-2.8",
+    mail: "M3 6h18v12H3zM3 6l9 7 9-7",
+    users: "M9 8a3 3 0 1 0 .01 0M3.5 19c.8-3.2 2.8-5 5.5-5s4.7 1.8 5.5 5M16 5.5a2.5 2.5 0 1 1 0 5M17.5 13.5c2 .4 3.2 2 3.7 4.5",
+    witcher: "M12 3a9 9 0 1 0 .01 0M12 6.5v11M9.2 9h5.6M12 17.5l-1.2-1.5h2.4z",
+    search: "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20",
+    mask: "M4 6c3 1.5 13 1.5 16 0 0 7-3 12-8 12S4 13 4 6zM8 10.5c1-.8 2-.8 3 0M13 10.5c1-.8 2-.8 3 0M10 14.5c1.2.8 2.8.8 4 0",
+  };
+  function ico(k, cls) {
+    return '<svg class="lg-ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICO[k] || ICO.shield) + '"/></svg>';
+  }
+  window.WZ_ICO = ico;
+  /* lo stemma di ogni sezione: per numero, poi per nome */
+  var EMB = {
+    65102892: "notice", 65102893: "quill", 65102894: "link", 65102896: "book", 65123466: "portrait",
+    65123541: "crown", 65123542: "houses", 65123543: "tower", 65123544: "shield", 65123545: "berries",
+    65123467: "gate", 65123468: "fleur", 65123469: "mountain", 65123470: "river", 65123471: "ship", 65123472: "coins",
+    65123473: "hammer", 65123474: "tree", 65123475: "sun", 65123476: "flag", 65123477: "signpost", 65123478: "compass",
+    65123479: "tankard", 65123480: "dice", 65123481: "candle", 65123482: "portrait", 65123483: "quill", 65123484: "mask", 65123485: "link",
+  };
+  var EMB_RX = [
+    [/tomo|regol|manual/i, "book"], [/sched|registro/i, "portrait"], [/volt/i, "mask"], [/richiest|legam|allean/i, "link"],
+    [/presenta/i, "quill"], [/bachec|avvis/i, "notice"], [/locanda|chiacch/i, "tankard"], [/gioc|contest/i, "dice"], [/conclus|archiv/i, "candle"],
+    [/corte|rocca|regn/i, "crown"], [/torre|magi/i, "tower"], [/leon|witcher|scuola/i, "shield"], [/mare|isol|port/i, "ship"],
+  ];
+  function embKey(li) {
+    var a = q('a[href*="?f="]', li),
+      m = a && (a.getAttribute("href") || "").match(/[?&]f=(\d+)/);
+    if (m && EMB[m[1]]) return EMB[m[1]];
+    var t = a ? a.textContent : "";
+    for (var i = 0; i < EMB_RX.length; i++) if (EMB_RX[i][0].test(t)) return EMB_RX[i][1];
+    return "shield";
+  }
+  function emblems() {
+    qa(".big_list>li.wg-card").forEach(function (li) {
+      if (q(".lg-emb", li)) return;
+      li.classList.add("lg-row");
+      li.insertAdjacentHTML("afterbegin", '<span class="lg-emb" aria-hidden="true">' + ico(embKey(li)) + "</span>");
+    });
+  }
+  function pad3(n) {
+    return ("00" + n).slice(-3);
+  }
+  function cast2() {
+    return window.OLF_PG && window.OLF_PG.all
+      ? window.OLF_PG.all()
+          .then(function (l) {
+            return (l || []).filter(function (c) {
+              return c && c.nome;
+            });
+          })
+          .catch(function () {
+            return [];
+          })
+      : Promise.resolve([]);
+  }
+  /* chi vive a Cintra, in numeri */
+  function counts(list) {
+    var box = q("[data-wz-count]");
+    if (!box) return;
+    var rows = [
+      ["wit", "Witcher", "witcher"],
+      ["mag", "Maghi e maghe", "star"],
+      ["nob", "Le Sette Case", "crown"],
+      ["ant", "Elfi e nani", "tree"],
+      ["com", "Gente comune", "houses"],
+    ];
+    var n = { wit: 0, mag: 0, nob: 0, ant: 0, com: 0 },
+      HO = (window.WZ_DATA || {}).houses || [];
+    list.forEach(function (c) {
+      var s = window.excSide ? window.excSide(c) : null,
+        k = s && s.k,
+        v = window.NR && window.NR.villageOf ? window.NR.villageOf(c) || {} : {},
+        mage = /mag/i.test((v.k || "") + " " + (c.villaggio || "")),
+        noble = HO.some(function (h) {
+          return String(c.casata || "").toLowerCase().indexOf(h.n.toLowerCase()) >= 0;
+        });
+      if (k === "wit") n.wit++;
+      if (mage) n.mag++;
+      if (noble) n.nob++;
+      if (k === "elf" || k === "nan") n.ant++;
+      if (k !== "wit" && !mage && !noble) n.com++;
+    });
+    box.innerHTML = rows
+      .map(function (r) {
+        return '<li data-k="' + r[0] + '">' + ico(r[2]) + "<span>" + r[1] + "</span><b>" + pad3(n[r[0]]) + "</b></li>";
+      })
+      .join("");
+    qa("[data-wz-pg]").forEach(function (t) {
+      t.textContent = list.length;
+    });
+  }
+  /* gli ultimi arrivati: le schede piu' recenti */
+  function arrivals(list) {
+    var box = q("[data-wz-new]");
+    if (!box) return;
+    var l = list.slice().sort(function (a, b) {
+      return (+b.t || 0) - (+a.t || 0);
+    }).slice(0, 5);
+    box.innerHTML = l.length
+      ? l.map(function (c) {
+          var v = (window.NR && window.NR.villageOf && window.NR.villageOf(c)) || {};
+          return (
+            '<li><a href="/?t=' + esc(c.t) + '"><span class="lg-p-crest">' + (window.OLF_GLYPH && v.k ? window.OLF_GLYPH(v) : esc(c.nome.charAt(0))) + "</span>" +
+            "<span><b>" + esc(c.nome) + "</b><small>" + esc([v.short || c.villaggio, c.natale].filter(Boolean).join(" · ")) + "</small></span></a></li>"
+          );
+        }).join("")
+      : '<li class="is-none">Nessuno, per ora: il primo nome &egrave; il tuo.</li>';
+  }
+  /* le frasi sotto il rametto: cambiano a ogni visita */
+  var SAYS = [
+    ["Il contratto dice “un mostro”. Non dice quale.", "Radomir di Ard Carraigh, maestro d’armi"],
+    ["La magia non è un dono. È un debito, e gli interessi li paga il corpo.", "Zofia Wierzba, magistra della Torre"],
+    ["A Cintra anche le pietre ricordano chi le ha messe.", "detto della Città Bassa"],
+    ["Sette case, sette verità, e un seggio vuoto che le ascolta tutte.", "un usciere della Sala dei Leoni"],
+    ["Chi ha visto le luci sopra la Valle non ne parla. Chi ne parla, non le ha viste.", "un vignaiolo di Uvaspina"],
+    ["La pace è una tregua che ha imparato le buone maniere.", "un diplomatico di Ardael"],
+    ["L’argento per i mostri, l’acciaio per gli uomini, la pazienza per tutti gli altri.", "proverbio di Kaer Leòn"],
+  ];
+  function says() {
+    var box = q("[data-wz-say]");
+    if (!box || box.getAttribute("data-on")) return;
+    box.setAttribute("data-on", "1");
+    var s = SAYS[Math.floor(Math.random() * SAYS.length)];
+    box.innerHTML = "<q>" + esc(s[0]) + "</q><cite>" + esc(s[1]) + "</cite>";
+  }
+  function portal() {
+    var p = q(".lg-portal");
+    if (!p) return;
+    var slot = q("[data-wz-board]", p),
+      b = q(".container > ul.board") || q("ul.board");
+    if (slot && b && !slot.contains(b)) slot.appendChild(b);
+    if (p.getAttribute("data-on")) return;
+    p.setAttribute("data-on", "1");
+    d.documentElement.classList.add("lg-is-portal");
+    qa("[data-lgi]", p).forEach(function (e) {
+      e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
+    });
+    qa("[data-lg-search]", p).forEach(function (bt) {
+      bt.addEventListener("click", function () {
+        var t = q(".wg-fn-trigger");
+        if (t) t.click();
+      });
+    });
+    qa("[data-wz-arms]", p).forEach(function (e) {
+      var h = ((window.WZ_DATA || {}).houses || []).filter(function (x) {
+        return x.k === e.getAttribute("data-wz-arms");
+      })[0];
+      if (h && window.WZ_ARMS) e.innerHTML = window.WZ_ARMS(h, +e.getAttribute("data-size") || 96);
+    });
+    says();
+    cast2().then(function (l) {
+      counts(l);
+      arrivals(l);
+    });
+  }
+
+  /* =====================================================================
      AVVIO
      ===================================================================== */
   /* in homepage: la pellicola dei capitoli */
@@ -12342,11 +12534,18 @@ var RA = {
   }
   /* sulla pagina principale le categorie si alternano: avorio, banda nera, avorio */
   function bands() {
+    if (q(".lg-portal")) return;
     qa(".board>li.skin_tbl").forEach(function (li, i) {
       li.classList.toggle("lg-dark", i % 2 === 1);
     });
   }
   function run() {
+    try {
+      portal();
+    } catch (e) {}
+    try {
+      emblems();
+    } catch (e) {}
     try {
       bands();
     } catch (e) {}
