@@ -9464,6 +9464,7 @@ var WG_CONFIG = {
   }
   function home() {
     prestavolti();
+    houses();
     if (B.id !== "board") return;
     icons();
     calendar();
@@ -12491,6 +12492,101 @@ var RA = {
     var s = SAYS[Math.floor(Math.random() * SAYS.length)];
     box.innerHTML = "<q>" + esc(s[0]) + "</q><cite>" + esc(s[1]) + "</cite>";
   }
+  /* il pannello della citta': vive nel riquadro in fondo (uno solo per tutto il forum) e si sposta
+     accanto al contenuto. data-pages dice dove: home (la homepage), forum (le sezioni), topic (le discussioni). */
+  function sideYear(a) {
+    var fy = q("[data-wz-year]"),
+      y = (fy && +fy.getAttribute("data-wz-year")) || new Date().getFullYear() - 700;
+    qa("[data-lgy]", a).forEach(function (e) {
+      e.textContent = "anno " + y;
+    });
+  }
+  /* gli ultimi messaggi: in homepage li prepara il motore, altrove si mostrano dall'ultima visita alla homepage */
+  function hubKeep() {
+    var hub = q(".lg-portal .wg-hub, #lg-side .wg-hub[data-wg]");
+    if (!hub || !q(".wg-recent-item", hub)) return;
+    var f = q('[data-pane="forum"] .wg-recent-list', hub),
+      g = q('[data-pane="gdr"] .wg-recent-list', hub);
+    store("wz:lg-recent", { t: Date.now(), f: f ? f.innerHTML : "", g: g ? g.innerHTML : "" });
+  }
+  function hubShow(a) {
+    var hub = q(".wg-hub", a);
+    if (!hub || hub.getAttribute("data-wg") || hub.getAttribute("data-lg")) return;
+    var c = store("wz:lg-recent");
+    hub.setAttribute("data-lg", "1");
+    if (!c || (!c.f && !c.g)) {
+      hub.innerHTML = '<p class="wg-recent-empty">Gli ultimi messaggi si leggono in <a href="/">piazza</a>.</p>';
+      return;
+    }
+    hub.innerHTML =
+      '<div class="wg-hub-tabs" role="tablist"><button type="button" role="tab" data-lgh="f" class="on">' + ico("quill") + "<span>Forum</span></button>" +
+      '<button type="button" role="tab" data-lgh="g">' + ico("swords") + "<span>GDR</span></button></div>" +
+      '<div class="wg-hub-pane on" data-lgp="f"><div class="wg-recent-list">' + (c.f || '<p class="wg-recent-empty">Nessuna attivit&agrave; da mostrare.</p>') + "</div></div>" +
+      '<div class="wg-hub-pane" data-lgp="g"><div class="wg-recent-list">' + (c.g || '<p class="wg-recent-empty">Nessuna attivit&agrave; da mostrare.</p>') + "</div></div>";
+    hub.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lgh]");
+      if (!b) return;
+      var k = b.getAttribute("data-lgh");
+      qa("[data-lgh]", hub).forEach(function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      qa("[data-lgp]", hub).forEach(function (x) {
+        x.classList.toggle("on", x.getAttribute("data-lgp") === k);
+      });
+    });
+  }
+  function side() {
+    var a = q("#lg-side");
+    if (!a) return;
+    var where = B.id === "board" ? "home" : B.id,
+      pages = String(a.getAttribute("data-pages") || "home forum").toLowerCase().split(/[\s,]+/);
+    sideYear(a);
+    if (pages.indexOf(where) < 0) return;
+    if (!a.getAttribute("data-lgc")) {
+      a.setAttribute("data-lgc", "1");
+      cast2().then(function (l) {
+        counts(l);
+        arrivals(l);
+      });
+      qa("[data-lgi]", a).forEach(function (e) {
+        e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
+      });
+      qa("[data-lg-search]", a).forEach(function (bt) {
+        bt.addEventListener("click", function () {
+          var t = q(".wg-fn-trigger");
+          if (t) t.click();
+        });
+      });
+    }
+    if (where === "home") {
+      var m = q(".lg-portal .lg-p-main");
+      if (m && a.parentNode !== m) m.appendChild(a);
+      if (m) a.hidden = false;
+      return;
+    }
+    if (a.parentNode && a.parentNode.classList && a.parentNode.classList.contains("lg-p-main")) return;
+    if (!(window.WG && window.WG.ready)) return;
+    var start = q(".container>.wg-sec-head") || q(".container>.wg-tp-head") || q(".container>ul.nav") || q(".container>.nav");
+    if (!start) return;
+    var main = d.createElement("div"),
+      col = d.createElement("div");
+    main.className = "lg-p-main is-inner";
+    col.className = "lg-p-col";
+    start.parentNode.insertBefore(main, start.nextSibling);
+    var n = main.nextSibling;
+    while (n) {
+      var nx = n.nextSibling;
+      if (n.nodeType === 1 && (n.id === "c_up" || /(^|\s)(al-partners|stats)(\s|$)/.test(n.className || ""))) break;
+      col.appendChild(n);
+      n = nx;
+    }
+    main.appendChild(col);
+    main.appendChild(a);
+    a.hidden = false;
+    d.documentElement.classList.add("lg-has-side");
+    hubShow(a);
+  }
+  window.WZ_SIDE = side;
   function portal() {
     var p = q(".lg-portal");
     if (!p) return;
@@ -12501,9 +12597,10 @@ var RA = {
     if (p.getAttribute("data-lgp")) return;
     p.setAttribute("data-lgp", "1");
     qa("[data-lgi]", p).forEach(function (e) {
-      e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
+      if (!e.closest("#lg-side")) e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
     });
     qa("[data-lg-search]", p).forEach(function (bt) {
+      if (bt.closest("#lg-side")) return;
       bt.addEventListener("click", function () {
         var t = q(".wg-fn-trigger");
         if (t) t.click();
@@ -12516,10 +12613,6 @@ var RA = {
       if (h && window.WZ_ARMS) e.innerHTML = window.WZ_ARMS(h, +e.getAttribute("data-size") || 96);
     });
     says();
-    cast2().then(function (l) {
-      counts(l);
-      arrivals(l);
-    });
   }
 
   /* =====================================================================
@@ -12542,6 +12635,12 @@ var RA = {
   function run() {
     try {
       portal();
+    } catch (e) {}
+    try {
+      side();
+    } catch (e) {}
+    try {
+      hubKeep();
     } catch (e) {}
     try {
       emblems();
