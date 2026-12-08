@@ -1,0 +1,69 @@
+<!-- WIEDZMIN - HOMEPAGE: il Crocevia di notte (il bosco, la nebbia, la luna vera di stanotte, i fuochi fatui e il cartello con le strade del Continente); la bacheca degli incarichi, le voci di locanda, il calendario con la luna e le feste elfiche, il cielo sopra Novigrad, chi c'e' alla locanda, lo staff, e chi cammina sul Continente. Stile in wz.css, script in wz.js (GitHub: remonplague/Wiedzmin).
+     data-wz-year: l'anno di gioco. Vuoto = "anno da decidere". Per esempio data-wz-year="1272".
+     Gli avvisi della bacheca si cambiano qui sotto (blocchi "wz-notice"). -->
+<div class="wz-home" data-wz-cal="1" data-wz-year="">
+<section class="wz-hero" id="wz-land" aria-label="Benvenuto su Wiedzmin">
+<div class="wz-hero-bg" aria-hidden="true"></div>
+<div class="wz-hero-moon" aria-hidden="true"><span data-cal="moon"></span></div>
+<div class="wz-mist is-1" aria-hidden="true"></div>
+<div class="wz-trees" data-wz-trees="1" aria-hidden="true"></div>
+<div class="wz-mist is-2" aria-hidden="true"></div>
+<canvas class="wz-wisps" aria-hidden="true"></canvas>
+<div class="wz-hero-grid">
+<div class="wz-hero-t">
+<p class="wz-k"><span>Il Continente</span><span data-wz-ic="y">gdr play by forum</span><span>personaggi originali</span></p>
+<h1 class="wz-word">Wiedzmin</h1>
+<p class="wz-sub">mostri, maghi e strade che non portano mai dove promettono</p>
+<p class="wz-lede">Il Nord brucia le streghe e paga i witcher il meno possibile. Nilfgaard guarda da sud, paziente. Gli elfi ricordano, i nani contano, i maghi tramano, e nelle paludi qualcosa si nutre di chi passa. Al Crocevia la strada si divide: scegli la tua.</p>
+<div class="wz-cta"><a class="wz-btn is-main" href="/?f=65123483">Scrivi la scheda</a><a class="wz-btn" href="/?f=65102896">Il Tomo</a><a class="wz-btn is-ghost" href="/?f=65123484">Prenota un volto</a></div>
+</div>
+<nav class="wz-post" aria-label="Il cartello del Crocevia: le strade del Continente">
+<span class="wz-pole" aria-hidden="true"></span>
+<a class="wz-board is-r" href="/?f=65123467"><b>Novigrad</b><small>Redania</small></a>
+<a class="wz-board is-l" href="/?f=65123468"><b>Vizima</b><small>Temeria &middot; Velen</small></a>
+<a class="wz-board is-r" href="/?f=65123469"><b>Kaer Morhen</b><small>Kaedwen</small></a>
+<a class="wz-board is-l" href="/?f=65123471"><b>Skellige</b><small>oltre il mare</small></a>
+<a class="wz-board is-r" href="/?f=65123473"><b>Mahakam</b><small>Terre Antiche</small></a>
+<a class="wz-board is-l" href="/?f=65123475"><b>Nilfgaard</b><small>a sud dello Yaruga</small></a>
+<a class="wz-board is-r is-small" href="/?f=65123477"><b>Il Sentiero</b><small>ovunque, di notte</small></a>
+<span class="wz-lantern" aria-hidden="true"><i></i></span>
+<span class="wz-paper" aria-hidden="true">Cercasi gente con fegato. Pagamento alla consegna.</span>
+</nav>
+</div>
+</section>
+
+<section class="wz-hall" aria-label="La sala della locanda">
+<div class="wz-notices">
+<p class="wz-kk"><i class="wz-i" data-ico="nail"></i>La bacheca degli incarichi</p>
+<a class="wz-notice" href="/?t=81309219"><time><b>07</b>dic</time><span><b>Il Crocevia &egrave; aperto</b><small>Wiedzmin apre le porte: l&rsquo;anno di gioco lo scegliamo insieme, le schede si scrivono da subito.</small></span></a>
+<a class="wz-notice" href="/?f=65123483"><time><b>07</b>dic</time><span><b>Si cercano viandanti</b><small>Prenota il volto, poi scrivi la scheda: fino a sei personaggi per account.</small></span></a>
+<a class="wz-notice" href="/?f=65123485"><time><b>07</b>dic</time><span><b>Compagni di strada</b><small>Fratelli, rivali, vecchi debiti e amori sbagliati: in Richieste e legami.</small></span></a>
+</div>
+<div class="wz-latest al-latest">
+<p class="wz-kk"><i class="wz-i" data-ico="mug"></i>Voci di locanda</p>
+<div class="wg-hub"></div>
+</div>
+<aside class="wz-side">
+<div class="wz-cal">
+<p class="wz-kk"><i class="wz-i" data-ico="calendar"></i>Il calendario <small data-cal="y">anno da decidere</small></p>
+<div class="wz-cal-date"><b data-cal="d">&middot;</b><span><i data-cal="wd">&nbsp;</i><i data-cal="m">&nbsp;</i></span></div>
+<p class="wz-cal-se" data-cal="season">&nbsp;</p>
+<p class="wz-cal-note" data-cal="note"></p>
+<div class="wz-cal-moon"><span class="wz-cal-moon-i" data-cal="moon"></span><div><b data-cal="moon-n">la luna</b><small data-cal="moon-p"></small><em data-cal="moon-t"></em></div></div>
+<p class="wz-cal-feast"><span>La prossima festa elfica, <b data-cal="feast-n">&nbsp;</b>, &egrave; <em data-cal="feast">&nbsp;</em></span><small data-cal="feast-w"></small></p>
+</div>
+<div class="wz-wx" data-wz-wx="1">
+<p class="wz-kk"><i class="wz-i" data-ico="wind"></i>Il cielo sopra Novigrad</p>
+<div class="wz-wx-row"><i class="wz-i wz-wx-i" data-ico="cloud"></i><div><b class="wz-wx-t">--&deg;</b><span class="wz-wx-d">il barcaiolo guarda il cielo&hellip;</span></div><small>vento <i class="wz-wx-w">&ndash;</i></small></div>
+<p class="wz-hunt"><i></i><span>Notizie dalle strade in arrivo&hellip;</span></p>
+</div>
+<div class="wz-inn"><p class="wz-kk"><i class="wz-i" data-ico="users"></i>Alla locanda <small>chi c&rsquo;&egrave; adesso</small></p><ul class="wz-inn-l" data-wz-online="1"><li class="is-none">Si contano i boccali&hellip;</li></ul></div>
+<div class="wz-staff"><p class="wz-kk"><i class="wz-i" data-ico="shield"></i>Lo staff</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+</aside>
+</section>
+
+<section class="wz-census" aria-label="Chi cammina sul Continente">
+<header class="wz-cs-h"><p class="wz-kk"><i class="wz-i" data-ico="road"></i>Chi cammina sul Continente</p><h2><b data-wz-pg="1">0</b> personaggi in cammino</h2><a href="/?f=65123466">Lo Schedario</a></header>
+<div data-wz-census="1"></div>
+</section>
+</div>

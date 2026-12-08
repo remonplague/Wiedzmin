@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap');
+/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Wiedzmin: la grafica completa arriva da GitHub (wz.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .wz-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+:root {--page: #0B0D0C; --frame: #101312; --panel: #141817; --panel2: #191E1C; --panel3: #212725; --tile: #272E2B; --head: #0B0D0C; --line: #1E2422; --line2: #2A322F; --line3: #3F4945; --text: #D8D5CA; --text-strong: #F1EEE5; --soft: #C2BFB4; --muted: #999789; --dim: #827F73; --faint: #65645B; --gold: #C9CED4; --gold-text: #C9CED4; --red: #A8382F; --radius: 4px; --f-display:'Cormorant Garamond', Georgia, serif; --f-text:'Alegreya', 'Segoe UI', Arial, sans-serif; --f-quote:'Cormorant Garamond', Georgia, serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.wz-skin) body{font:400 14px/1.6 'Alegreya','Segoe UI',Arial,'Segoe UI',Arial,sans-serif; color:#D8D5CA; background:#0B0D0C radial-gradient(ellipse 70% 360px at 50% 0, rgba(201,206,212,.13), transparent 70%) no-repeat}
+html:not(.wz-skin) ::selection{background:rgba(201,206,212,.3)}
+html:not(.wz-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#0B0D0C!important; border-bottom:1px solid #2A322F; box-shadow:0 1px 0 rgba(201,206,212,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.wz-skin) body>div:has(>.menuwrap)::before{content:'Wiedzmin'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.02em; text-transform:none; color:#F1EEE5}
+html:not(.wz-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.wz-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.wz-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.wz-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.wz-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.wz-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #2A322F}
+html:not(.wz-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.wz-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2A322F; border-radius:5px; background:#191E1C center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.wz-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.wz-skin) .menuwrap>ul>li.menu>a:hover{border-color:#C9CED4; background-color:#272E2B}
+html:not(.wz-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#C9CED4; border-radius:50%}
+html:not(.wz-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.wz-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#C9CED4; font:600 9px/1 'Alegreya','Segoe UI',Arial,sans-serif!important; font-style:normal; color:#101312!important}
+html:not(.wz-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Cormorant Garamond',Georgia,serif; color:#C2BFB4; transition:color .2s}
+html:not(.wz-skin) .menuwrap>ul>li.menu>a:hover::before{color:#F1EEE5}
+html:not(.wz-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.wz-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.right>li.rss>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2A322F; border-radius:5px; background:#191E1C; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.wz-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'Alegreya','Segoe UI',Arial,sans-serif; color:#C2BFB4}
+html:not(.wz-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#C9CED4}
+html:not(.wz-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.wz-skin) .menuwrap>ul.right>li.help>a::before{content:'\2726'}
+html:not(.wz-skin) .menuwrap li ul{background:#141817!important; border:1px solid #3F4945!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.wz-skin) .menuwrap li ul a, html:not(.wz-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'Alegreya','Segoe UI',Arial,'Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#D8D5CA!important; text-decoration:none!important}
+html:not(.wz-skin) .menuwrap li ul a:hover{background:rgba(201,206,212,.12)!important; color:#F1EEE5!important}
+html:not(.wz-skin) .menuwrap input{width:150px; padding:7px 14px; background:#101312!important; border:1px solid #2A322F!important; border-radius:18px; color:#D8D5CA!important; font:13px 'Alegreya','Segoe UI',Arial,sans-serif}
+html:not(.wz-skin) .container{max-width:1180px; background:#101312; border-left:1px solid #1E2422; border-right:1px solid #1E2422}
+html:not(.wz-skin) .container a{color:#C9CED4}
+html:not(.wz-skin) .container a:hover{color:#F1EEE5}
+html:not(.wz-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #191E1C, #0B0D0C) !important; border-bottom:1px solid #2A322F}
+html:not(.wz-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.wz-skin) .container>.header::before{content:'Il Continente \00B7\20 GDR play by forum'; display:block; margin:0 0 14px; font:500 10px/1 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#C9CED4}
+html:not(.wz-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #C9CED4, transparent)}
+html:not(.wz-skin) .container>.header a, html:not(.wz-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#F1EEE5!important; text-decoration:none!important}
+html:not(.wz-skin) .container>h1.header a, html:not(.wz-skin) .container>h1.header span{font-size:46px!important}
+html:not(.wz-skin) .container a{text-decoration:none}
+html:not(.wz-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#827F73}
+html:not(.wz-skin) ul.nav img, html:not(.wz-skin) .navsub a img{display:none}
+html:not(.wz-skin) ul.nav a{margin-right:16px}
+html:not(.wz-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#C9CED4; color:#101312!important; font:600 10px/1 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.wz-skin) .skin_tbl{margin:0 14px 20px; background:#141817; border:1px solid #2A322F}
+html:not(.wz-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(201,206,212,.18), transparent 60%), #191E1C !important}
+html:not(.wz-skin) .mback_left, html:not(.wz-skin) .mback_right{background:none!important; width:0}
+html:not(.wz-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #2A322F}
+html:not(.wz-skin) .mtitle, html:not(.wz-skin) .mtitle a, html:not(.wz-skin) .mback_center h1{margin:0; font:400 21px/1.2 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.05em; color:#F1EEE5!important; text-transform:none!important; text-decoration:none!important}
+html:not(.wz-skin) .mainbg{background:none!important}
+html:not(.wz-skin) .mback_center{text-align:center}
+html:not(.wz-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.wz-skin) .board .mtitle, html:not(.wz-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.wz-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #C9CED4, transparent)}
+html:not(.wz-skin) .big_list .aa img{display:none}
+html:not(.wz-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #C9CED4; transform:rotate(45deg)}
+html:not(.wz-skin) .big_list .web a{text-decoration:none!important}
+html:not(.wz-skin) .big_list .web a:hover{color:#C9CED4!important}
+html:not(.wz-skin) .big_list .yy em{font-style:normal; color:#F1EEE5}
+html:not(.wz-skin) .big_list>li{background:none!important; border-color:#1E2422!important}
+html:not(.wz-skin) .big_list>li:hover{background:#191E1C!important}
+html:not(.wz-skin) .big_list .web a{font:400 18px/1.25 'Cormorant Garamond',Georgia,Georgia,serif; color:#F1EEE5!important}
+html:not(.wz-skin) .big_list .desc{font:400 15px/1.5 'Cormorant Garamond',Georgia,Georgia,serif; color:#999789}
+html:not(.wz-skin) .big_list .zz, html:not(.wz-skin) .big_list .zz a, html:not(.wz-skin) .big_list .stats{font-size:11px; color:#827F73}
+html:not(.wz-skin) li.post{margin:0 0 14px; background:#141817!important; border:1px solid #2A322F}
+html:not(.wz-skin) li.post td.left{background:#101312!important; border-right:1px solid #1E2422; color:#999789}
+html:not(.wz-skin) li.post .nick a{font:400 18px/1.2 'Cormorant Garamond',Georgia,Georgia,serif; color:#F1EEE5!important}
+html:not(.wz-skin) li.post td.right, html:not(.wz-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'Cormorant Garamond',Georgia,Georgia,serif; color:#D8D5CA}
+html:not(.wz-skin) .title, html:not(.wz-skin) .darkbar, html:not(.wz-skin) .navsub{background:#191E1C!important; border-color:#2A322F!important; color:#999789}
+html:not(.wz-skin) .quote, html:not(.wz-skin) .code{background:#191E1C!important; border:0!important; border-left:2px solid #C9CED4!important; color:#C2BFB4}
+html:not(.wz-skin) .quote_top, html:not(.wz-skin) .code_top{font:500 10px/1.4 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#999789}
+html:not(.wz-skin) .container input[type=text], html:not(.wz-skin) .container input[type=password], html:not(.wz-skin) .container textarea, html:not(.wz-skin) .container select{background:#101312; border:1px solid #2A322F; color:#D8D5CA; font-family:'Alegreya','Segoe UI',Arial,sans-serif}
+html:not(.wz-skin) .container input.forminput, html:not(.wz-skin) .container input[type=submit], html:not(.wz-skin) .container input[type=button], html:not(.wz-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#C9CED4; color:#101312; font:600 10px/1 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.wz-skin) .container input.forminput:hover, html:not(.wz-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.wz-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#101312 radial-gradient(ellipse 60% 420px at 50% 210px, rgba(201,206,212,.16), transparent 70%) no-repeat}
+html:not(.wz-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; pointer-events:none; opacity:.95; height:200px; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 320%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath fill=%22%23141318%22 d=%22M0 320V188l80-38 70 25 80-55 70 40 80-60 70 50 70-25 80 40 90-70 70 45 80-30 80 40 80-45 80 40 60-25 60 20v180z%22/%3E%3Cpath fill=%22%230F0E12%22 d=%22M0 320v-90l60-20 60 25 80-45 70 35 60-25 70 40 70-25 90 35 80-20 60-25 80 25 80-45 70 30 80-20 80 35 60-20 50 10v100z%22/%3E%3Cpath fill=%22%2309090B%22 d=%22M780 320l20-70 30-14 20-36h50l30 18 20 26 25 76zM846 200v-62l7-14 7 14v62zM866 200v-46l11-12 11 12v46zM891 200v-58l15-16 15 16v58zM924 214v-38l5-9 5 9v38z%22/%3E%3Cpath fill=%22%23060607%22 d=%22M0 320v-70l40-4 50 16 60-4 60 14 40-6 30 54zM330 320l20-50 50-8 70 14 90-6 80 14 120-6 40 42zM975 320l25-40 60-10 60 14 80-8v44z%22/%3E%3C/svg%3E") center bottom / cover no-repeat}
+html:not(.wz-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.wz-skin) body.error .container>.header a, html:not(.wz-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.wz-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.wz-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.wz-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.wz-skin) body.error .msg::before{content:'\2726'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #E2873A 0, #C9CED4 42%, #C9CED4 78%, #2A322F 100%); box-shadow:0 0 0 12px #101312, 0 0 0 13px rgba(201,206,212,.6), 0 0 0 26px #101312, 0 0 0 27px rgba(201,206,212,.32), 0 0 0 40px #101312, 0 0 0 41px rgba(201,206,212,.14), 0 24px 70px rgba(201,206,212,.3); font:400 58px/1 'Cormorant Garamond',Georgia,serif; color:#101312; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.wz-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #191E1C, #141817); border:1px solid #3F4945; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.wz-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #C9CED4 14%, #C9CED4 86%, transparent)}
+html:not(.wz-skin) body.error .msg .skin_tbl::after{content:'\2726'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Cormorant Garamond',Georgia,serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.wz-skin) body.error .msg table.mback{background:none!important}
+html:not(.wz-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.wz-skin) body.error .msg .mback_center::before{content:none}
+html:not(.wz-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.wz-skin) body.error .msg .mtitle::before{content:'Rapporto della vedetta'; display:block; margin:0 0 12px; font:500 10px/1 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#C9CED4}
+html:not(.wz-skin) body.error .msg .mtitle::after{content:'Questa pagina non risponde all\2019 appello'; display:block; font:400 34px/1.15 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.04em; color:#F1EEE5}
+html:not(.wz-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.wz-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.wz-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#C2BFB4}
+html:not(.wz-skin) body.error .msg ul.list>li>br, html:not(.wz-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.wz-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.wz-skin) body.error .msg ul.list .alert::before{content:'La pagina che cerchi si \E8\20 persa nella nebbia, oppure lo staff non ti ha ancora dato il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Cormorant Garamond',Georgia,Georgia,serif; color:#C2BFB4}
+html:not(.wz-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(201,206,212,.4); border-left:3px solid #C9CED4; background:rgba(201,206,212,.08); font:500 14px/1.5 'Alegreya','Segoe UI',Arial,sans-serif; color:#F1EEE5}
+html:not(.wz-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.wz-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #2A322F}
+html:not(.wz-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#827F73}
+html:not(.wz-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.wz-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.wz-skin) body.error .msg ul.list>li ul a, html:not(.wz-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #3F4945; font:500 9.5px/1.2 'Alegreya','Segoe UI',Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#C2BFB4!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.wz-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.wz-skin) body.error .msg ul.list>li ul a:hover{border-color:#C9CED4; color:#F1EEE5!important}
+html:not(.wz-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.wz-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.wz-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.wz-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.wz-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
+
+/* ---------- Oltre la Foschia: pagina di errore, persi nel Labirinto ---------- */
+html:not(.wz-skin) body.error .msg::before{content:'\2726'!important; font-family:'Cormorant Garamond',Georgia,serif!important; font-weight:700!important; background:radial-gradient(circle at 35% 30%, #2A322F, #101312)!important; border:2px solid #C9CED4!important; box-shadow:inset 0 0 0 4px #101312, inset 0 0 0 5px rgba(240,207,134,.5), 0 0 40px rgba(255,179,71,.25)!important; color:#C9CED4!important}
+html:not(.wz-skin) body.error .msg .skin_tbl::after{content:'\2726'!important; font-family:'Cormorant Garamond',Georgia,serif!important}
+html:not(.wz-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#C9CED4!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
+html:not(.wz-skin) body.error .msg .mtitle{font-family:'Cormorant Garamond',Georgia,serif!important; font-weight:700!important; text-transform:none!important; letter-spacing:.01em!important}
+html:not(.wz-skin) body.error .msg .mtitle::before{font-family:'Cormorant Garamond',Georgia,serif!important; font-weight:700!important; color:#C9CED4!important}
+html:not(.wz-skin) body.error .msg .mtitle::after{font-weight:600!important}
+/* la barra di emergenza: legno scuro e meandro */
+html:not(.wz-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, #1E2422, #101013)!important; border-bottom:2px solid #3F4945!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html:not(.wz-skin) body>div:has(>.menuwrap)::before{font-family:'Cormorant Garamond',Georgia,serif!important; font-weight:700!important; letter-spacing:.02em!important; text-transform:none!important; color:#C9CED4!important}
+html:not(.wz-skin) .menuwrap>ul>li>a, html:not(.wz-skin) .menuwrap>ul>li>a::before{color:#C9CED4!important}
