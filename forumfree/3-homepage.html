@@ -1,9 +1,8 @@
 <!-- LILAC & GOOSEBERRIES - HOMEPAGE "IL PORTALE": il quadro di Cintra con il benvenuto e tre scorciatoie, una fascia di icone,
-     le sezioni su pergamena a sinistra e il pannello della citta' a destra (chi vive a Cintra, ultimi arrivi, ultimi messaggi,
-     contratti, Sette Case, creatura del giorno), in fondo la mappa, una frase e l'invito a scrivere la scheda.
+     le sezioni su pergamena a sinistra e il pannello della citta' a destra (dal riquadro in fondo), in fondo la mappa, una frase e l'invito a scrivere la scheda.
      Le sezioni del forum vengono spostate qui dentro dallo script (riquadro data-wz-board).
-     I contratti: si cambiano i blocchi "lg-p-ct-i" qui sotto (luogo, titolo, testo, compenso).
-     L'influenza delle Case: data-inf="Corona,Piazze,Oro" da 0 a 10, nei blocchi "lg-inf".
+     Il pannello di destra (chi vive a Cintra, arrivi, messaggi, contratti, Sette Case, creatura) sta nel riquadro
+     IN FONDO, perche' e' lo stesso in homepage e nelle sezioni: contratti e influenza delle Case si cambiano li'.
      data-wz-year: vuoto = anno reale meno 700 (il 2026 e' il 1326). Per forzarlo: data-wz-year="1326".
      Stile in wz.css, script in wz.js (GitHub: remonplague/Wiedzmin). La homepage precedente e' in versioni/v2. -->
 <div class="wz-home lg-home lg-portal" data-wz-cal="1" data-wz-year="">
@@ -43,24 +42,6 @@
 
 <div class="lg-p-main">
 <div class="lg-p-board" data-wz-board="1"></div>
-<aside class="lg-p-side" aria-label="La citt&agrave;">
-<section class="lg-p-box"><h3><span data-cal="y">anno 1326</span> a Cintra</h3><ul class="lg-p-count" data-wz-count="1"><li class="is-none">Si contano le anime&hellip;</li></ul></section>
-<section class="lg-p-box"><h3>Ultimi arrivi</h3><ul class="lg-p-new" data-wz-new="1"><li class="is-none">Si sfoglia il registro&hellip;</li></ul></section>
-<section class="lg-p-box lg-p-hub al-latest"><div class="wg-hub"></div></section>
-<section class="lg-p-box" id="contratti"><h3>Contratti della Corona</h3><div class="lg-p-ct">
-<a class="lg-p-ct-i" href="/?f=65123542"><small>Contratto &middot; il Molo Nero</small><b>Affogatori sotto le banchine</b><span>Tre scaricatori spariti in una settimana. La gilda dei barcaioli paga, la Guardia guarda altrove.</span><em>150 corone</em></a>
-<a class="lg-p-ct-i" href="/?f=65123545"><small>Contratto &middot; il Bosco di Gwyn</small><b>Corna tra gli alberi</b><span>I boscaioli di Merla non tornano. Chi li ha cercati giura di aver visto un cranio di cervo che lo guardava.</span><em>400 corone</em></a>
-<a class="lg-p-ct-i" href="/?f=65123545"><small>Avviso &middot; Villa Uvaspina</small><b>Luci sul Cerchio di Pietre</b><span>Chi sa spiegare le luci sopra la Valle si presenti alla Casa Dunbrae. Si chiede discrezione.</span><em>da concordare</em></a>
-</div></section>
-<section class="lg-p-box lg-p-houses"><h3>Le Sette Case</h3>
-<div class="lg-inf" hidden>
-<i data-house="leonmar" data-inf="9,7,6"></i><i data-house="morvenna" data-inf="7,8,3"></i><i data-house="dunbrae" data-inf="6,6,8"></i><i data-house="corvaith" data-inf="8,3,6"></i><i data-house="ardael" data-inf="7,6,5"></i><i data-house="varn" data-inf="4,5,4"></i><i data-house="ostrade" data-inf="6,4,10"></i>
-</div>
-<div class="lg-hs-list" data-wz-houses="1"></div>
-</section>
-<section class="lg-p-box lg-beast" data-wz-beast="1"></section>
-<nav class="lg-p-btns" aria-label="Strumenti"><button type="button" data-lg-search="1" data-lgi="search"><span>Cerca</span></button><a href="/?f=65102896" data-lgi="book"><span>Il Tomo</span></a><a href="/?f=65123466" data-lgi="portrait"><span>Schedario</span></a></nav>
-</aside>
 </div>
 
 <section class="lg-p-foot" aria-label="Il Continente">

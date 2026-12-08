@@ -1,2 +1,26 @@
-<!-- LILAC & GOOSEBERRIES: in fondo a ogni pagina, i titoli di coda: una frase (cambia a ogni visita) e la firma. Stile in wz.css. -->
+<!-- LILAC & GOOSEBERRIES: in fondo a ogni pagina.
+     1) Il pannello della citta' (a destra): lo script lo sposta accanto al contenuto.
+        data-pages dice dove si vede: home (la homepage), forum (le sezioni), topic (dentro le discussioni).
+        Per vederlo anche nelle discussioni: data-pages="home forum topic". Per toglierlo dalle sezioni: data-pages="home".
+        I contratti: si cambiano i blocchi "lg-p-ct-i" (luogo, titolo, testo, compenso).
+        L'influenza delle Case: data-inf="Corona,Piazze,Oro" da 0 a 10, nei blocchi "lg-inf".
+     2) I titoli di coda: una frase (cambia a ogni visita) e la firma. Stile in wz.css. -->
+<aside class="lg-p-side" id="lg-side" data-pages="home forum" hidden aria-label="La citt&agrave;">
+<section class="lg-p-box"><h3><span data-lgy="1">anno 1326</span> a Cintra</h3><ul class="lg-p-count" data-wz-count="1"><li class="is-none">Si contano le anime&hellip;</li></ul></section>
+<section class="lg-p-box"><h3>Ultimi arrivi</h3><ul class="lg-p-new" data-wz-new="1"><li class="is-none">Si sfoglia il registro&hellip;</li></ul></section>
+<section class="lg-p-box lg-p-hub al-latest"><div class="wg-hub"></div></section>
+<section class="lg-p-box" id="contratti"><h3>Contratti della Corona</h3><div class="lg-p-ct">
+<a class="lg-p-ct-i" href="/?f=65123542"><small>Contratto &middot; il Molo Nero</small><b>Affogatori sotto le banchine</b><span>Tre scaricatori spariti in una settimana. La gilda dei barcaioli paga, la Guardia guarda altrove.</span><em>150 corone</em></a>
+<a class="lg-p-ct-i" href="/?f=65123545"><small>Contratto &middot; il Bosco di Gwyn</small><b>Corna tra gli alberi</b><span>I boscaioli di Merla non tornano. Chi li ha cercati giura di aver visto un cranio di cervo che lo guardava.</span><em>400 corone</em></a>
+<a class="lg-p-ct-i" href="/?f=65123545"><small>Avviso &middot; Villa Uvaspina</small><b>Luci sul Cerchio di Pietre</b><span>Chi sa spiegare le luci sopra la Valle si presenti alla Casa Dunbrae. Si chiede discrezione.</span><em>da concordare</em></a>
+</div></section>
+<section class="lg-p-box lg-p-houses"><h3>Le Sette Case</h3>
+<div class="lg-inf" hidden>
+<i data-house="leonmar" data-inf="9,7,6"></i><i data-house="morvenna" data-inf="7,8,3"></i><i data-house="dunbrae" data-inf="6,6,8"></i><i data-house="corvaith" data-inf="8,3,6"></i><i data-house="ardael" data-inf="7,6,5"></i><i data-house="varn" data-inf="4,5,4"></i><i data-house="ostrade" data-inf="6,4,10"></i>
+</div>
+<div class="lg-hs-list" data-wz-houses="1"></div>
+</section>
+<section class="lg-p-box lg-beast" data-wz-beast="1"></section>
+<nav class="lg-p-btns" aria-label="Strumenti"><button type="button" data-lg-search="1" data-lgi="search"><span>Cerca</span></button><a href="/?f=65102896" data-lgi="book"><span>Il Tomo</span></a><a href="/?f=65123466" data-lgi="portrait"><span>Schedario</span></a></nav>
+</aside>
 <div class="wz-foot"><i aria-hidden="true"></i><div><q>A Cintra anche le pietre ricordano chi le ha messe.</q><small>Lilac &amp; Gooseberries &middot; Cintra &middot; <b data-wz-ic="y">anno 1326</b></small></div><i aria-hidden="true"></i></div>
