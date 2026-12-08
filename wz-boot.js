@@ -34,31 +34,31 @@
   css.textContent =
     '#al-gate{display:none}' +
     'html.al-locked body>*:not(#al-gate){display:none!important}' +
-    'html.al-locked body{overflow:hidden!important;padding:0!important;background:#0f0d12!important}' +
+    'html.al-locked body{overflow:hidden!important;padding:0!important;background:#10100f!important}' +
     'html.al-locked body::before,html.al-locked body::after{content:none!important}' +
-    'html.al-locked #al-gate{display:block;position:fixed;inset:0;z-index:9;overflow:hidden;background:#0f0d12;font-family:"Newsreader",Georgia,serif;color:#f3efe8}' +
+    'html.al-locked #al-gate{display:block;position:fixed;inset:0;z-index:9;overflow:hidden;background:#10100f;font-family:"EB Garamond",Georgia,serif;color:#f3efe8}' +
     /* il fotogramma: Cintra al tramonto, lenta come un'inquadratura lunga */
     '#al-gate .cv-img{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1780872316351-5b30ceb42a67?w=2200&q=62&auto=format&fit=crop") center 60%/cover no-repeat;filter:saturate(.82) contrast(1.04) brightness(.86);animation:cv-push 60s ease-in-out infinite alternate}' +
     '@keyframes cv-push{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,-1%)}}' +
-    '#al-gate .cv-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,20,48,.18),rgba(32,20,48,.05) 40%,rgba(15,13,18,.78) 100%),radial-gradient(ellipse 80% 60% at 30% 40%,rgba(180,154,214,.22),transparent 70%)}' +
+    '#al-gate .cv-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,34,29,.18),rgba(39,34,29,.05) 40%,rgba(16,16,15,.78) 100%),radial-gradient(ellipse 80% 60% at 30% 40%,rgba(179,182,189,.22),transparent 70%)}' +
     /* le bande nere del cinema, che si aprono all'ingresso */
-    '#al-gate .cv-bar{position:absolute;left:0;right:0;height:11vh;background:#0f0d12;z-index:2;animation:cv-bar 1.8s cubic-bezier(.7,0,.2,1) forwards}' +
+    '#al-gate .cv-bar{position:absolute;left:0;right:0;height:11vh;background:#10100f;z-index:2;animation:cv-bar 1.8s cubic-bezier(.7,0,.2,1) forwards}' +
     '#al-gate .cv-bar.is-t{top:0;transform-origin:top}#al-gate .cv-bar.is-b{bottom:0;transform-origin:bottom}' +
     '@keyframes cv-bar{from{height:50vh}to{height:11vh}}' +
     '#al-gate .cv-tc{position:absolute;top:calc(11vh - 30px);left:28px;z-index:3;font:600 11px/1 "Manrope",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(243,239,232,.62)}' +
-    '#al-gate .cv-tc b{color:#c8b3e6;font-weight:700}' +
+    '#al-gate .cv-tc b{color:#c9cbd0;font-weight:700}' +
     '#al-gate .cv-tc.is-r{left:auto;right:28px}' +
     '#al-gate .cv-box{position:absolute;left:7vw;bottom:calc(11vh + 6vh);z-index:3;width:min(640px,86vw);opacity:0;animation:cv-in 1.4s cubic-bezier(.2,.8,.2,1) 1.2s forwards}' +
     '@keyframes cv-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}' +
     '#al-gate .cv-k{margin:0 0 18px;font:700 11px/1.4 "Manrope",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(243,239,232,.78)}' +
     '#al-gate .cv-k i{display:inline-block;width:28px;height:1px;margin:0 10px 3px;background:#b9bcc6;vertical-align:middle}' +
-    '#al-gate h1{margin:0;font:400 clamp(46px,7.6vw,104px)/.92 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.01em;color:#f8f5ef;text-shadow:0 6px 50px rgba(15,13,18,.55)}' +
-    '#al-gate h1 em{font-style:italic;color:#c8b3e6}' +
-    '#al-gate .cv-sub{display:inline-block;margin:22px 0 0;padding:8px 14px 9px;background:rgba(15,13,18,.72);font:italic 400 19px/1.4 "Newsreader",Georgia,serif;color:#f3efe8}' +
+    '#al-gate h1{margin:0;font:400 clamp(46px,7.6vw,104px)/.92 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:#f8f5ef;text-shadow:0 6px 50px rgba(16,16,15,.55)}' +
+    '#al-gate h1 em{font-style:italic;color:#c9cbd0}' +
+    '#al-gate .cv-sub{display:inline-block;margin:22px 0 0;padding:8px 14px 9px;background:rgba(16,16,15,.72);font:italic 400 19px/1.4 "EB Garamond",Georgia,serif;color:#f3efe8}' +
     '#al-gate .cv-sub::before{content:"\\2014\\00a0"}' +
     '#al-gate .cv-act{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}' +
-    '#al-gate a.cv-btn{display:inline-block;padding:15px 26px 14px;font:700 12px/1 "Manrope",sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:#f3efe8;background:rgba(15,13,18,.45);border:1px solid rgba(220,222,230,.55);transition:background .25s,color .25s,border-color .25s}' +
-    '#al-gate a.cv-btn.is-main{background:#f3efe8;border-color:#f3efe8;color:#1b1820}' +
+    '#al-gate a.cv-btn{display:inline-block;padding:15px 26px 14px;font:700 12px/1 "Manrope",sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:#f3efe8;background:rgba(16,16,15,.45);border:1px solid rgba(220,222,230,.55);transition:background .25s,color .25s,border-color .25s}' +
+    '#al-gate a.cv-btn.is-main{background:#f3efe8;border-color:#f3efe8;color:#1d1c1b}' +
     '#al-gate a.cv-btn:hover{background:#7f9a3e;border-color:#7f9a3e;color:#fff}' +
     '#al-gate small.cv-f{position:absolute;left:0;right:0;bottom:calc(11vh/2 - 6px);z-index:3;text-align:center;font:600 10px/1.4 "Manrope",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,239,232,.45)}' +
     '@media (max-width:640px){#al-gate .cv-box{left:6vw;bottom:calc(11vh + 3vh)}#al-gate .cv-tc.is-r{display:none}}' +

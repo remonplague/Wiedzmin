@@ -266,9 +266,9 @@ var WG_CONFIG = {
   avatars: true,
   kingdoms: {},
   groups: {
-    Amministratore: { acc: "#B49AD6", motto: "Staff", icon: "crown" },
-    Moderatore: { acc: "#B49AD6", motto: "Staff", icon: "help" },
-    Staff: { acc: "#B49AD6", motto: "Staff", icon: "crown" },
+    Amministratore: { acc: "#C0565A", motto: "Staff", icon: "crown" },
+    Moderatore: { acc: "#C0565A", motto: "Staff", icon: "help" },
+    Staff: { acc: "#C0565A", motto: "Staff", icon: "crown" },
     Players: { acc: "#7F9A3E", motto: "In scena", icon: "users" },
     Readers: { acc: "#8A8E99", motto: "Di passaggio", icon: "eye" },
   },
@@ -355,9 +355,9 @@ var WG_CONFIG = {
   var VILL = [
     god("armigero", 1, "A", "Armigero", "Soldati, mercenari, guardie e cavalieri", "#8E3B46", /armiger|soldat|mercenar|guerrier|cavalier|guardia/, '<path d="M12 3l7 2.6v5.2c0 4.7-3 8-7 10.2-4-2.2-7-5.5-7-10.2V5.6z"/><path d="M12 7v9.5M9 10h6"/>', "Armigero", 0),
     god("artigiano", 2, "R", "Artigiano", "Fabbri, armaioli e costruttori", "#A07A4A", /artigian|fabbr|armaiol|alchimist|costrutt/, '<path d="M4 20h16M7 20v-2.5h10V20M6 13.5h12l-2 4H8z"/><path d="M13.5 3.5l5 5-2 2-5-5zM12.5 5.5 6.5 11.5"/>', "Artigiano", 0),
-    god("bardo", 3, "B", "Bardo", "Poeti, musici, attori e spie con il liuto", "#B49AD6", /bard|music|poet|menestrel|attor|giullar/, '<path d="M14.5 3.5l3 3M16 5l-5.5 5.5"/><path d="M6.2 13.2a4.2 4.2 0 0 0 4.6 6.8 4.5 4.5 0 0 0 1-6.2 4.5 4.5 0 0 0-5.6-.6z"/><path d="M7.6 16.4l2 2"/>', "Bardo", 0),
+    god("bardo", 3, "B", "Bardo", "Poeti, musici, attori e spie con il liuto", "#5E8C87", /bard|music|poet|menestrel|attor|giullar/, '<path d="M14.5 3.5l3 3M16 5l-5.5 5.5"/><path d="M6.2 13.2a4.2 4.2 0 0 0 4.6 6.8 4.5 4.5 0 0 0 1-6.2 4.5 4.5 0 0 0-5.6-.6z"/><path d="M7.6 16.4l2 2"/>', "Bardo", 0),
     god("criminale", 4, "C", "Criminale", "Ladri, contrabbandieri e coltelli nel buio", "#6B6475", /crimin|ladr|ladro|contrabband|assassin|ricettat|brigant/, '<path d="M12 2.5l2 8.5h-4z"/><path d="M8 11h8M12 11v4M11 15h2v5l-1 2-1-2z"/>', "Criminale", 0),
-    god("mago", 5, "M", "Mago", "Maghe e maghi, delle accademie o di nessuno", "#6F5AA8", /^mag[oai]|\bmag[oai]\b|maghi|incantat|strega|stregone|sorcer/, '<path d="M6 21 15.5 8.5"/><path d="M15.5 8.5a3 3 0 1 0 4-4.2 3 3 0 0 0-4 4.2z"/><path d="M5 5.5l.8 1.7 1.7.8-1.7.8L5 10.5l-.8-1.7-1.7-.8 1.7-.8z"/>', "Mago", 5),
+    god("mago", 5, "M", "Mago", "Maghe e maghi, delle accademie o di nessuno", "#5A6E8C", /^mag[oai]|\bmag[oai]\b|maghi|incantat|strega|stregone|sorcer/, '<path d="M6 21 15.5 8.5"/><path d="M15.5 8.5a3 3 0 1 0 4-4.2 3 3 0 0 0-4 4.2z"/><path d="M5 5.5l.8 1.7 1.7.8-1.7.8L5 10.5l-.8-1.7-1.7-.8 1.7-.8z"/>', "Mago", 5),
     god("medico", 6, "D", "Medico", "Cerusici, erboristi e levatrici", "#7F9A3E", /medic|cerusic|erborist|levatric|guarit|chirurg|dottor/, '<path d="M4 11h16c0 4.8-3.6 8-8 8s-8-3.2-8-8z"/><path d="M14 11l5-7.5M9 19v2h6v-2"/>', "Medico", 0),
     god("mercante", 7, "E", "Mercante", "Venditori, banchieri, osti e carovanieri", "#B0894A", /mercant|banchier|commerc|oste|locandier|carovan/, '<path d="M12 3v18M7.5 21h9M5 6.5h14"/><path d="M5 6.5 2.5 12a2.6 2.6 0 0 0 5 0zM19 6.5 16.5 12a2.6 2.6 0 0 0 5 0z"/>', "Mercante", 0),
     god("prete", 8, "P", "Prete", "Sacerdoti dei culti del Continente", "#C07A5A", /pret[ei]|sacerdot|monac|chierico|priest|clero/, '<path d="M12 2.5c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/>', "Prete", 2),
@@ -12247,7 +12247,7 @@ var RA = {
       })();
     motes(q(".lg-motes", h), h);
   }
-  /* le luci della Valle: puntini lilla e d'argento che salgono piano */
+  /* le luci della Valle: puntini d'argento e di brace che salgono piano, dentro il quadro */
   function motes(cv, host) {
     if (!cv || RM || !cv.getContext) return;
     var c = cv.getContext("2d"),
@@ -12256,8 +12256,8 @@ var RA = {
       W = 0,
       Hh = 0;
     function size() {
-      W = cv.width = host.clientWidth;
-      Hh = cv.height = host.clientHeight;
+      W = cv.width = cv.clientWidth || host.clientWidth;
+      Hh = cv.height = cv.clientHeight || host.clientHeight;
     }
     size();
     window.addEventListener("resize", size);
@@ -12282,8 +12282,8 @@ var RA = {
           y = p.y * Hh,
           a = Math.min(1, (1 - p.y) * 1.4) * (0.35 + 0.35 * Math.sin(p.w * 3));
         c.beginPath();
-        c.fillStyle = p.l ? "rgba(200,179,230," + a.toFixed(3) + ")" : "rgba(233,235,240," + (a * 0.7).toFixed(3) + ")";
-        c.shadowColor = p.l ? "rgba(180,154,214,.9)" : "rgba(255,255,255,.6)";
+        c.fillStyle = p.l ? "rgba(236,176,120," + (a * 0.85).toFixed(3) + ")" : "rgba(233,235,240," + (a * 0.7).toFixed(3) + ")";
+        c.shadowColor = p.l ? "rgba(214,120,70,.9)" : "rgba(255,255,255,.6)";
         c.shadowBlur = 8;
         c.arc(x, y, p.r, 0, 6.29);
         c.fill();
