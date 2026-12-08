@@ -4440,6 +4440,16 @@ html.wg-light .ex-al.is-uma{color:#6d5a37!important} html.wg-light .ex-al.is-elf
 .wz-frame .al-crest{width:44px!important; height:44px!important; border-radius:50%!important; display:grid!important; place-items:center; background:radial-gradient(circle at 35% 30%, #eef1f2, #b9c0c5 45%, #7c858b 80%)!important; box-shadow:0 0 0 2px #1c1713, 0 6px 14px rgba(0,0,0,.5)!important; color:#22272a!important; border:0!important}
 .wz-frame .al-crest i{display:grid; place-items:center; width:100%; height:100%; color:#22272a!important; background:none!important; border:0!important; box-shadow:none!important; font-style:normal}
 .wz-frame .al-crest svg{width:24px; height:24px; stroke:#22272a!important}
+
+/* ---------- Lilac & Gooseberries: il ritratto e' un fotogramma con la cornice d'argento ---------- */
+.wz-frame{padding:10px!important; background:var(--lg-black)!important; border-radius:0!important; box-shadow:0 0 0 1px rgba(185,188,198,.7), 0 0 0 6px var(--panel), 0 0 0 7px rgba(180,154,214,.55), 0 24px 44px rgba(40,25,60,.22)!important}
+.wz-frame::before, .wz-frame::after{content:none!important}
+.wz-frame-in{background:radial-gradient(ellipse 80% 70% at 50% 30%, #2d2638, #15121a 75%)!important}
+.wz-frame-in i{font:italic 400 92px/1 var(--f-display)!important; color:var(--lg-lilac)!important; background:none!important; box-shadow:none!important; -webkit-text-fill-color:var(--lg-lilac)!important}
+.wz-frame .al-crest{background:var(--panel)!important; box-shadow:0 0 0 1px var(--line3), 0 0 0 4px var(--lg-black)!important; color:var(--gold-text)!important}
+.wz-ds .ex-ds-k b{color:var(--gold-text)!important}
+.wz-tag{border-radius:0!important}
+html body{overflow-x:clip}
 /* =====================================================================
    LILAC & GOOSEBERRIES - la homepage: una pellicola in cinque scene
    ===================================================================== */

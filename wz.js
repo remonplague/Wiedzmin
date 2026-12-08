@@ -1959,7 +1959,7 @@ var WG_CONFIG = {
         (pic ? '<img src="' + esc(pic) + '" alt="Ritratto di ' + esc(name) + '">' : "<i>" + esc(name.charAt(0)) + "</i>") +
         "</span>" + crest(v) + '<figcaption class="wz-tag"><b>' + esc(v.n ? v.name : c.villaggio || "Viandante") + "</b><small>N&deg; " + esc(num) + "</small></figcaption></figure>";
       h +=
-        '<div class="ex-ds-id"><p class="ex-ds-k"><b>Registro dei viandanti</b><span>Pagina ' + num + "</span>" +
+        '<div class="ex-ds-id"><p class="ex-ds-k"><b>Registro di Cintra</b><span>Pagina ' + num + "</span>" +
         (side ? '<span class="ex-al is-' + side.k + '">' + esc(side.n) + "</span>" : "") + "</p>" +
         "<h2>" + esc(name) + "</h2>" +
         '<p class="ex-ds-alias">' + esc([c.alias ? "“" + c.alias + "”" : "", v.n ? v.name : c.villaggio, school, c.natale ? String(c.natale).split(",")[0] : ""].filter(Boolean).join(" · ")) + "</p>" +
@@ -10536,7 +10536,7 @@ var DI = [
 var BE = [
   ["Affogatore", "Necrofagi", "Bassa", "Moli, canali, la Foce", "Olio Anti-Necrofagi, Igni, bomba Samum", "Pelle di drowner, Mutageno minore", "Cadaveri d'annegato diventati cacciatori. Escono dall'acqua al tramonto, in branco.", "Mai combatterli con i piedi in acqua. Mai."],
   ["Ghoul", "Necrofagi", "Media", "Campi di Marnadal, cimiteri", "Olio Anti-Necrofagi, Aard", "Mutageno minore, Corno di nekker", "Si nutrono dei morti dei campi di battaglia. Dopo la Guerra del Leone, Marnadal ne era piena.", "Quando urlano, chiamano gli altri."],
-  ["Nekker", "Ogroidi", "Bassa", "Boschi e grotte della Valle", "Olio Anti-Orchi, bomba Mitraglia", "Corno di nekker, Mutageno minore", "Piccoli, svelti, vivono in colonie sotto terra. Uno è un fastidio, venti sono un funerale.", "Si brucia il nido, o tornano."],
+  ["Nekker", "Orchi", "Bassa", "Boschi e grotte della Valle", "Olio Anti-Orchi, bomba Mitraglia", "Corno di nekker, Mutageno minore", "Piccoli, svelti, vivono in colonie sotto terra. Uno è un fastidio, venti sono un funerale.", "Si brucia il nido, o tornano."],
   ["Spettro di mezzogiorno", "Spettri", "Media", "Campi della Valle, d'estate", "Yrden, Olio Anti-Spettri, Polvere Lunare", "Polvere di spettro", "Lo spirito di una sposa morta il giorno delle nozze. Appare nei campi quando il sole è a picco.", "Cerca l'oggetto che la lega al mondo. Poi, argento."],
   ["Spettro di mezzanotte", "Spettri", "Media", "Cimiteri, rovine, la Rocca Vecchia", "Yrden, Olio Anti-Spettri", "Polvere di spettro", "La sorella notturna dello spettro di mezzogiorno. Si mostra solo alla luce della luna.", "Senza Yrden non la tocchi nemmeno."],
   ["Sirena", "Ibridi", "Media", "Scogli a sud del porto", "Aard (le fa cadere in acqua), Olio Anti-Ibridi", "Squame di sirena", "Bellissime da lontano, terribili da vicino. Cantano ai marinai, e i marinai ci cascano.", "Tapparsi le orecchie è inutile: cantano anche nella testa."],
@@ -10553,7 +10553,7 @@ var BE = [
   ["Demonio", "Relitti", "Mortale", "Boschi profondi a nord", "Olio Anti-Relitti, Quen", "Mutageno superiore", "Un relitto enorme con le corna e un terzo occhio che ipnotizza.", "Spegnere il terzo occhio prima di tutto il resto."],
   ["Golem", "Costrutti", "Alta", "Torre Lilla, rovine di maghi", "Olio Anti-Costrutti, Dimeritium", "Cuore di elementale", "Un servo di pietra o di ferro creato con un rituale. Obbedisce, e non si stanca.", "Il suo padrone è il vero problema."],
   ["Elementale di terra", "Elementali", "Mortale", "Dove un mago ha sbagliato qualcosa", "Dimeritium, Olio Anti-Elementali", "Cuore di elementale", "Pietra viva, chiamata da un rituale. Da un anno ne sono apparsi due nella Valle.", "La bomba di Dimeritium lo spegne. Una sola, se va bene."],
-  ["Troll di roccia", "Ogroidi", "Media", "Ponti e guadi dello Yaruga", "Olio Anti-Orchi, birra", "Mutageno minore", "Grande, lento, parla male e conta peggio. Molti troll non sono cattivi: chiedono solo il pedaggio.", "Prima di combattere, prova a contrattare."],
+  ["Troll di roccia", "Orchi", "Media", "Ponti e guadi dello Yaruga", "Olio Anti-Orchi, birra", "Mutageno minore", "Grande, lento, parla male e conta peggio. Molti troll non sono cattivi: chiedono solo il pedaggio.", "Prima di combattere, prova a contrattare."],
   ["Doppler", "Ibridi", "Media", "In città, nei panni di chiunque", "Argento, Polvere Lunare", "Niente: un doppler non si fa a pezzi", "Un mutaforma che prende l'aspetto di chi vuole. A Cintra ce n'è almeno uno, dice la Guardia.", "Ce n'è uno che fa il mercante di stoffe alle Logge. Non lo dire a nessuno."],
   ["Le luci della Valle", "Sconosciuto", "Sconosciuta", "Cielo sopra la Valle dell'Abbondanza", "Nessuno lo sa", "Polvere di fata?", "Dal 1325, nelle notti senza luna, luci pallide scendono sulla Valle. Il bestiame si agita, i bambini sognano, qualcuno scompare.", "Non sono fuochi fatui. Non sono spettri. Il Vecchio Leone dice di non averle mai viste in cento anni."],
 ];
