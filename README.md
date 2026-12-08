@@ -1,85 +1,58 @@
-# Wiedzmin
+# Lilac & Gooseberries
 
-Skin e script del forum **Wiedzmin** (witcherprove.forumfree.it), un GDR play by forum ambientato nel
-mondo di The Witcher: il Continente, i Regni del Nord, Nilfgaard e le Terre Antiche, con personaggi
-originali. L'anno di gioco e' ancora da decidere. Sistema: **The Witcher - Gioco di Ruolo**
-(R. Talsorian Games, edizione italiana Need Games), manuale base e Tomo del Caos.
+Skin, script e manuale di **Lilac & Gooseberries**, GDR play by forum nel mondo di The Witcher su ForumFree:
+[witcherprove.forumfree.it](https://witcherprove.forumfree.it). Codice di Skylark, tutti i diritti riservati.
 
-Il motore (barra in alto, pannelli, piu' personaggi per account con "Chi scrive?", Tocca a te, calendario
-delle giocate, registro dei personaggi, profilo, la tagboard come chat) deriva dai forum precedenti di
-Skylark; identita' grafica, barra, homepage, scheda, statistiche, tiri e dettagli sono nuovi.
-
-## File
-
-| File | Cosa contiene | Dove viene caricato |
-|---|---|---|
-| `wz-boot.js` | Avvio: dati salvati, tema, ingresso riservato (il Crocevia di notte) | Riquadro "in cima", per primo |
-| `wz.css` | Tutta la grafica del forum (Argento e Acciaio), homepage compresa | Riquadro "in cima" |
-| `wz.js` | Tutti gli script | Riquadro "in cima" |
-| `forumfree/` | Il codice da incollare nei riquadri di ForumFree e in "Colori e stili" | — |
-
-`forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub non arrivano e
-nelle pagine di errore, dove ForumFree non carica i riquadri HTML.
+Cintra, anno 1326 (l'anno di gioco segue il calendario: il 2027 sara' il 1327). Cinquant'anni dopo le ballate,
+Nilfgaard e' stato respinto oltre l'Amell e Cintra, rinata, e' il cuore del Continente: una regina, le Sette Case,
+l'Assemblea delle Piazze, la Torre Lilla (accademia di magia per ragazze e ragazzi) e Kaer Leon, la Scuola del Leone.
+Personaggi originali. Contenuto fan, non ufficiale.
 
 ## L'identita'
 
-- **L'Argento** (notte, predefinito): un bosco di pini nella nebbia, ferro brunito, argento e una sola luce
-  calda, la lanterna. **L'Acciaio** (giorno): pergamena, inchiostro e ceralacca. Il **medaglione**
-  in alto a destra cambia tema (una lama attraversa lo schermo) e ogni tanto vibra, come vibra quando
-  c'e' magia nei paraggi.
-- La barra in alto e' una **fascia di cuoio con i segnalibri appesi**: nastri a coda di rondine, ognuno
-  del suo colore, che si allungano al passaggio; i conteggi sono sigilli di ceralacca.
-- I gruppi di sezioni sono **insegne di locanda appese a due catene**; le sezioni sono **avvisi inchiodati**,
-  appena storti, con la foto che si scalda al passaggio.
-- Caratteri: Uncial Antiqua (il nome e le insegne), Cormorant Garamond (titoli), Alegreya (testo),
-  Alegreya Sans SC (etichette).
-- Foto da Unsplash; bosco, cartello, lanterna, luna, medaglione e simboli sono disegnati in codice.
+Una pellicola: il giorno sulla baia (avorio, predefinito) tagliato da bande nere da cinema, cornici d'argento con un
+filo lilla, il verde dell'uvaspina per le cose vive. Di notte la carta diventa viola scurissimo.
+Bodoni Moda per i titoli, Newsreader per il racconto, Manrope per le etichette, Caveat per le note a margine.
 
-## La homepage
+## I file
 
-Il **Crocevia di notte**: il bosco su tre file, la nebbia, i fuochi fatui, la luna vera di stanotte (la fase
-e' calcolata) e un **cartello** con le assi che indicano le strade del Continente (Novigrad, Vizima,
-Kaer Morhen, Skellige, Mahakam, Nilfgaard, il Sentiero). Sotto: la **bacheca degli incarichi** (gli avvisi
-si cambiano nel riquadro homepage), le **voci di locanda** (ultime attivita'), il **calendario** (la data,
-la stagione, la luna, la prossima festa dell'anno elfico), il **cielo sopra Novigrad** (Open-Meteo, il
-tempo vero di Danzica, senza chiavi) con lo stato delle strade, **chi c'e' alla locanda** e lo staff.
-In fondo, **chi cammina sul Continente**: personaggi per razza e per professione.
+| File | Che cosa fa |
+| --- | --- |
+| `wz-boot.js` | Si carica per primo: prefisso `wz:` per i dati salvati, tema (giorno predefinito), ingresso riservato agli ospiti (il primo fotogramma su Cintra). |
+| `wz.css` | Tutta la grafica: motore, barra a banda nera, categorie a scene alternate, fotogrammi delle sezioni, scheda, homepage, Tomo a diapositive, strumenti, lettere, contratti e canzoni. |
+| `wz.js` | Motore (registro dei personaggi, "Chi scrive?", Tocca a te, Messaggio Iride), scheda, calendario (anno reale meno 700, luna vera, feste), cielo sopra Cintra, tiri di dado, Sette Case, Tomo a diapositive e i suoi strumenti, dati del manuale. |
+| `forumfree/1-in-cima.html` | Riquadro HTML "in cima" (tutte le pagine): carica i tre file con il codice del commit. |
+| `forumfree/2-sotto-il-logo.html` | Riquadro "sotto il logo": vuoto. |
+| `forumfree/3-homepage.html` | Riquadro "homepage": le sei scene (fotogramma, invito, Gazzetta, Sette Case, voci di piazza, Tomo). |
+| `forumfree/4-in-fondo.html` | Riquadro "in fondo": i titoli di coda. |
+| `forumfree/colori-e-stili.css` | Base di emergenza in Colori e stili. |
+| `versioni/v1/` | La versione precedente (Wiedzmin, il Crocevia), completa, da rimettere se serve. |
 
-L'anno di gioco si scrive nel riquadro homepage: `data-wz-year="1272"` (vuoto = "anno da decidere").
+## Il Tomo
 
-## Le schede
+Ogni capitolo e' una discussione della sezione Il Tomo, scritta in BBCode normale:
 
-Una scheda e' il primo messaggio di una discussione in Schede approvate (o in revisione), con righe
-`Campo: valore`. Campi letti: Nome, Ritratto, Volto, Soprannome, Eta', Razza, Professione, Patria,
-Famiglia, Rango, Scuola, Fede, Statistiche, Abilita' esclusiva, Abilita', Magia, Armi, Equipaggiamento,
-Paura, Cio' che vuole, Citazione, Moodboard, Interpretato da.
-Parti del racconto (in grassetto): Aspetto, Carattere, Storia, Segreti, Legami.
+- `[b]Titolo[/b]` su una riga da sola apre una diapositiva;
+- `- [b]Voce[/b]: testo` diventa una scheda (se tutte le voci sono anni, una cronologia);
+- `> testo` diventa una nota;
+- `{{strumento}}` su una riga da sola monta uno strumento: `mappa`, `casate`, `costruttore`, `professioni`,
+  `statistiche`, `abilita`, `dadi`, `catalogo incantesimi|segni|rituali|fatture|componenti|ricette|armi|armature`,
+  `banco`, `cambio`, `bestiario`, `glossario`.
 
-- **Statistiche** su una riga: `Statistiche: INT 8, RIF 10, DES 9, FIS 9, VEL 8, EMP 4, MAN 6, VOL 9, FOR 9`.
-  La skin calcola Punti Salute, Resistenza, Recupero, Grinta, Corsa, Balzo, Ingombro e prende il Vigore
-  dalla professione. Le statistiche si vedono sempre sotto il ritratto nei messaggi.
-- Le professioni stanno in `wz.js` (blocco `VILL`: dieci, con colore, simbolo e Vigore); le sezioni in
-  `WG_CONFIG.sections`. Ogni account puo' avere fino a **6 personaggi** (`pgLimit`).
+I capitoli e i loro nomi brevi stanno in `WG_CONFIG.tomo.chapters`. I dati (grimorio, Bottega, armeria, Sette Case,
+quartieri, bestiario, Lingua Antica, professioni) sono in `WZ_DATA`, scritti per il forum: nomi e numeri sono adattati
+da The Witcher - Gioco di Ruolo (R. Talsorian Games, edizione italiana Need Games), i testi sono originali.
 
-## I tiri
+## Codici nei messaggi
 
-Nei messaggi: `[tira 1d10+12]` oppure `[tira 1d10+12 cd 18]`. Il risultato dipende dal numero del
-messaggio (lo assegna il forum): e' uguale per tutti, sempre, e modificare il testo non lo cambia.
-Con 1d10 il dado esplode come nel manuale (10: si ritira e si somma; 1: si ritira e si sottrae).
+- `[tomo=capitolo#parte]testo[/tomo]`: collegamento a una parte del Tomo.
+- `[lettera=Destinatario|Luogo e data]testo[/lettera]`: lettera con sigillo.
+- `[contratto=Titolo|Ricompensa]testo[/contratto]`: avviso di caccia.
+- `[canzone=Titolo]versi[/canzone]`: versi su pergamena.
+- `[tira 1d10+12 cd 18 Abilita]`: tiro legato al messaggio, uguale per tutti.
+- Le parole in Lingua Antica si accendono al passaggio con la traduzione.
 
 ## Aggiornare
 
-I file arrivano al forum tramite jsDelivr con il codice di un commit fisso (per esempio `@1a2b3c...`).
-Una modifica qui diventa visibile sul forum solo quando si scrive il codice del nuovo commit nel riquadro
-"in cima" di ForumFree (quattro volte).
-
-## Regole
-
-- Solo codice: niente immagini o file pesanti in questo progetto.
-- Niente password, chiavi o dati privati: il progetto e' pubblico.
-- Le pubblicita' e i crediti di ForumFree non vengono toccati.
-- Niente loghi o illustrazioni ufficiali della saga: medaglione, cartello e simboli sono disegni originali.
-- Nessun testo dei libri o del manuale copiato: tutto e' scritto con parole nostre.
-- Foto da Unsplash (licenza Unsplash).
-
-Codice di Skylark. Tutti i diritti riservati.
+1. Caricare `wz.css`, `wz.js`, `wz-boot.js` (e i file in `forumfree/`) su GitHub.
+2. Copiare il codice del nuovo commit nel riquadro "in cima" (quattro volte), oppure incollare `forumfree/1-in-cima.html`.

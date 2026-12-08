@@ -1,5 +1,5 @@
-/* Wiedzmin - skin e script (witcherprove.forumfree.it). Codice di Skylark. Tutti i diritti riservati.
-   GDR play by forum nel mondo di The Witcher: il Continente, con personaggi originali.
+/* Lilac & Gooseberries - skin e script (witcherprove.forumfree.it). Codice di Skylark. Tutti i diritti riservati.
+   GDR play by forum nel mondo di The Witcher: Cintra rinata, anno 1326, con personaggi originali.
    Il motore (registro dei personaggi, Tocca a te, calendario, piu' personaggi per account) deriva dai
    forum precedenti di Skylark; identita', barra, homepage, scheda, sistema e dettagli sono nuovi.
    Sistema: The Witcher - Gioco di Ruolo (R. Talsorian Games). */
@@ -179,10 +179,10 @@ var WG_CONFIG = {
   fullBar: true,
   bark: false,
   partners: [],
-  title: "Wiedzmin",
+  title: "Lilac & Gooseberries",
   absenceTopic: "",
   minChars: 0,
-  tagline: "Il Continente · GDR play by forum",
+  tagline: "Cintra rinata, anno 1326 · GDR play by forum",
   banner: "",
   banners: [],
   nav: [
@@ -191,8 +191,8 @@ var WG_CONFIG = {
   ],
   railLogo: "",
   rail: [
-    { group: "Wiedzmin" },
-    { label: "Il Crocevia", href: "/", icon: "home" },
+    { group: "Lilac & Gooseberries" },
+    { label: "La baia", href: "/", icon: "home" },
     { label: "Bacheca", href: "/?f=65102892", icon: "bell" },
     { label: "Il Tomo", href: "/?f=65102896", icon: "book" },
     { label: "Schedario", href: "/?f=65123466", icon: "scroll" },
@@ -200,6 +200,12 @@ var WG_CONFIG = {
     { label: "Personaggi", href: "/?act=Members", icon: "users" },
     { label: "Prestavolti", href: "/?f=65123484", icon: "mask" },
     { label: "Richieste e legami", href: "/?f=65123485", icon: "tag" },
+    { group: "Cintra" },
+    { label: "La Rocca e la Corte", href: "/?f=65123541", icon: "crown" },
+    { label: "La Città Bassa", href: "/?f=65123542", icon: "users" },
+    { label: "La Torre Lilla", href: "/?f=65123543", icon: "star" },
+    { label: "Kaer Leòn", href: "/?f=65123544", icon: "shield" },
+    { label: "La Valle dell'Abbondanza", href: "/?f=65123545", icon: "flame" },
     { group: "Archivi" },
     { label: "Giocate concluse", href: "/?f=65123481", icon: "archive" },
     { label: "Chiacchiere", href: "/?f=65123479", icon: "flame" },
@@ -228,16 +234,27 @@ var WG_CONFIG = {
     potion: "M10 3h4M10.5 3v5L6 15a4 4 0 0 0 3.5 6h5a4 4 0 0 0 3.5-6l-4.5-7V3M8 15h8",
     coin: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4",
   },
-  /* il Tomo: i capitoli del manuale, in ordine (discussione, titolo, sottotitolo, foto) */
-  codex: {
+  /* il vecchio Codice del motore resta spento: il manuale ora e' il Tomo a diapositive (tomo.js) */
+  codex: {},
+  /* il Tomo: i capitoli del manuale, in ordine (discussione, nome breve per i collegamenti [tomo=...], titolo, sottotitolo, foto) */
+  tomo: {
     section: "65102896",
     chapters: [
-      ["81309212", "Regolamento", "Le regole del Crocevia", "1685478236078-959854960c08"],
-      ["81309213", "Ambientazione", "Il Continente, i regni e i loro mostri", "1779293109155-2cda395601d1"],
-      ["81309214", "Razze e professioni", "Chi sei, sul Continente", "1427805371062-cacdd21273f1"],
-      ["81309215", "Il sistema", "Statistiche, abilità e tiri", "1774812855895-7f05397e6df2"],
-      ["81309217", "La magia", "Il Caos, chi lo usa e quanto costa", "1545840716-c82e9eec6930"],
-      ["81309218", "Il modello della scheda", "Da copiare, con un clic", "1685478236879-54b404c05b74"],
+      ["81309212", "regolamento", "Regolamento", "Le regole della città", "1697029749544-ffa7f15f9dd0"],
+      ["81309213", "continente", "Il Continente nel 1326", "Cinquant'anni dopo le ballate", "1779721180612-59564dab2a94"],
+      ["81309742", "cintra", "Cintra", "La città del Leone, quartiere per quartiere", "1775743435072-d39b3f595662"],
+      ["81309744", "casate", "Le Sette Case", "Stemmi, cariche e rancori", "1780542900375-0cf459e38fbb"],
+      ["81309745", "scuole", "La Torre Lilla e Kaer Leòn", "Maghi e witcher del regno", "1658330968675-94e15ed262e9"],
+      ["81309214", "creazione", "Creare il personaggio", "Razze, patrie e il costruttore", "1661794391230-cc39400496bc"],
+      ["81309747", "professioni", "Le professioni", "Dieci mestieri e i loro rami", "1725796063405-cd44639736dd"],
+      ["81309748", "abilita", "Statistiche e abilità", "Quello che sai fare, in numeri", "1566232137428-27dd00f5c6bd"],
+      ["81309215", "sistema", "Il sistema", "Un dado da dieci e le sue regole", "1693116463194-a97115f5a1de"],
+      ["81309217", "magia", "La magia", "Il Caos e il grimorio completo", "1518343161123-c7e9ab4dc4da"],
+      ["81309749", "bottega", "La Bottega", "Componenti, formule e il banco", "1711705402020-849b1af32389"],
+      ["81309750", "equipaggiamento", "Denaro ed equipaggiamento", "Monete, prezzi, armi e armature", "1762499398176-266edf759077"],
+      ["81309752", "bestiario", "Il Bestiario", "Il quaderno degli allievi del Leone", "1634244034783-b776d7a7b89b"],
+      ["81309754", "glossario", "Glossario", "Le parole di Cintra e la Lingua Antica", "1676043967557-2b70d9facd71"],
+      ["81309218", "scheda", "Il modello della scheda", "Da copiare, o da costruire", "1771612646091-d927060bc75b"],
     ],
   },
   hiddenSections: [],
@@ -249,11 +266,11 @@ var WG_CONFIG = {
   avatars: true,
   kingdoms: {},
   groups: {
-    Amministratore: { acc: "#C9CED4", motto: "Staff", icon: "crown" },
-    Moderatore: { acc: "#C9CED4", motto: "Staff", icon: "help" },
-    Staff: { acc: "#C9CED4", motto: "Staff", icon: "crown" },
-    Players: { acc: "#B0413A", motto: "In cammino", icon: "users" },
-    Readers: { acc: "#8C8A80", motto: "Viandanti", icon: "eye" },
+    Amministratore: { acc: "#B49AD6", motto: "Staff", icon: "crown" },
+    Moderatore: { acc: "#B49AD6", motto: "Staff", icon: "help" },
+    Staff: { acc: "#B49AD6", motto: "Staff", icon: "crown" },
+    Players: { acc: "#7F9A3E", motto: "In scena", icon: "users" },
+    Readers: { acc: "#8A8E99", motto: "Di passaggio", icon: "eye" },
   },
   registryTopic: "",
   doneSection: "65123481",
@@ -261,48 +278,57 @@ var WG_CONFIG = {
   /* quanti personaggi puo' avere un account (schede approvate e in revisione) */
   pgLimit: 6,
   turnSections: [
+    "65123541", "65123542", "65123543", "65123544", "65123545",
     "65123467", "65123468", "65123469", "65123470", "65123471", "65123472",
     "65123473", "65123474", "65123475", "65123476", "65123477", "65123478",
   ],
   hiddenUsers: [],
   credits: [
     ["Skin e codice", "Skylark"],
-    ["Ambientazione", "Il Continente di The Witcher, con personaggi originali. Dai romanzi di Andrzej Sapkowski e dal gioco di ruolo di R. Talsorian Games (contenuto fan, non ufficiale)"],
-    ["Sistema di gioco", "The Witcher - Gioco di Ruolo (R. Talsorian Games, edizione italiana Need Games): manuale base e Tomo del Caos"],
+    ["Ambientazione", "Cintra nel 1326, un seguito inventato dei romanzi di Andrzej Sapkowski e dei videogiochi di The Witcher. Personaggi originali, contenuto fan non ufficiale"],
+    ["Sistema di gioco", "The Witcher - Gioco di Ruolo (R. Talsorian Games, edizione italiana Need Games): manuale base e Tomo del Caos, adattati e riscritti per il forum"],
     ["Fotografie", "Unsplash"],
-    ["Caratteri", "Uncial Antiqua, Cormorant Garamond, Alegreya e Alegreya Sans SC (Google Fonts)"],
+    ["Caratteri", "Bodoni Moda, Newsreader, Manrope e Caveat (Google Fonts)"],
     ["Piattaforma", "ForumFree"],
   ],
+
   /* gruppi di sezioni: sottotitolo e numero romano sull'insegna */
   catInfo: {
-    "la locanda": ["Dove ci si siede, prima di partire", "I"],
+    "la locanda": ["Avvisi, presentazioni e alleanze", "I"],
     "la biblioteca": ["Il Tomo, le schede e i volti", "II"],
-    "i regni del nord": ["Sei corone, nessuna pace", "III"],
-    "le terre antiche": ["Prima degli uomini", "IV"],
-    "l'impero di nilfgaard": ["Il Sole Bianco, a sud dello Yaruga", "V"],
-    "strade e confini": ["Tutto ciò che sta in mezzo", "VI"],
-    "fuori dal gioco": ["Davanti al fuoco, tra una storia e l’altra", "VII"],
+    "cintra": ["Il Leone, rinato", "III"],
+    "i regni del nord": ["Le corone che guardano Cintra", "IV"],
+    "le terre antiche": ["Prima degli uomini", "V"],
+    "il sud e l'impero": ["Oltre l'Amell, e le Marche libere", "VI"],
+    "strade e confini": ["Tutto ciò che sta in mezzo", "VII"],
+    "fuori dal gioco": ["Titoli di coda, tra una scena e l’altra", "VIII"],
   },
+
   /* sezioni: foto (Unsplash) e una battuta */
   sections: {
-    f65102892: { img: olfPhoto("1685478236078-959854960c08"), quote: "Avvisi, eventi e assenze, inchiodati come incarichi sul legno della piazza." },
-    f65102893: { img: olfPhoto("1427805371062-cacdd21273f1"), quote: "Abbassa il cappuccio e di' il tuo nome." },
-    f65102894: { img: olfPhoto("1633434592891-97a8fc53a4a9"), quote: "Stendardi amici e strade che si incrociano." },
-    f65102896: { img: olfPhoto("1796247221166-378db5fed8b5"), quote: "Regole, ambientazione e manuale: si legge prima di mettersi in cammino." },
+    f65102892: { img: olfPhoto("1566232137428-27dd00f5c6bd"), quote: "Avvisi, eventi e assenze: la bacheca della Porta del Mare." },
+    f65102893: { img: olfPhoto("1661794391230-cc39400496bc"), quote: "Entra in scena e di' il tuo nome." },
+    f65102894: { img: olfPhoto("1764878239410-269d76d96b3b"), quote: "Le alleanze di Cintra si firmano a tavola." },
+    f65102896: { img: olfPhoto("1697029749544-ffa7f15f9dd0"), quote: "Il manuale di Cintra, da sfogliare prima di entrare in scena." },
     f65123466: { img: olfPhoto("1685478237597-4b55e1105baf"), quote: "Ogni viandante ha una storia. Alcune sono vere." },
     f65123482: { img: olfPhoto("1685478236879-54b404c05b74"), quote: "Il sigillo è di ceralacca, ma non si scioglie." },
     f65123483: { img: olfPhoto("1754905947355-53b3e9192031"), quote: "L’inchiostro è ancora fresco." },
     f65123484: { img: olfPhoto("1446553009413-64b9505cacb0"), quote: "Un volto per ogni personaggio." },
     f65123485: { img: olfPhoto("1788032008128-23291ef60c78"), quote: "Fratelli, rivali, compagni di strada e vecchie fiamme." },
-    f65123467: { img: olfPhoto("1725796063405-cd44639736dd"), quote: "La città più libera del Nord. E quella che brucia più streghe." },
+    f65123541: { img: olfPhoto("1598105014233-04a936265c46"), quote: "Nella Sala dei Leoni ci sono otto seggi. Ne usano sette." },
+    f65123542: { img: olfPhoto("1780872316351-5b30ceb42a67"), quote: "Nove quartieri, nove Voci, e nessuno che stia zitto." },
+    f65123543: { img: olfPhoto("1658330968675-94e15ed262e9"), quote: "Il ponte si alza al tramonto. Chi torna tardi, nuota." },
+    f65123544: { img: olfPhoto("1762499398176-266edf759077"), quote: "Il Leone non dorme: fa la guardia." },
+    f65123545: { img: olfPhoto("1646684662890-a5076aef9010"), quote: "Grano, uvaspina, e luci che scendono dal cielo." },
+    f65123467: { img: olfPhoto("1725796063405-cd44639736dd"), quote: "Novigrad è bruciata nel 1311. La Redania non l'ha perdonato a nessuno." },
     f65123468: { img: olfPhoto("1705370560728-e605cbac888f"), quote: "A Velen la nebbia non si alza mai del tutto." },
-    f65123469: { img: olfPhoto("1771131826177-3298b94eaacd"), quote: "Montagne, soldati e una fortezza in rovina che qualcuno chiama ancora casa." },
+    f65123469: { img: olfPhoto("1771131826177-3298b94eaacd"), quote: "Kaer Morhen è un rudere. Qualcuno ci torna lo stesso." },
     f65123470: { img: olfPhoto("1696613025739-7d22980e9f3f"), quote: "Le prime terre a cadere, in ogni guerra." },
     f65123471: { img: olfPhoto("1570875450638-044bca38ec92"), quote: "Sul mare si giura una volta sola." },
     f65123472: { img: olfPhoto("1551309292-e185c0b6e22a"), quote: "La neutralità costa cara. Kovir può permettersela." },
     f65123473: { img: olfPhoto("1736664031253-d3581dbd9d07"), quote: "Sotto la montagna, la pazienza dei nani." },
     f65123474: { img: olfPhoto("1508246325515-244d9d3a2b08"), quote: "Chi entra a Brokilon senza invito non esce." },
-    f65123475: { img: olfPhoto("1600324832899-4031cd16c99c"), quote: "Il Sole Bianco non tramonta mai sulla Città d’Oro." },
+    f65123475: { img: olfPhoto("1600324832899-4031cd16c99c"), quote: "Il Sole Bianco, oltre l'Amell, aspetta." },
     f65123476: { img: olfPhoto("1667743537785-d07bd20653a9"), quote: "Vino, cavalieri e terre che hanno smesso di contare le bandiere." },
     f65123477: { img: olfPhoto("1634244034783-b776d7a7b89b"), quote: "Tra un luogo e l’altro, è lì che aspettano i mostri." },
     f65123478: { img: olfPhoto("1621795307430-3ff25aa08945"), quote: "Quel che le carte del Nord non sanno disegnare." },
@@ -327,16 +353,16 @@ var WG_CONFIG = {
     return { k: k, n: n, re: re, name: name, short: short || name, land: land, kanji: rn, c: c, f: LC, svg: svg, vig: vig || 0 };
   }
   var VILL = [
-    god("armigero", 1, "A", "Armigero", "Soldati, mercenari, guardie e cavalieri", "#B4564A", /armiger|soldat|mercenar|guerrier|cavalier|guardia/, '<path d="M12 3l7 2.6v5.2c0 4.7-3 8-7 10.2-4-2.2-7-5.5-7-10.2V5.6z"/><path d="M12 7v9.5M9 10h6"/>', "Armigero", 0),
-    god("artigiano", 2, "R", "Artigiano", "Fabbri, armaioli e costruttori", "#C48C52", /artigian|fabbr|armaiol|alchimist|costrutt/, '<path d="M4 20h16M7 20v-2.5h10V20M6 13.5h12l-2 4H8z"/><path d="M13.5 3.5l5 5-2 2-5-5zM12.5 5.5 6.5 11.5"/>', "Artigiano", 0),
-    god("bardo", 3, "B", "Bardo", "Poeti, musici, attori e spie con il liuto", "#B985C9", /bard|music|poet|menestrel|attor|giullar/, '<path d="M14.5 3.5l3 3M16 5l-5.5 5.5"/><path d="M6.2 13.2a4.2 4.2 0 0 0 4.6 6.8 4.5 4.5 0 0 0 1-6.2 4.5 4.5 0 0 0-5.6-.6z"/><path d="M7.6 16.4l2 2"/>', "Bardo", 0),
-    god("criminale", 4, "C", "Criminale", "Ladri, contrabbandieri e coltelli nel buio", "#8E9A7A", /crimin|ladr|ladro|contrabband|assassin|ricettat|brigant/, '<path d="M12 2.5l2 8.5h-4z"/><path d="M8 11h8M12 11v4M11 15h2v5l-1 2-1-2z"/>', "Criminale", 0),
-    god("mago", 5, "M", "Mago", "Maghe e maghi, delle accademie o di nessuno", "#86A9DE", /^mag[oai]|\bmag[oai]\b|maghi|incantat|strega|stregone|sorcer/, '<path d="M6 21 15.5 8.5"/><path d="M15.5 8.5a3 3 0 1 0 4-4.2 3 3 0 0 0-4 4.2z"/><path d="M5 5.5l.8 1.7 1.7.8-1.7.8L5 10.5l-.8-1.7-1.7-.8 1.7-.8z"/>', "Mago", 5),
-    god("medico", 6, "D", "Medico", "Cerusici, erboristi e levatrici", "#86BC94", /medic|cerusic|erborist|levatric|guarit|chirurg|dottor/, '<path d="M4 11h16c0 4.8-3.6 8-8 8s-8-3.2-8-8z"/><path d="M14 11l5-7.5M9 19v2h6v-2"/>', "Medico", 0),
-    god("mercante", 7, "E", "Mercante", "Venditori, banchieri, osti e carovanieri", "#D6B45E", /mercant|banchier|commerc|oste|locandier|carovan/, '<path d="M12 3v18M7.5 21h9M5 6.5h14"/><path d="M5 6.5 2.5 12a2.6 2.6 0 0 0 5 0zM19 6.5 16.5 12a2.6 2.6 0 0 0 5 0z"/>', "Mercante", 0),
-    god("prete", 8, "P", "Prete", "Sacerdoti dei culti del Continente", "#E0874A", /pret[ei]|sacerdot|monac|chierico|priest|clero/, '<path d="M12 2.5c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/>', "Prete", 2),
-    god("druido", 9, "U", "Druido", "Custodi dell’equilibrio e della foresta", "#7DA35E", /druid/, '<path d="M12 21v-8"/><path d="M12 13c-5 0-8-4-7-9.5 4 0 6 1.5 7 4.5 1-3 3-4.5 7-4.5 1 5.5-2 9.5-7 9.5z"/>', "Druido", 2),
-    god("witcher", 10, "W", "Witcher", "Cacciatori di mostri delle Scuole", "#C9CED4", /witcher|strig/, '<path d="M4 20 14.5 9.5M14.5 9.5l1.6-4.6L20.5 3.5l-1.4 4.4z"/><path d="M6.5 14.5l3 3M20 20 9.5 9.5M9.5 9.5 7.9 4.9 3.5 3.5l1.4 4.4z"/><path d="M17.5 14.5l-3 3"/>', "Witcher", 2),
+    god("armigero", 1, "A", "Armigero", "Soldati, mercenari, guardie e cavalieri", "#8E3B46", /armiger|soldat|mercenar|guerrier|cavalier|guardia/, '<path d="M12 3l7 2.6v5.2c0 4.7-3 8-7 10.2-4-2.2-7-5.5-7-10.2V5.6z"/><path d="M12 7v9.5M9 10h6"/>', "Armigero", 0),
+    god("artigiano", 2, "R", "Artigiano", "Fabbri, armaioli e costruttori", "#A07A4A", /artigian|fabbr|armaiol|alchimist|costrutt/, '<path d="M4 20h16M7 20v-2.5h10V20M6 13.5h12l-2 4H8z"/><path d="M13.5 3.5l5 5-2 2-5-5zM12.5 5.5 6.5 11.5"/>', "Artigiano", 0),
+    god("bardo", 3, "B", "Bardo", "Poeti, musici, attori e spie con il liuto", "#B49AD6", /bard|music|poet|menestrel|attor|giullar/, '<path d="M14.5 3.5l3 3M16 5l-5.5 5.5"/><path d="M6.2 13.2a4.2 4.2 0 0 0 4.6 6.8 4.5 4.5 0 0 0 1-6.2 4.5 4.5 0 0 0-5.6-.6z"/><path d="M7.6 16.4l2 2"/>', "Bardo", 0),
+    god("criminale", 4, "C", "Criminale", "Ladri, contrabbandieri e coltelli nel buio", "#6B6475", /crimin|ladr|ladro|contrabband|assassin|ricettat|brigant/, '<path d="M12 2.5l2 8.5h-4z"/><path d="M8 11h8M12 11v4M11 15h2v5l-1 2-1-2z"/>', "Criminale", 0),
+    god("mago", 5, "M", "Mago", "Maghe e maghi, delle accademie o di nessuno", "#6F5AA8", /^mag[oai]|\bmag[oai]\b|maghi|incantat|strega|stregone|sorcer/, '<path d="M6 21 15.5 8.5"/><path d="M15.5 8.5a3 3 0 1 0 4-4.2 3 3 0 0 0-4 4.2z"/><path d="M5 5.5l.8 1.7 1.7.8-1.7.8L5 10.5l-.8-1.7-1.7-.8 1.7-.8z"/>', "Mago", 5),
+    god("medico", 6, "D", "Medico", "Cerusici, erboristi e levatrici", "#7F9A3E", /medic|cerusic|erborist|levatric|guarit|chirurg|dottor/, '<path d="M4 11h16c0 4.8-3.6 8-8 8s-8-3.2-8-8z"/><path d="M14 11l5-7.5M9 19v2h6v-2"/>', "Medico", 0),
+    god("mercante", 7, "E", "Mercante", "Venditori, banchieri, osti e carovanieri", "#B0894A", /mercant|banchier|commerc|oste|locandier|carovan/, '<path d="M12 3v18M7.5 21h9M5 6.5h14"/><path d="M5 6.5 2.5 12a2.6 2.6 0 0 0 5 0zM19 6.5 16.5 12a2.6 2.6 0 0 0 5 0z"/>', "Mercante", 0),
+    god("prete", 8, "P", "Prete", "Sacerdoti dei culti del Continente", "#C07A5A", /pret[ei]|sacerdot|monac|chierico|priest|clero/, '<path d="M12 2.5c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/>', "Prete", 2),
+    god("druido", 9, "U", "Druido", "Custodi dell’equilibrio e della foresta", "#5F7F32", /druid/, '<path d="M12 21v-8"/><path d="M12 13c-5 0-8-4-7-9.5 4 0 6 1.5 7 4.5 1-3 3-4.5 7-4.5 1 5.5-2 9.5-7 9.5z"/>', "Druido", 2),
+    god("witcher", 10, "W", "Witcher", "Cacciatori di mostri delle Scuole", "#9AA0AB", /witcher|strig/, '<path d="M4 20 14.5 9.5M14.5 9.5l1.6-4.6L20.5 3.5l-1.4 4.4z"/><path d="M6.5 14.5l3 3M20 20 9.5 9.5M9.5 9.5 7.9 4.9 3.5 3.5l1.4 4.4z"/><path d="M17.5 14.5l-3 3"/>', "Witcher", 2),
   ];
   var NUKE = { k: "altro", name: "Altro mestiere", short: "Altro", land: "Chi non rientra in nessuna professione, o finge", kanji: "✦", c: "#A39E91", vig: 0, svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>' };
   var NONE = { k: "none", name: "", short: "", land: "", kanji: "✦", c: "#B0413A", vig: 0, svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>' };
@@ -1123,7 +1149,7 @@ var WG_CONFIG = {
     a.className = "al-brand";
     a.href = "/";
     a.innerHTML =
-      '<span class="al-brand-plate al-mark" aria-hidden="true"></span><span class="al-brand-name"><span class="wz-wm">Wiedzmin</span><small>il Continente \u00b7 <span data-wz-ic="y">gdr play by forum</span></small></span>';
+      '<span class="al-brand-plate al-mark" aria-hidden="true"></span><span class="al-brand-name"><span class="wz-wm">Lilac <em>&amp;</em> Gooseberries</span><small>Cintra \u00b7 <span data-wz-ic="y">anno 1326</span></small></span>';
     bar.insertBefore(a, bar.firstChild);
     var t = document.querySelector(".wg-theme-btn"),
       right = bar.querySelector("ul.right");
@@ -1890,7 +1916,7 @@ var WG_CONFIG = {
     function sheetHtml(x, mid) {
       var F = x.f,
         S = x.s;
-      /* scheda di Wiedzmin: una pagina del registro di un viandante. Ritratto, dati, le nove
+      /* scheda di Lilac & Gooseberries: una pagina del registro di Cintra. Ritratto, dati, le nove
          statistiche con le derivate, il mestiere (abilita', magia, armi), cio' che porta con se', il racconto */
       var c = {
         villaggio: pick(F, "professione", "mestiere", "lavoro"),
@@ -1910,6 +1936,8 @@ var WG_CONFIG = {
         divinita: pick(F, "fede", "dio", "dea", "culto"),
         paura: pick(F, "paura"),
         giuramento: pick(F, "cio che vuole", "desiderio"),
+        livello: pick(F, "livello"),
+        pe: pick(F, "pe", "punti esperienza"),
       };
       var v = villageOf(c) || NONE,
         name = pick(F, "nome") || "Senza nome",
@@ -1946,6 +1974,8 @@ var WG_CONFIG = {
         ["Rango", c.grado],
         ["Età", age],
         ["Fede", c.divinita],
+        ["Livello", c.livello ? String(c.livello).replace(/\s*\(.*\)\s*$/, "") : ""],
+        ["Punti esperienza", c.pe && c.pe !== "0" ? c.pe : ""],
         ["Volto", volto],
       ].forEach(function (t) {
         if (!t[1]) return;
@@ -2950,7 +2980,7 @@ var WG_CONFIG = {
       el.className = "wg-fn";
       el.style.zIndex = "99000";
       el.setAttribute("role", "dialog");
-      el.setAttribute("aria-label", "Cerca su Wiedzmin");
+      el.setAttribute("aria-label", "Cerca su Lilac & Gooseberries");
       el.innerHTML =
         '<div class="wg-fn-back"></div><div class="wg-fn-box">' +
         '<div class="wg-fn-head">' +
@@ -3493,7 +3523,7 @@ var WG_CONFIG = {
       sec.className = "al-registry";
       sec.id = "al-registry";
       sec.innerHTML =
-        '<header class="al-sec-head"><span class="al-kick">Registro del Crocevia</span><h2 class="al-h2">Il Continente, in cifre</h2></header>' +
+        '<header class="al-sec-head"><span class="al-kick">Registro di Cintra</span><h2 class="al-h2">Cintra, in cifre</h2></header>' +
         '<div class="al-reg-grid">' +
         '<div class="al-reg-col"></div>' +
         '<div class="al-reg-col"><h3 class="al-box-h">Personaggi per professione</h3><div class="al-pop"><p class="al-muted">Censimento in corso…</p></div></div>' +
@@ -3688,12 +3718,13 @@ var WG_CONFIG = {
     var JUMPS = [
       ["f65102892", "La Locanda", "I"],
       ["f65102896", "La Biblioteca", "II"],
-      ["f65123467", "I Regni del Nord", "III"],
-      ["f65123473", "Le Terre Antiche", "IV"],
-      ["f65123475", "Nilfgaard", "V"],
-      ["f65123477", "Strade e confini", "VI"],
-      ["f65123479", "Fuori dal gioco", "VII"],
-      ["al-registry", "Il Continente, in cifre", "\u2726"],
+      ["f65123541", "Cintra", "III"],
+      ["f65123467", "I Regni del Nord", "IV"],
+      ["f65123473", "Le Terre Antiche", "V"],
+      ["f65123475", "Il Sud e l'Impero", "VI"],
+      ["f65123477", "Strade e confini", "VII"],
+      ["f65123479", "Fuori dal gioco", "VIII"],
+      ["al-registry", "Cintra, in cifre", "\u2726"],
     ];
     function rail() {
       if (d.body.classList.contains("guest") || q("#al-rail")) return;
@@ -3762,9 +3793,9 @@ var WG_CONFIG = {
       var a = d.createElement("aside");
       a.id = "al-cast";
       a.className = "al-cast";
-      a.setAttribute("aria-label", "I personaggi di Wiedzmin");
+      a.setAttribute("aria-label", "I personaggi di Lilac & Gooseberries");
       a.innerHTML =
-        '<div class="al-side-head"><span>I personaggi di Wiedzmin</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-cast-body"><p class="al-muted">Caricamento…</p></div>';
+        '<div class="al-side-head"><span>I personaggi di Lilac & Gooseberries</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-cast-body"><p class="al-muted">Caricamento…</p></div>';
       d.body.appendChild(a);
       q(".al-side-x", a).addEventListener("click", function () {
         castToggle(false);
@@ -5201,6 +5232,8 @@ var WG_CONFIG = {
     ["scheda", "Scheda"],
     ["nome", "Nome"],
     ["ritratto", "Ritratto"],
+    ["livello", "Livello"],
+    ["pe", "PE"],
   ];
   var ALIASES = {
     mestiere: "villaggio",
@@ -6427,7 +6460,7 @@ var WG_CONFIG = {
         (ava ? '<span class="av-pop-ava"><img src="' + esc(ava.getAttribute("src")) + '" alt=""></span>' : "") +
         '<span class="av-pop-seal" aria-hidden="true">' +
         info[0] +
-        '</span><div class="av-pop-tt"><small>Wiedzmin · ' +
+        '</span><div class="av-pop-tt"><small>Lilac & Gooseberries · ' +
         esc(info[1]) +
         '</small><h2 id="av-pop-t">' +
         esc(who || info[1]) +
@@ -8663,7 +8696,7 @@ var WG_CONFIG = {
           .join("") +
         '</select></div><p class="olf-pf-count"><b>' +
         list.length +
-        "</b> personaggi su Wiedzmin</p>" +
+        "</b> personaggi su Lilac & Gooseberries</p>" +
         '<div class="olf-pf-grid">' +
         list
           .map(function (c) {
@@ -8790,11 +8823,11 @@ var WG_CONFIG = {
   });
 })();
 /* =====================================================================
-   WIEDZMIN - i dettagli
-   Il medaglione nella barra (cambia tema: l'argento della notte, l'acciaio del giorno, e ogni
-   tanto vibra), icone a linea, il calendario del Continente (la luna vera di stanotte e le
-   feste dell'anno elfico), il cielo sopra Novigrad e la caccia, chi c'e' alla locanda,
-   chi cammina sul Continente, i fuochi fatui, i tiri di dado nei messaggi.
+   LILAC & GOOSEBERRIES - i dettagli
+   Il disco del tema nella barra (il giorno sulla baia, la notte), icone a linea, il calendario
+   (anno reale meno 700, la luna vera di stanotte, le feste dell'anno elfico), il cielo sopra
+   Cintra e le strade, chi c'e' in piazza, i personaggi per razza, professione e casata,
+   l'influenza delle Sette Case, i tiri di dado nei messaggi.
    ===================================================================== */
 (function () {
   "use strict";
@@ -8824,14 +8857,12 @@ var WG_CONFIG = {
     return H.classList.contains("wg-light");
   }
   var MEDAL =
-    '<svg class="wz-medal-ico" viewBox="0 0 48 48" aria-hidden="true">' +
-    '<circle class="r1" cx="24" cy="24" r="21"/><circle class="r2" cx="24" cy="24" r="16.5"/>' +
-    '<g class="tk"><path d="M24 3.5v3M24 41.5v3M3.5 24h3M41.5 24h3M9.5 9.5l2.1 2.1M36.4 36.4l2.1 2.1M38.5 9.5l-2.1 2.1M11.6 36.4l-2.1 2.1"/></g>' +
-    '<path class="mo" d="M28.5 13.5a10.5 10.5 0 1 0 0 21 8.2 8.2 0 0 1 0-21z"/>' +
-    '<path class="sw" d="M24 11v24M21.2 30.5h5.6M24 35l-1.2 2.4h2.4z"/></svg>';
+    '<svg class="wz-medal-ico lg-disc" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<circle class="r1" cx="24" cy="24" r="20"/><path class="mo" d="M24 4a20 20 0 0 1 0 40z"/>' +
+    '<g class="tk"><path d="M24 9v4M24 35v4M9 24h4M35 24h4"/></g></svg>';
   function themeNames() {
     qa(".al-theme button, .al-theme a").forEach(function (b) {
-      var t = isDay() ? "Sguaina l’argento (tema scuro)" : "Sguaina l’acciaio (tema chiaro)";
+      var t = isDay() ? "La notte sulla baia (tema scuro)" : "Il giorno sulla baia (tema chiaro)";
       b.setAttribute("title", t);
       b.setAttribute("aria-label", t);
       if (!b.querySelector(".wz-medal-ico")) b.innerHTML = MEDAL;
@@ -8924,15 +8955,14 @@ var WG_CONFIG = {
   /* ---------- il calendario del Continente ---------- */
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
     GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
-  /* l'anno di gioco lo scrive lo staff nel riquadro (data-wz-year): finche' e' vuoto, si aspetta */
+  /* l'anno di gioco: quello reale meno 700 (il 2026 e' il 1326). Lo staff puo' forzarlo con data-wz-year */
   function year() {
     var box = q("[data-wz-year]"),
       y = box ? String(box.getAttribute("data-wz-year")).replace(/[^0-9]/g, "") : "";
-    return y ? y : "";
+    return y ? y : String(new Date().getFullYear() - 700);
   }
   function yearTxt() {
-    var y = year();
-    return y ? "anno " + y : "anno da decidere";
+    return "anno " + year();
   }
   /* le otto feste dell'anno elfico: mese, giorno, nome, che cosa si festeggia */
   var FESTE = [
@@ -9036,12 +9066,12 @@ var WG_CONFIG = {
     });
   }
 
-  /* ---------- il cielo sopra Novigrad (Open-Meteo, senza chiavi: il tempo vero di Danzica) e la caccia ---------- */
+  /* ---------- il cielo sopra Cintra (Open-Meteo, senza chiavi: il tempo vero di Danzica, alla foce della Vistola come Cintra alla foce dello Yaruga) e la caccia ---------- */
   var WX = [
     [[0], "Sereno", "sun", "moon"],
     [[1, 2], "Qualche nuvola", "partly", "nightc"],
     [[3], "Coperto", "cloud", "cloud"],
-    [[45, 48], "Nebbia sul Pontar", "fog", "fog"],
+    [[45, 48], "Nebbia sullo Yaruga", "fog", "fog"],
     [[51, 53, 55, 56, 57], "Pioviggine", "rain", "rain"],
     [[61, 63, 65, 66, 67, 80, 81, 82], "Pioggia", "rain", "rain"],
     [[71, 73, 75, 77, 85, 86], "Neve", "snow", "snow"],
@@ -9050,11 +9080,11 @@ var WG_CONFIG = {
   function hunt(code, day, temp) {
     var mo = moon(new Date());
     if ([95, 96, 99].indexOf(code) >= 0) return ["no", "Temporale: per strada c’è solo chi non ha scelta"];
-    if ([45, 48].indexOf(code) >= 0) return ["no", "Nebbia: i necrofagi escono dalle paludi"];
+    if ([45, 48].indexOf(code) >= 0) return ["no", "Nebbia: i necrofagi escono dalla Foce"];
     if (!day && /piena/i.test(mo.name)) return ["no", "Luna piena: notte di licantropi"];
     if ([71, 73, 75, 77, 85, 86].indexOf(code) >= 0) return ["mid", "Neve: tracce fresche, per chi sa leggerle"];
-    if (temp != null && temp <= -5) return ["mid", "Gelo: i lupi si avvicinano ai villaggi"];
-    if ([61, 63, 65, 66, 67, 80, 81, 82, 51, 53, 55, 56, 57].indexOf(code) >= 0) return ["mid", "Pioggia: le annegatrici risalgono le sponde"];
+    if (temp != null && temp <= -5) return ["mid", "Gelo: i lupi scendono verso la Valle"];
+    if ([61, 63, 65, 66, 67, 80, 81, 82, 51, 53, 55, 56, 57].indexOf(code) >= 0) return ["mid", "Pioggia: gli affogatori risalgono i moli"];
     if (!day) return ["mid", "Notte: meglio non viaggiare soli"];
     return ["ok", "Strade tranquille, per quanto possono esserlo"];
   }
@@ -9064,7 +9094,7 @@ var WG_CONFIG = {
       day = +cu.is_day === 1,
       w = WX.filter(function (x) {
         return x[0].indexOf(code) >= 0;
-      })[0] || [[], "Cielo del Nord", "cloud", "cloud"],
+      })[0] || [[], "Cielo di Cintra", "cloud", "cloud"],
       f = hunt(code, day, isFinite(cu.temperature_2m) ? +cu.temperature_2m : null);
     qa(".wz-wx-t").forEach(function (x) {
       x.textContent = isFinite(cu.temperature_2m) ? Math.round(cu.temperature_2m) + "°" : "--°";
@@ -9107,7 +9137,7 @@ var WG_CONFIG = {
       })
       .catch(function () {
         qa(".wz-wx-d").forEach(function (x) {
-          x.textContent = "Il barcaiolo non ha ancora risposto";
+          x.textContent = "Il barcaiolo del porto non ha ancora risposto";
         });
       });
   }
@@ -9251,12 +9281,14 @@ var WG_CONFIG = {
 
   /* in fondo a ogni pagina: una frase diversa a ogni visita */
   var FRASI = [
-    "Il male è il male. Minore, maggiore, medio: è tutto uguale.",
-    "I mostri non leggono i contratti. Li firmano col sangue degli altri.",
-    "Ogni strada del Continente porta a una locanda. Quasi tutte, poi, a una palude.",
-    "Il medaglione vibra. Non è mai una buona notizia.",
-    "Gli dèi ascoltano tutti. Rispondono a pochissimi.",
-    "Al Crocevia ci si ferma una notte. Le storie restano più a lungo.",
+    "A Cintra anche le pietre ricordano chi le ha messe.",
+    "Il ponte della Torre si alza al tramonto. Chi torna tardi, nuota.",
+    "Tre leoni d'argento: uno per la terra, uno per il mare, uno per il popolo.",
+    "Nella Sala dei Leoni ci sono otto seggi. Ne usano sette.",
+    "Le luci sopra la Valle non sono stelle. Nessuno sa che cosa siano.",
+    "Un contratto della Corona si paga in leoni. Un contratto del porto, in silenzi.",
+    "La Voce del Borgo della Foce urla più forte di un duca.",
+    "L'uvaspina è amara finché non diventa dolce. Come Cintra.",
   ];
   function foot() {
     var q0 = q(".wz-foot q");
@@ -9346,98 +9378,47 @@ var WG_CONFIG = {
     });
   }
 
-  /* ---------- i fuochi fatui: luci pallide che vagano sopra la palude ---------- */
-  function wisps() {
-    var cv = q("canvas.wz-wisps");
-    if (!cv || cv.getAttribute("data-on")) return;
-    cv.setAttribute("data-on", "1");
-    var ctx = cv.getContext("2d"),
-      W = 0,
-      Hh = 0,
-      dpr = Math.min(2, window.devicePixelRatio || 1),
-      P = [],
-      seen = true,
-      last = 0;
-    function spawn(p) {
-      p.x = Math.random() * W;
-      p.y = Hh * (0.45 + Math.random() * 0.5);
-      p.r = Math.random() * 1.8 + 0.8;
-      p.a = Math.random() * 6.28;
-      p.s = Math.random() * 0.004 + 0.002;
-      p.l = Math.random() * 0.6 + 0.3;
-      p.o = Math.random() * 6.28;
-      return p;
-    }
-    function size() {
-      var r = cv.getBoundingClientRect();
-      W = r.width;
-      Hh = r.height;
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(Hh * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      P = [];
-      var n = Math.max(8, Math.round((W * Hh) / 26000));
-      for (var i = 0; i < n; i++) P.push(spawn({}));
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, W, Hh);
-      for (var i = 0; i < P.length; i++) {
-        var p = P[i];
-        if (!RM) {
-          p.a += p.s * 6;
-          p.x += Math.cos(p.a) * 0.35;
-          p.y += Math.sin(p.a * 0.7 + p.o) * 0.25;
-          if (p.x < -20 || p.x > W + 20 || p.y < Hh * 0.3 || p.y > Hh + 20) spawn(p);
-        }
-        var pulse = 0.55 + 0.45 * Math.sin(t * 0.0015 + p.o),
-          a = p.l * pulse;
-        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 9);
-        g.addColorStop(0, "rgba(206,236,226," + (a * 0.9).toFixed(3) + ")");
-        g.addColorStop(0.25, "rgba(140,205,190," + (a * 0.35).toFixed(3) + ")");
-        g.addColorStop(1, "rgba(120,190,180,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 9, 0, 6.283);
-        ctx.fill();
-      }
-    }
-    function loop(t) {
-      if (seen && t - last > 33) {
-        draw(t);
-        last = t;
-      }
-      if (!RM) requestAnimationFrame(loop);
-    }
-    size();
-    draw(0);
-    if (!RM) requestAnimationFrame(loop);
-    window.addEventListener("resize", function () {
-      size();
-      draw(performance.now());
-    });
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(function (e) {
-        seen = e[0].isIntersecting;
-      }).observe(cv);
-  }
 
-  /* ---------- il bosco: tre file di abeti disegnati in codice, dal piu' lontano al piu' vicino ---------- */
-  var TREES = ["M-20 420L-20 318L1420 318L1420 420ZM-32 321L-57 319L-45 317L-50 311L-38 308L-51 303L-39 300L-49 295L-40 291L-48 287L-40 283L-43 279L-35 276L-42 270L-36 267L-39 262L-34 259L-37 254L-33 251L-37 246L-34 243L-35 238L-32 235L-33 230L-31 227L-31 221L-30 218L-29 208L-29 218L-29 221L-28 227L-27 230L-28 235L-26 238L-28 243L-25 246L-28 251L-23 254L-26 259L-22 262L-25 267L-17 270L-26 276L-18 279L-23 283L-15 287L-24 291L-15 295L-19 300L-10 303L-17 308L-8 311L-18 317L-6 319L-28 321ZM-6 320L-32 318L-16 314L-28 306L-14 300L-28 293L-18 289L-26 281L-13 276L-22 269L-13 264L-21 256L-13 251L-15 244L-10 238L-15 231L-8 225L-12 219L-7 214L-9 207L-6 201L-7 194L-6 190L-5 182L-5 176L-5 165L-3 176L-2 182L-2 190L-1 194L-1 201L3 207L0 214L3 219L3 225L8 231L1 238L8 244L3 251L13 256L4 264L14 269L3 276L14 281L5 289L17 293L10 300L21 306L14 314L29 318L-1 320ZM15 320L-12 318L6 314L-8 307L2 302L-4 296L8 292L0 285L10 282L0 274L11 270L4 263L11 258L6 252L10 247L8 241L13 236L9 230L14 227L9 219L13 214L12 208L15 204L13 197L15 194L15 186L16 182L17 169L17 182L18 186L18 194L20 197L18 204L21 208L20 214L23 219L20 227L25 230L20 236L25 241L22 247L27 252L23 258L29 263L27 270L35 274L23 282L33 285L26 292L34 296L30 302L40 307L27 314L42 318L19 320ZM51 318L30 316L44 312L31 307L45 304L38 298L44 295L38 289L45 284L39 279L45 275L40 270L47 267L44 261L49 257L46 252L50 248L46 243L50 240L49 234L51 231L50 224L52 220L52 215L52 212L52 197L54 212L54 215L54 220L55 224L55 231L58 234L56 240L59 243L58 248L61 252L57 257L63 261L58 267L65 270L59 275L67 279L60 284L68 289L60 295L72 298L63 304L71 307L61 312L72 316L55 318ZM82 320L64 318L73 315L64 311L72 308L69 304L76 300L71 296L76 293L70 289L76 286L75 282L79 279L76 274L81 271L77 267L81 264L78 260L81 256L79 252L82 250L81 245L82 242L83 238L83 235L85 220L84 235L85 238L85 242L87 245L86 250L88 252L87 256L90 260L87 264L90 267L88 271L94 274L89 279L95 282L90 286L98 289L92 293L100 296L93 300L101 304L93 308L102 311L93 315L103 318L85 320ZM108 322L88 320L102 316L86 311L101 308L91 302L100 298L93 293L100 290L95 284L103 282L96 275L105 271L100 267L106 263L101 258L105 253L102 249L106 246L104 240L107 236L106 231L109 227L108 222L109 219L109 213L110 210L109 198L111 210L112 213L112 219L113 222L113 227L115 231L113 236L116 240L115 246L119 249L116 253L121 258L116 263L122 267L115 271L122 275L116 282L123 284L122 290L130 293L118 298L129 302L121 308L129 311L123 316L137 320L112 322ZM132 317L108 315L123 309L106 299L122 292L109 283L126 277L113 267L126 260L121 251L128 245L122 234L130 229L126 218L131 213L130 202L133 196L132 186L133 181L136 161L136 181L137 186L138 196L140 202L138 213L144 218L140 229L147 234L141 245L151 251L142 260L152 267L147 277L160 283L152 292L166 299L150 309L169 315L137 317ZM168 323L142 321L154 317L145 308L156 303L148 295L161 289L154 282L165 277L155 269L161 264L157 255L164 250L160 242L165 236L162 229L167 223L165 216L169 211L167 203L168 197L169 189L170 183L169 167L172 183L172 189L173 197L174 203L174 211L176 216L173 223L178 229L175 236L183 242L178 250L183 255L178 264L187 269L179 277L188 282L179 289L193 295L184 303L196 308L186 317L198 321L173 323ZM187 324L168 322L180 317L170 310L181 305L171 298L179 294L175 286L184 281L177 274L184 269L179 262L184 258L182 250L186 244L184 238L187 234L187 226L188 222L189 206L189 222L190 226L190 234L192 238L191 244L195 250L191 258L196 262L193 269L200 274L194 281L201 286L197 294L205 298L199 305L210 310L197 317L209 322L190 324ZM217 316L195 314L210 311L199 305L210 302L201 296L209 292L201 287L209 283L207 278L213 275L209 269L214 266L210 260L215 257L211 251L216 248L214 242L216 239L216 233L217 229L217 224L218 220L220 211L219 220L220 224L220 229L222 233L221 239L223 242L223 248L226 251L223 257L227 260L224 266L230 269L224 275L230 278L224 283L232 287L225 292L234 296L229 302L240 305L232 311L243 314L221 316ZM233 319L214 317L224 312L212 304L225 298L215 291L227 286L218 278L225 272L223 266L230 261L226 253L231 248L228 240L232 236L230 227L233 222L233 214L234 211L236 194L236 211L237 214L237 222L239 227L238 236L242 240L239 248L244 253L243 261L249 266L243 272L250 278L244 286L254 291L243 298L254 304L244 312L256 317L237 319ZM267 315L253 313L262 311L256 305L262 301L254 297L262 294L258 288L264 286L259 280L263 277L263 272L266 268L264 263L267 260L265 255L267 252L267 247L268 243L268 230L269 243L269 247L270 252L271 255L270 260L272 263L271 268L275 272L272 277L278 280L272 286L279 288L275 294L280 297L275 301L283 305L275 311L282 313L269 315ZM288 326L270 324L283 320L275 315L282 312L277 306L284 302L278 297L284 292L279 287L284 284L283 278L285 275L284 269L287 265L286 260L288 257L288 251L289 247L289 232L290 247L291 251L291 257L293 260L293 265L295 269L293 275L297 278L295 284L300 287L296 292L300 297L296 302L305 306L296 312L306 315L296 320L306 324L291 326ZM314 323L293 321L307 316L298 308L307 304L298 296L306 293L303 284L311 280L304 272L310 268L304 260L311 256L308 248L313 244L310 236L313 230L312 224L314 218L314 212L315 206L315 192L317 206L317 212L317 218L319 224L318 230L321 236L319 244L323 248L322 256L326 260L323 268L328 272L324 280L331 284L324 293L333 296L327 304L336 308L325 316L341 321L318 323ZM350 323L326 321L338 316L327 306L341 300L334 292L343 287L335 278L344 271L340 263L347 258L341 249L347 243L345 234L349 229L347 220L349 213L350 205L351 200L352 184L353 200L355 205L355 213L358 220L355 229L359 234L359 243L364 249L359 258L365 263L359 271L368 278L361 287L375 292L362 300L379 306L368 316L379 321L355 323ZM383 326L361 324L374 320L361 312L372 307L364 300L377 294L368 287L378 282L371 275L377 271L373 262L379 257L374 250L380 244L378 238L382 232L380 225L383 220L381 213L383 207L384 201L384 196L384 181L386 196L387 201L387 207L388 213L387 220L390 225L389 232L393 238L390 244L394 250L392 257L396 262L392 271L398 275L393 282L404 287L392 294L402 300L395 307L409 312L396 320L406 324L387 326ZM401 322L386 320L397 316L385 311L394 308L387 302L395 298L389 293L395 289L393 284L397 281L394 274L398 272L396 265L400 262L396 256L399 253L398 247L401 243L400 238L401 233L401 229L402 225L403 213L403 225L404 229L404 233L406 238L405 243L407 247L406 253L408 256L407 262L410 265L407 272L411 274L407 281L413 284L410 289L416 293L408 298L416 302L409 308L417 311L413 316L422 320L404 322ZM419 328L405 326L413 324L409 320L414 317L408 314L416 313L410 309L414 306L412 303L415 300L412 297L417 295L414 291L417 289L415 285L418 283L415 280L417 278L417 274L418 272L417 268L418 266L418 262L419 259L419 256L419 254L421 244L420 254L420 256L420 259L421 262L421 266L422 268L421 272L423 274L422 278L425 280L423 283L426 285L422 289L427 291L425 295L428 297L424 300L427 303L423 306L429 309L425 313L432 314L425 317L431 320L425 324L432 326L421 328ZM444 319L416 317L434 311L421 303L437 297L418 289L430 283L422 275L437 271L429 261L440 256L430 248L438 241L433 234L440 229L437 220L441 214L439 206L443 200L442 192L444 187L444 179L445 172L445 160L447 172L448 179L448 187L450 192L450 200L453 206L451 214L455 220L453 229L460 234L454 241L462 248L456 256L464 261L460 271L470 275L455 283L472 289L458 297L477 303L461 311L482 317L449 319ZM462 324L440 322L454 318L444 309L457 303L447 295L455 291L450 282L458 276L453 268L458 263L454 255L461 249L458 241L462 236L461 228L462 221L463 214L464 209L464 195L466 209L467 214L467 221L469 228L467 236L472 241L470 249L474 255L470 263L480 268L473 276L479 282L476 291L486 295L474 303L489 309L478 318L491 322L467 324ZM500 324L469 322L483 315L478 305L488 296L482 287L494 280L483 269L493 262L486 251L496 243L490 233L497 228L493 215L498 207L497 198L500 192L500 180L501 174L503 155L503 174L504 180L505 192L508 198L507 207L511 215L509 228L516 233L510 243L518 251L512 262L523 269L516 280L527 287L513 296L527 305L522 315L537 322L505 324ZM535 325L515 323L529 320L519 314L529 310L518 304L526 301L522 295L529 292L522 286L530 283L527 277L532 274L526 268L531 265L529 259L532 255L531 250L534 247L534 240L535 237L535 231L536 228L535 216L537 228L538 231L538 237L540 240L538 247L542 250L540 255L544 259L541 265L547 268L543 274L548 277L542 283L549 286L543 292L552 295L544 301L555 304L544 310L557 314L547 320L557 323L538 325ZM559 323L541 321L549 318L546 312L555 307L549 303L556 300L549 293L555 289L551 284L555 282L555 275L558 272L556 266L558 263L557 257L559 254L559 248L560 245L562 229L561 245L562 248L562 254L564 257L563 263L566 266L563 272L567 275L564 282L569 284L565 289L571 293L566 300L573 303L570 307L577 312L569 318L580 321L562 323ZM573 315L547 313L560 309L556 305L567 300L556 296L567 293L558 287L567 284L558 278L566 275L559 270L566 265L561 261L568 257L565 252L571 249L566 243L570 240L569 235L573 230L570 226L573 222L572 217L574 214L573 208L574 205L574 194L576 205L576 208L576 214L578 217L577 222L580 226L577 230L581 235L579 240L583 243L580 249L585 252L580 257L585 261L582 265L591 270L585 275L593 278L584 284L594 287L587 293L596 296L583 300L597 305L583 309L598 313L577 315ZM593 316L567 314L585 310L568 302L583 298L575 290L586 285L579 277L587 273L581 265L588 260L584 253L589 249L587 240L592 236L588 228L592 224L591 216L593 212L593 203L594 199L596 184L596 199L597 203L597 212L599 216L598 224L601 228L598 236L604 240L600 249L606 253L601 260L611 265L606 273L614 277L607 285L617 290L604 298L615 302L608 310L619 314L597 316ZM617 323L598 321L610 317L598 310L611 305L600 300L611 296L604 290L611 286L603 279L612 276L607 269L613 265L606 259L612 255L609 248L615 245L611 238L614 234L613 228L616 224L615 217L617 214L616 207L618 203L618 197L618 193L620 178L619 193L620 197L620 203L621 207L620 214L623 217L621 224L625 228L622 234L627 238L624 245L628 248L625 255L630 259L627 265L633 269L627 276L636 279L625 286L633 290L627 296L635 300L632 305L642 310L630 317L640 321L621 323ZM631 323L611 321L624 316L615 311L624 307L617 301L623 297L618 290L627 286L618 280L626 276L621 270L627 265L624 259L629 256L627 249L630 245L627 239L631 235L630 229L631 224L632 218L633 213L634 198L634 213L635 218L635 224L636 229L637 235L639 239L637 245L641 249L638 256L643 259L639 265L645 270L639 276L647 280L643 286L650 290L642 297L650 301L644 307L657 311L645 316L656 321L635 323ZM665 315L634 313L649 308L637 298L655 293L644 283L656 276L646 268L657 262L653 254L662 248L654 239L662 232L657 224L662 218L662 209L664 203L665 194L666 188L668 174L668 188L670 194L670 203L673 209L672 218L675 224L672 232L678 239L673 248L681 254L679 262L689 268L679 276L689 283L678 293L696 298L682 308L698 313L670 315ZM694 325L677 323L688 319L677 313L689 309L676 302L688 297L681 292L689 287L684 281L690 277L685 271L690 266L687 260L692 256L687 250L692 246L690 239L694 235L691 229L693 225L693 218L694 213L694 208L695 204L696 189L696 204L697 208L697 213L698 218L697 225L700 229L698 235L702 239L700 246L704 250L700 256L705 260L701 266L706 271L701 277L709 281L701 287L710 292L702 297L711 302L705 309L714 313L706 319L716 323L698 325ZM731 316L706 314L722 309L705 299L716 292L711 284L720 278L716 269L726 263L720 254L727 249L723 239L728 233L725 224L729 218L729 209L731 202L731 194L732 188L733 172L735 188L735 194L735 202L739 209L737 218L741 224L738 233L745 239L739 249L749 254L742 263L754 269L742 278L752 284L747 292L757 299L748 309L763 314L736 316ZM749 322L732 320L741 317L732 310L744 306L733 299L744 295L736 289L743 284L740 278L746 273L741 268L746 263L742 257L746 252L745 247L748 242L746 236L748 231L747 226L749 222L749 215L750 212L750 200L751 212L752 215L752 222L753 226L753 231L754 236L754 242L756 247L754 252L758 257L756 263L760 268L756 273L763 278L757 284L763 289L757 295L766 299L759 306L766 310L762 317L770 320L752 322ZM770 319L749 317L764 312L753 306L762 301L757 295L766 290L757 283L766 278L761 272L766 269L763 261L767 256L765 250L768 246L767 238L770 234L769 227L770 223L771 216L771 212L772 199L773 212L774 216L773 223L775 227L774 234L777 238L775 246L778 250L778 256L783 261L778 269L783 272L778 278L787 283L781 290L787 295L781 301L790 306L784 312L792 317L774 319ZM797 324L776 322L787 317L776 307L788 300L778 292L790 284L782 277L790 271L785 262L793 257L790 247L795 241L793 231L796 225L795 216L797 210L797 201L798 197L800 178L800 197L801 201L802 210L804 216L803 225L806 231L806 241L810 247L806 257L811 262L805 271L816 277L810 284L820 292L812 300L824 307L811 317L822 322L801 324ZM822 316L800 314L814 310L800 305L815 301L802 295L813 291L803 285L814 281L810 275L816 272L810 266L818 262L812 256L819 251L815 246L820 242L817 236L820 232L818 227L821 222L821 217L823 213L823 207L823 204L823 192L825 204L825 207L825 213L827 217L827 222L830 227L827 232L832 236L828 242L832 246L829 251L836 256L831 262L836 266L831 272L838 275L833 281L841 285L836 291L845 295L835 301L849 305L836 310L847 314L826 316ZM848 328L823 326L839 321L821 315L838 310L823 304L837 300L829 293L841 289L832 283L841 278L833 272L840 269L835 261L844 257L839 250L846 246L838 240L844 234L843 229L847 224L845 218L848 215L846 207L849 202L849 197L850 193L849 179L851 193L852 197L852 202L854 207L852 215L856 218L855 224L859 229L855 234L860 240L859 246L865 250L859 257L868 261L858 269L871 272L863 278L873 283L864 289L875 293L862 300L877 304L865 310L878 315L868 321L884 326L853 328ZM881 323L857 321L869 318L861 312L874 309L863 303L873 300L862 294L874 291L866 285L876 281L865 275L877 272L870 266L876 263L873 257L878 254L875 248L879 244L876 239L880 236L878 230L881 227L880 221L882 217L882 212L883 208L885 196L884 208L884 212L885 217L886 221L885 227L888 230L886 236L889 239L888 244L893 248L889 254L894 257L890 263L899 266L891 272L898 275L891 281L900 285L893 291L907 294L897 300L908 303L896 309L912 312L897 318L908 321L885 323ZM912 329L897 327L906 323L899 320L908 317L901 313L906 310L900 306L906 304L904 299L908 296L904 292L910 290L907 286L910 283L907 279L910 277L908 272L910 269L910 265L911 263L911 258L912 256L911 252L912 249L913 245L913 241L913 234L914 241L914 245L914 249L915 252L915 256L916 258L915 263L918 265L915 269L918 272L917 277L920 279L916 283L920 286L918 290L922 292L920 296L924 299L919 304L927 306L920 310L928 313L920 317L930 320L919 323L931 327L915 329ZM930 314L917 312L924 308L919 304L924 301L919 296L926 292L922 287L927 284L923 279L928 275L924 270L928 267L926 262L929 258L927 254L929 251L929 245L930 243L930 237L931 233L931 224L932 233L932 237L933 243L934 245L933 251L935 254L934 258L937 262L935 267L938 270L936 275L940 279L936 284L941 287L936 292L944 296L938 301L944 304L936 308L944 312L932 314ZM951 314L925 312L937 308L924 300L936 295L929 287L942 281L930 275L943 270L932 262L941 256L935 250L943 244L937 237L947 232L941 224L946 220L942 212L949 206L944 199L949 193L947 187L950 180L950 174L951 168L951 161L952 155L952 145L954 155L954 161L955 168L956 174L955 180L958 187L956 193L960 199L957 206L963 212L960 220L965 224L958 232L969 237L960 244L971 250L964 256L974 262L961 270L972 275L963 281L976 287L965 295L979 300L967 308L979 312L955 314ZM968 326L943 324L959 320L945 311L959 305L950 298L961 291L953 284L962 280L953 271L963 266L959 258L966 252L962 244L967 239L964 231L968 226L967 217L969 212L969 204L970 198L972 184L972 198L973 204L973 212L975 217L975 226L978 231L976 239L982 244L975 252L983 258L978 266L987 271L977 280L989 284L984 291L995 298L987 305L999 311L984 320L996 324L973 326ZM987 323L955 321L970 314L965 305L981 300L967 289L976 283L968 272L977 266L969 256L978 251L974 240L982 235L977 224L983 218L980 208L985 202L981 192L986 185L985 176L987 169L988 160L989 155L988 137L990 155L991 160L991 169L994 176L993 185L995 192L996 202L1000 208L996 218L1003 224L996 235L1004 240L999 251L1006 256L1001 266L1014 272L998 283L1014 289L1008 300L1021 305L1005 314L1018 321L992 323ZM1007 315L993 313L1000 311L994 307L1000 305L997 301L1003 299L999 295L1003 293L998 289L1004 287L1001 283L1005 282L1001 277L1005 275L1003 272L1007 269L1004 266L1006 263L1005 260L1007 258L1006 254L1008 251L1007 248L1008 245L1008 232L1009 245L1009 248L1009 251L1010 254L1010 258L1012 260L1010 263L1012 266L1012 269L1015 272L1011 275L1015 277L1012 282L1017 283L1013 287L1019 289L1013 293L1018 295L1015 299L1022 301L1013 305L1020 307L1016 311L1024 313L1010 315ZM1043 321L1013 319L1026 314L1023 307L1034 302L1023 294L1036 289L1026 281L1038 275L1025 268L1037 263L1028 255L1038 249L1034 242L1039 236L1033 229L1039 224L1037 216L1041 211L1037 203L1042 199L1040 191L1043 186L1042 178L1044 172L1044 165L1045 159L1045 144L1046 159L1047 165L1047 172L1049 178L1048 186L1051 191L1048 199L1053 203L1050 211L1055 216L1050 224L1056 229L1052 236L1058 242L1054 249L1062 255L1052 263L1062 268L1057 275L1065 281L1054 289L1069 294L1061 302L1073 307L1060 314L1072 319L1048 321ZM1058 323L1029 321L1045 316L1026 308L1042 303L1028 295L1049 289L1037 282L1051 276L1040 268L1052 262L1040 255L1052 251L1041 242L1051 238L1044 229L1052 224L1049 216L1055 212L1050 203L1056 197L1053 190L1057 186L1056 177L1058 172L1059 164L1060 159L1062 146L1062 159L1063 164L1063 172L1065 177L1064 186L1068 190L1065 197L1070 203L1068 212L1074 216L1069 224L1075 229L1072 238L1081 242L1068 251L1080 255L1070 262L1082 268L1070 276L1084 282L1075 289L1088 295L1080 303L1094 308L1080 316L1101 321L1064 323ZM1076 323L1053 321L1063 316L1061 308L1070 304L1061 296L1070 290L1063 283L1071 279L1067 271L1072 266L1068 258L1074 254L1072 246L1075 240L1074 233L1076 228L1075 221L1077 217L1076 204L1078 217L1079 221L1080 228L1082 233L1081 240L1084 246L1081 254L1086 258L1083 266L1088 271L1085 279L1093 283L1086 290L1095 296L1085 304L1097 308L1089 316L1096 321L1079 323ZM1094 318L1076 316L1089 313L1078 305L1087 300L1080 295L1090 290L1083 284L1090 280L1083 273L1090 268L1086 262L1091 257L1088 251L1092 248L1090 241L1093 236L1092 230L1094 226L1094 219L1095 215L1097 203L1096 215L1096 219L1097 226L1099 230L1098 236L1101 241L1098 248L1101 251L1099 257L1103 262L1101 268L1107 273L1102 280L1109 284L1102 290L1111 295L1104 300L1112 305L1107 313L1117 316L1097 318ZM1117 317L1101 315L1108 312L1106 307L1111 304L1107 299L1113 295L1108 291L1114 288L1108 283L1114 280L1111 275L1115 271L1113 267L1116 263L1113 259L1116 255L1115 251L1117 248L1116 243L1117 240L1117 235L1118 231L1119 218L1119 231L1119 235L1120 240L1121 243L1120 248L1122 251L1122 255L1124 259L1121 263L1125 267L1122 271L1126 275L1123 280L1129 283L1123 288L1129 291L1124 295L1133 299L1124 304L1133 307L1124 312L1133 315L1120 317ZM1132 320L1100 318L1115 313L1107 306L1124 302L1108 295L1120 291L1110 284L1120 280L1112 272L1127 267L1116 261L1127 256L1118 249L1126 246L1122 238L1130 233L1123 226L1130 223L1127 215L1132 210L1129 204L1132 199L1132 192L1133 187L1133 181L1134 177L1135 160L1136 177L1137 181L1137 187L1139 192L1139 199L1142 204L1140 210L1144 215L1141 223L1146 226L1143 233L1148 238L1144 246L1152 249L1144 256L1153 261L1144 267L1155 272L1145 280L1159 284L1148 291L1164 295L1148 302L1166 306L1151 313L1172 318L1138 320ZM1151 321L1127 319L1139 316L1132 308L1144 303L1133 297L1141 291L1137 285L1145 281L1139 274L1146 270L1142 263L1147 258L1144 252L1149 248L1146 240L1149 235L1148 229L1150 225L1149 218L1151 212L1151 206L1152 201L1151 190L1153 201L1154 206L1154 212L1155 218L1156 225L1158 229L1156 235L1159 240L1156 248L1161 252L1159 258L1164 263L1158 270L1165 274L1158 281L1167 285L1161 291L1170 297L1160 303L1172 308L1161 316L1175 319L1154 321ZM1168 329L1150 327L1162 322L1147 313L1159 307L1154 299L1163 293L1156 286L1163 282L1159 272L1164 266L1162 259L1167 253L1163 245L1167 240L1166 232L1168 227L1168 218L1169 212L1169 198L1171 212L1172 218L1173 227L1175 232L1173 240L1177 245L1175 253L1179 259L1178 266L1183 272L1177 282L1187 286L1178 293L1185 299L1178 307L1188 313L1178 322L1191 327L1172 329ZM1203 325L1184 323L1197 319L1186 311L1197 306L1186 299L1198 294L1190 288L1198 282L1194 276L1200 271L1195 264L1201 260L1197 252L1202 247L1200 240L1202 237L1202 229L1204 225L1204 217L1204 213L1205 198L1206 213L1206 217L1207 225L1209 229L1208 237L1211 240L1208 247L1213 252L1211 260L1216 264L1210 271L1217 276L1214 282L1221 288L1214 294L1223 299L1212 306L1223 311L1216 319L1224 323L1207 325ZM1222 326L1208 324L1215 319L1209 313L1216 310L1211 303L1218 299L1214 293L1219 289L1216 282L1220 278L1217 272L1220 268L1219 261L1222 258L1221 251L1223 247L1222 241L1223 236L1225 224L1225 236L1225 241L1226 247L1227 251L1226 258L1229 261L1227 268L1230 272L1228 278L1232 282L1230 289L1235 293L1230 299L1237 303L1230 310L1239 313L1230 319L1241 324L1225 326ZM1255 326L1228 324L1243 319L1233 310L1244 303L1238 296L1250 289L1238 281L1249 275L1242 267L1250 262L1247 252L1252 247L1248 238L1254 233L1253 224L1255 217L1255 209L1257 204L1257 190L1259 204L1260 209L1260 217L1264 224L1263 233L1267 238L1263 247L1267 252L1263 262L1271 267L1265 275L1276 281L1269 289L1278 296L1268 303L1280 310L1273 319L1285 324L1260 326ZM1278 326L1258 324L1268 322L1260 317L1268 313L1264 310L1271 306L1266 302L1274 300L1269 295L1276 291L1270 287L1276 285L1272 280L1275 276L1273 272L1276 270L1275 265L1277 263L1276 257L1278 255L1278 250L1279 246L1279 243L1280 239L1281 231L1280 239L1281 243L1281 246L1282 250L1282 255L1283 257L1282 263L1286 265L1283 270L1286 272L1283 276L1288 280L1285 285L1290 287L1286 291L1293 295L1285 300L1292 302L1289 306L1296 310L1287 313L1298 317L1290 322L1301 324L1282 326ZM1299 315L1277 313L1288 309L1280 301L1291 298L1278 289L1293 285L1281 277L1293 273L1285 266L1295 262L1285 254L1293 249L1290 242L1296 236L1290 230L1295 225L1293 218L1297 213L1295 206L1298 200L1297 194L1299 189L1300 182L1300 176L1302 163L1302 176L1303 182L1302 189L1304 194L1304 200L1306 206L1305 213L1309 218L1307 225L1312 230L1306 236L1313 242L1306 249L1316 254L1307 262L1318 266L1308 273L1318 277L1311 285L1325 289L1312 298L1326 301L1312 309L1327 313L1303 315ZM1331 318L1315 316L1325 312L1318 308L1324 305L1320 300L1328 297L1323 292L1329 289L1323 284L1328 281L1323 276L1327 272L1326 268L1329 265L1326 260L1330 258L1328 253L1331 249L1329 245L1331 241L1330 237L1332 233L1332 229L1332 226L1333 216L1333 226L1334 229L1334 233L1335 237L1334 241L1335 245L1334 249L1337 253L1335 258L1338 260L1336 265L1340 268L1336 272L1342 276L1338 281L1342 284L1337 289L1345 292L1341 297L1347 300L1338 305L1347 308L1340 312L1346 316L1334 318ZM1368 329L1348 327L1359 324L1350 320L1363 317L1354 313L1360 309L1355 305L1363 302L1356 298L1362 295L1359 291L1365 288L1361 284L1366 281L1362 277L1366 273L1364 269L1367 266L1366 262L1369 259L1367 255L1369 252L1369 248L1370 245L1371 233L1371 245L1371 248L1372 252L1373 255L1372 259L1374 262L1372 266L1375 269L1374 273L1376 277L1374 281L1378 284L1373 288L1379 291L1375 295L1382 298L1376 302L1385 305L1378 309L1386 313L1378 317L1386 320L1379 324L1387 327L1372 329ZM1392 330L1380 328L1386 326L1379 322L1386 320L1380 317L1388 315L1381 312L1388 309L1385 306L1388 304L1385 301L1389 299L1385 295L1389 293L1386 290L1389 287L1388 284L1391 282L1389 279L1391 277L1390 274L1392 272L1391 268L1392 267L1392 263L1392 261L1394 248L1393 261L1393 263L1394 267L1395 268L1394 272L1395 274L1395 277L1397 279L1395 282L1397 284L1397 287L1399 290L1396 293L1400 295L1397 299L1402 301L1397 304L1403 306L1397 309L1404 312L1399 315L1406 317L1398 320L1408 322L1400 326L1406 328L1394 330ZM1419 328L1404 326L1414 323L1406 319L1413 315L1408 311L1413 307L1409 303L1416 299L1409 295L1414 292L1410 287L1416 284L1413 279L1417 275L1415 271L1417 269L1416 263L1419 261L1418 255L1419 252L1419 248L1420 245L1422 234L1421 245L1421 248L1421 252L1423 255L1422 261L1424 263L1424 269L1426 271L1424 275L1428 279L1424 284L1430 287L1425 292L1432 295L1428 299L1433 303L1427 307L1435 311L1428 315L1434 319L1430 323L1436 326L1422 328Z", "M-20 420L-20 360L1420 360L1420 420ZM-33 366L-56 364L-41 358L-60 350L-42 346L-58 337L-40 332L-50 324L-37 319L-47 311L-37 306L-48 297L-39 293L-46 284L-39 279L-44 271L-37 267L-42 257L-35 252L-37 244L-33 239L-35 231L-33 227L-33 218L-31 211L-31 204L-31 200L-30 184L-29 200L-29 204L-28 211L-26 218L-26 227L-24 231L-26 239L-22 244L-26 252L-21 257L-23 267L-17 271L-24 279L-16 284L-23 293L-15 297L-20 306L-10 311L-19 319L-5 324L-16 332L-6 337L-12 346L2 350L-12 358L2 364L-27 366ZM-8 366L-29 364L-15 360L-32 353L-21 348L-29 342L-19 337L-22 332L-14 327L-23 321L-16 316L-23 310L-15 307L-20 300L-12 296L-17 289L-11 286L-16 279L-11 275L-13 268L-9 264L-10 257L-8 254L-9 247L-8 242L-8 236L-7 232L-7 219L-6 232L-5 236L-5 242L-4 247L-4 254L-2 257L-4 264L0 268L-2 275L1 279L-0 286L5 289L-2 296L6 300L0 307L6 310L4 316L12 321L3 327L15 332L2 337L13 342L7 348L17 353L3 360L19 364L-4 366ZM38 357L11 355L26 349L13 342L25 338L16 329L31 325L17 317L29 311L18 304L32 298L22 291L31 287L24 279L34 273L27 266L34 260L32 253L36 248L33 241L37 236L35 228L38 222L37 215L39 211L39 203L40 196L42 182L41 196L42 203L42 211L44 215L44 222L46 228L44 236L48 241L45 248L50 253L47 260L52 266L46 273L54 279L49 287L56 291L49 298L62 304L49 311L62 317L55 325L64 329L55 338L69 342L53 349L72 355L43 357ZM68 371L46 369L59 363L52 354L62 349L54 340L64 334L54 325L62 319L57 310L63 305L60 296L65 290L63 281L67 275L65 266L67 261L68 252L69 247L71 231L71 247L72 252L72 261L74 266L74 275L76 281L74 290L79 296L77 305L83 310L77 319L84 325L79 334L89 340L78 349L89 354L82 363L92 369L72 371ZM111 367L87 365L101 360L86 354L101 350L94 344L103 341L95 334L104 330L97 323L108 318L96 313L106 309L98 303L108 298L103 292L108 287L104 282L110 277L107 272L111 268L109 261L111 257L110 251L112 246L112 241L113 237L113 220L115 237L115 241L115 246L117 251L116 257L120 261L118 268L121 272L118 277L123 282L119 287L125 292L120 298L128 303L123 309L132 313L126 318L134 323L124 330L135 334L124 341L135 344L125 350L141 354L125 360L138 365L116 367ZM144 363L115 361L135 356L125 349L137 344L125 337L139 332L130 326L139 321L129 314L136 309L134 302L142 297L138 290L142 285L140 278L144 274L142 267L144 261L145 255L146 249L145 235L147 249L148 255L149 261L151 267L150 274L153 278L151 285L155 290L153 297L161 302L153 309L163 314L157 321L168 326L153 332L166 337L155 344L168 349L158 356L179 361L149 363ZM168 359L144 357L159 353L148 347L158 343L151 337L163 333L155 327L162 323L156 316L162 311L160 306L166 301L161 296L166 292L163 286L166 282L164 276L167 271L166 265L168 261L168 255L169 251L170 240L170 251L171 255L171 261L173 265L172 271L174 276L174 282L177 286L176 292L180 296L176 301L181 306L176 311L185 316L175 323L185 327L181 333L190 337L180 343L189 347L183 353L193 357L172 359ZM199 370L178 368L191 362L178 353L190 348L184 338L192 332L184 324L193 319L188 309L195 302L190 294L196 289L194 280L197 275L196 265L199 259L199 251L200 245L202 232L202 245L203 251L203 259L205 265L206 275L209 280L206 289L213 294L208 302L214 309L209 319L216 324L208 332L221 338L212 348L224 353L216 362L229 368L203 370ZM224 365L202 363L213 357L207 350L217 344L209 336L218 331L212 323L220 316L213 309L221 304L217 295L221 289L220 282L223 276L221 268L223 263L224 255L225 249L227 233L226 249L227 255L227 263L229 268L228 276L231 282L231 289L235 295L230 304L238 309L235 316L241 323L231 331L239 336L235 344L247 350L237 357L251 363L227 365ZM261 365L229 363L247 358L238 351L251 345L240 338L254 333L241 326L255 321L244 314L253 309L247 302L254 296L250 290L257 285L252 277L259 273L254 265L260 260L257 253L261 247L258 241L261 236L261 229L262 224L262 216L263 211L262 195L264 211L265 216L266 224L267 229L266 236L269 241L267 247L271 253L268 260L275 265L269 273L276 277L269 285L277 290L274 296L283 302L272 309L282 314L275 321L286 326L274 333L286 338L276 345L289 351L279 358L299 363L266 365ZM291 368L266 366L277 361L267 352L278 346L269 338L281 332L277 323L287 319L279 309L287 305L282 295L289 289L284 281L289 274L287 267L291 260L289 252L292 247L291 238L293 231L294 219L295 231L296 238L296 247L298 252L297 260L302 267L299 274L305 281L300 289L306 295L301 305L312 309L302 319L312 323L303 332L319 338L304 346L317 352L306 361L323 366L296 368ZM333 361L311 359L324 354L314 345L325 340L319 332L328 326L320 319L327 312L325 305L330 299L326 292L330 287L328 279L331 272L331 265L332 260L333 252L334 246L333 234L335 246L336 252L336 260L338 265L337 272L341 279L339 287L343 292L341 299L346 305L342 312L349 319L341 326L353 332L344 340L352 345L343 354L354 359L336 361ZM372 369L354 367L363 364L355 357L363 352L354 347L367 343L360 337L367 333L359 327L368 323L361 317L369 313L364 306L368 302L366 296L371 293L368 286L371 283L370 276L372 272L371 266L373 263L373 256L373 252L376 237L375 252L375 256L375 263L377 266L376 272L378 276L378 283L381 286L377 293L381 296L377 302L383 306L381 313L386 317L382 323L389 327L382 333L391 337L382 343L394 347L383 352L395 357L386 364L394 367L376 369ZM416 359L392 357L403 352L395 347L405 343L396 338L408 334L401 328L411 323L404 319L411 316L405 309L411 305L408 300L413 296L409 290L415 287L411 281L415 276L413 271L416 267L415 262L417 259L417 252L417 248L417 236L418 248L419 252L419 259L421 262L420 267L422 271L421 276L424 281L423 287L427 290L423 296L428 300L424 305L429 309L427 316L433 319L428 323L437 328L429 334L437 338L429 343L441 347L427 352L442 357L420 359ZM447 366L425 364L435 358L426 352L437 347L432 340L443 335L431 328L439 322L434 315L440 311L437 303L444 298L440 291L444 286L442 279L445 273L444 267L447 262L446 255L448 251L448 243L449 238L449 225L450 238L451 243L451 251L453 255L452 262L455 267L453 273L457 279L453 286L459 291L455 298L462 303L456 311L464 315L460 322L467 328L463 335L473 340L459 347L471 352L461 358L475 364L452 366ZM491 357L465 355L479 351L471 344L481 340L471 333L483 329L474 321L484 317L479 310L486 306L479 299L485 295L482 287L488 284L482 276L488 272L485 265L489 261L488 254L490 250L489 242L491 237L491 231L492 226L492 214L493 226L494 231L494 237L496 242L494 250L497 254L496 261L500 265L496 272L500 276L497 284L504 287L499 295L504 299L499 306L508 310L500 317L508 321L504 329L512 333L503 340L514 344L504 351L518 355L495 357ZM514 370L502 368L508 364L502 360L510 357L503 353L510 349L505 345L511 341L507 337L511 334L509 329L513 326L509 322L512 318L510 314L513 310L512 306L514 302L513 298L514 295L514 291L515 288L516 273L516 288L516 291L516 295L517 298L517 302L518 306L518 310L520 314L519 318L522 322L520 326L523 329L519 334L524 337L522 341L527 345L523 349L529 353L520 357L528 360L521 364L528 368L517 370ZM536 364L511 362L522 358L512 352L523 347L515 341L526 337L519 331L527 327L522 320L532 317L521 310L532 306L522 300L532 296L527 289L533 284L529 279L534 275L530 268L535 265L534 258L536 253L535 247L537 242L537 237L537 232L537 221L539 232L540 237L540 242L542 247L541 253L544 258L542 265L545 268L542 275L548 279L545 284L551 289L546 296L553 300L545 306L553 310L546 317L555 320L550 327L561 331L553 337L563 341L549 347L569 352L554 358L565 362L541 364ZM573 367L545 365L558 358L549 345L561 339L549 325L565 316L551 305L563 298L555 285L568 275L562 265L570 256L567 244L570 236L570 224L573 216L573 204L574 195L575 176L577 195L578 204L579 216L583 224L581 236L587 244L581 256L588 265L586 275L595 285L584 298L596 305L592 316L604 325L595 339L607 345L593 358L612 365L578 367ZM595 366L578 364L587 362L580 358L589 356L583 352L590 349L585 345L590 343L587 339L593 337L586 332L593 329L589 326L593 324L590 320L594 317L591 313L594 311L592 307L594 305L594 301L595 299L594 294L596 291L596 288L596 286L597 278L597 286L598 288L598 291L599 294L599 299L600 301L599 305L602 307L600 311L603 313L600 317L605 320L601 324L604 326L600 329L605 332L603 337L608 339L604 343L610 345L602 349L609 352L603 356L611 358L604 362L613 364L598 366ZM645 364L621 362L638 358L624 354L634 350L627 345L636 342L629 337L636 333L631 329L638 326L634 321L640 317L636 313L642 308L638 304L641 301L638 296L642 293L641 288L644 284L643 280L645 277L644 271L645 267L646 263L646 260L646 251L647 260L648 263L648 267L649 271L649 277L651 280L649 284L652 288L650 293L654 296L651 301L656 304L651 308L658 313L654 317L660 321L654 326L661 329L656 333L663 337L657 342L663 345L658 350L669 354L656 358L670 362L649 364ZM685 359L655 357L675 352L663 344L677 338L663 331L673 327L668 318L677 314L669 305L677 300L671 292L680 288L674 279L681 275L677 266L682 262L680 253L684 248L683 240L685 236L686 228L686 223L688 205L689 223L690 228L689 236L692 240L690 248L693 253L691 262L696 266L693 275L700 279L694 288L702 292L694 300L703 305L698 314L709 318L699 327L713 331L697 338L713 344L701 352L717 357L690 359ZM732 371L708 369L725 366L711 360L723 356L716 350L726 347L715 341L726 337L719 331L726 327L720 322L728 318L724 312L729 309L727 303L731 300L729 293L731 289L731 284L733 280L733 274L734 271L733 260L735 271L736 274L736 280L738 284L738 289L740 293L737 300L741 303L739 309L744 312L742 318L749 322L740 327L747 331L743 337L753 341L745 347L757 350L743 356L760 360L744 366L758 369L737 371ZM782 359L759 357L771 352L754 340L769 334L757 323L770 316L764 307L775 298L766 290L776 282L772 273L778 265L774 256L781 248L778 239L781 232L781 222L783 216L782 205L784 197L785 181L786 197L787 205L788 216L790 222L790 232L793 239L789 248L795 256L792 265L797 273L795 282L804 290L793 298L802 307L796 316L810 323L803 334L816 340L805 352L820 357L787 359ZM830 367L807 365L819 358L807 350L822 343L809 334L823 327L812 319L823 313L818 303L827 296L819 288L827 280L824 272L828 265L826 257L829 252L828 241L830 236L830 226L831 220L832 204L833 220L834 226L834 236L837 241L834 252L838 257L836 265L843 272L838 280L845 288L838 296L849 303L842 313L849 319L843 327L855 334L843 343L859 350L842 358L857 365L834 367ZM865 364L839 362L856 357L845 348L854 341L846 333L854 328L849 319L860 313L853 305L861 298L855 290L861 284L859 276L864 270L862 261L865 256L865 247L866 242L867 226L868 242L869 247L869 256L872 261L870 270L874 276L873 284L879 290L872 298L880 305L875 313L884 319L877 328L887 333L878 341L891 348L881 357L891 362L869 364ZM905 360L875 358L893 352L876 344L892 340L878 330L898 326L880 316L895 312L881 303L894 297L886 289L897 283L891 275L902 269L891 261L898 255L897 247L902 243L899 233L903 228L901 220L905 214L904 206L906 200L907 192L908 187L909 171L909 187L910 192L910 200L913 206L911 214L915 220L914 228L919 233L915 243L923 247L914 255L922 261L917 269L928 275L919 283L933 289L919 297L929 303L919 312L937 316L923 326L940 330L926 340L942 344L929 352L948 358L912 360ZM930 363L907 361L918 356L909 349L920 345L915 338L925 332L916 326L924 322L918 314L924 309L919 302L925 298L922 291L928 285L924 279L927 274L926 267L929 263L928 255L930 250L930 243L931 240L932 223L933 240L933 243L933 250L936 255L935 263L937 267L935 274L938 279L936 285L943 291L936 298L942 302L940 309L947 314L940 322L949 326L940 332L949 338L946 345L956 349L942 356L955 361L934 363ZM951 357L935 355L943 351L932 345L944 343L938 336L947 333L939 327L945 323L940 318L948 313L944 309L948 304L944 299L950 295L947 290L950 287L949 281L951 278L950 272L951 268L952 263L952 258L954 244L953 258L954 263L954 268L955 272L954 278L957 281L956 287L959 290L957 295L960 299L959 304L963 309L958 313L967 318L959 323L965 327L963 333L970 336L962 343L969 345L959 351L971 355L954 357ZM999 359L968 357L984 352L974 343L987 337L971 328L987 321L980 314L994 308L984 299L991 294L985 285L992 280L987 270L994 264L990 256L997 250L995 241L998 235L997 227L999 222L1000 212L1001 207L1003 191L1003 207L1005 212L1004 222L1007 227L1005 235L1011 241L1008 250L1015 256L1010 264L1017 270L1010 280L1021 285L1011 294L1021 299L1014 308L1026 314L1015 321L1030 328L1016 337L1033 343L1019 352L1043 357L1005 359ZM1043 370L1018 368L1029 364L1019 357L1032 353L1021 346L1035 340L1024 334L1033 330L1027 323L1038 318L1031 312L1040 307L1029 300L1039 296L1033 289L1038 285L1034 278L1041 273L1038 266L1042 262L1040 255L1043 250L1042 244L1044 238L1044 232L1044 228L1046 216L1046 228L1047 232L1047 238L1049 244L1048 250L1051 255L1050 262L1053 266L1050 273L1055 278L1049 285L1056 289L1051 296L1060 300L1052 307L1063 312L1053 318L1064 323L1056 330L1067 334L1058 340L1072 346L1060 353L1070 357L1056 364L1076 368L1048 370ZM1076 368L1057 366L1066 363L1059 357L1068 353L1062 348L1069 345L1064 339L1070 334L1069 330L1073 326L1071 321L1074 317L1072 312L1075 308L1074 303L1076 299L1076 294L1077 290L1076 278L1078 290L1079 294L1079 299L1081 303L1080 308L1083 312L1082 317L1085 321L1081 326L1086 330L1082 334L1089 339L1084 345L1091 348L1085 353L1095 357L1088 363L1095 366L1079 368ZM1114 368L1092 366L1105 363L1093 357L1104 353L1097 348L1107 344L1101 338L1111 335L1104 329L1111 325L1103 320L1109 317L1107 310L1113 307L1109 301L1113 296L1111 292L1114 288L1113 282L1115 278L1115 273L1116 269L1115 255L1117 269L1118 273L1118 278L1120 282L1119 288L1122 292L1120 296L1124 301L1121 307L1125 310L1121 317L1127 320L1122 325L1132 329L1122 335L1130 338L1126 344L1135 348L1126 353L1139 357L1125 363L1138 366L1118 368ZM1157 357L1123 355L1140 349L1128 340L1148 335L1137 326L1147 320L1139 312L1149 306L1143 297L1150 292L1144 283L1150 276L1147 268L1153 264L1151 254L1156 249L1154 240L1158 234L1157 225L1159 220L1159 205L1161 220L1162 225L1162 234L1164 240L1163 249L1167 254L1166 264L1170 268L1164 276L1172 283L1170 292L1180 297L1169 306L1181 312L1171 320L1181 326L1175 335L1188 340L1176 349L1194 355L1162 357ZM1188 370L1158 368L1178 360L1162 352L1179 345L1160 336L1180 330L1164 320L1175 313L1171 304L1183 298L1174 288L1184 283L1176 272L1184 265L1183 256L1186 249L1185 240L1187 234L1188 224L1190 217L1193 202L1193 217L1194 224L1195 234L1198 240L1196 249L1201 256L1198 265L1206 272L1199 283L1207 288L1199 298L1214 304L1200 313L1214 320L1203 330L1219 336L1206 345L1229 352L1209 360L1232 368L1194 370ZM1225 370L1195 368L1212 363L1199 355L1210 348L1206 341L1220 337L1209 328L1221 324L1211 315L1221 310L1215 302L1222 298L1219 289L1225 283L1219 276L1224 272L1223 263L1226 258L1226 250L1227 246L1226 232L1229 246L1230 250L1230 258L1232 263L1231 272L1234 276L1234 283L1238 289L1233 298L1242 302L1236 310L1242 315L1237 324L1249 328L1239 337L1249 341L1238 348L1251 355L1247 363L1262 368L1230 370ZM1249 363L1231 361L1243 357L1233 352L1242 347L1235 342L1243 338L1235 332L1242 327L1240 322L1245 319L1240 313L1247 309L1242 303L1246 299L1244 293L1248 289L1247 283L1249 279L1248 274L1250 270L1250 264L1251 261L1250 249L1252 261L1252 264L1253 270L1254 274L1253 279L1255 283L1254 289L1258 293L1255 299L1259 303L1256 309L1262 313L1255 319L1263 322L1259 327L1266 332L1261 338L1268 342L1260 347L1268 352L1258 357L1271 361L1253 363ZM1273 361L1248 359L1259 353L1251 346L1261 341L1254 332L1267 327L1253 319L1267 315L1261 306L1267 300L1263 292L1268 286L1266 279L1271 274L1266 266L1272 261L1270 252L1272 246L1272 239L1274 234L1274 226L1275 219L1275 202L1277 219L1278 226L1277 234L1280 239L1278 246L1281 252L1281 261L1286 266L1281 274L1286 279L1283 286L1290 292L1283 300L1295 306L1288 315L1298 319L1284 327L1297 332L1288 341L1304 346L1293 353L1308 359L1278 361ZM1318 372L1298 370L1309 366L1299 361L1310 357L1303 353L1312 350L1304 345L1312 342L1308 336L1313 333L1311 328L1316 325L1313 320L1317 316L1313 311L1316 307L1315 303L1318 300L1316 295L1318 291L1319 286L1319 283L1321 273L1320 283L1321 286L1321 291L1322 295L1321 300L1324 303L1324 307L1327 311L1324 316L1328 320L1325 325L1329 328L1325 333L1332 336L1328 342L1335 345L1326 350L1334 353L1330 357L1340 361L1327 366L1340 370L1321 372ZM1347 372L1329 370L1339 367L1333 361L1341 357L1335 352L1342 349L1337 343L1342 341L1337 335L1343 330L1339 326L1344 323L1342 317L1346 312L1343 308L1346 304L1345 299L1347 295L1347 290L1348 286L1348 274L1349 286L1350 290L1350 295L1351 299L1350 304L1352 308L1351 312L1354 317L1353 323L1358 326L1353 330L1357 335L1353 341L1360 343L1355 349L1364 352L1355 357L1364 361L1355 367L1365 370L1350 372ZM1368 368L1337 366L1352 360L1347 353L1361 346L1342 339L1359 334L1350 326L1362 321L1350 312L1360 307L1356 298L1362 293L1358 285L1366 279L1361 271L1366 266L1366 258L1369 253L1368 244L1369 239L1370 221L1371 239L1372 244L1372 253L1375 258L1375 266L1379 271L1375 279L1380 285L1377 293L1383 298L1377 307L1386 312L1384 321L1393 326L1378 334L1391 339L1382 346L1394 353L1385 360L1404 366L1373 368ZM1393 367L1354 365L1379 356L1362 343L1377 332L1372 320L1386 312L1374 297L1387 287L1378 275L1386 266L1383 252L1390 245L1384 230L1390 221L1390 207L1394 196L1393 185L1395 174L1397 157L1398 174L1399 185L1399 196L1402 207L1402 221L1408 230L1401 245L1410 252L1406 266L1416 275L1405 287L1416 297L1415 312L1427 320L1412 332L1427 343L1415 356L1434 365L1399 367ZM1423 368L1405 366L1415 363L1407 359L1415 356L1409 352L1419 348L1410 344L1418 342L1410 337L1418 335L1413 330L1420 328L1414 323L1419 320L1416 316L1420 314L1418 309L1421 307L1419 302L1422 300L1421 295L1423 293L1422 288L1423 284L1424 281L1424 278L1426 265L1425 278L1426 281L1426 284L1427 288L1426 293L1428 295L1427 300L1430 302L1428 307L1432 309L1428 314L1433 316L1429 320L1434 323L1429 328L1435 330L1431 335L1438 337L1433 342L1442 344L1432 348L1444 352L1434 356L1444 359L1433 363L1445 366L1426 368Z", "M-20 420L-20 404L1420 404L1420 420ZM-32 409L-53 407L-39 402L-51 397L-38 393L-48 388L-38 384L-50 379L-41 375L-46 369L-39 366L-44 360L-38 357L-41 351L-36 347L-40 341L-34 338L-37 332L-33 328L-36 322L-32 320L-33 313L-32 310L-31 304L-31 300L-30 288L-29 300L-29 304L-29 310L-27 313L-27 320L-25 322L-25 328L-22 332L-25 338L-20 341L-25 347L-19 351L-24 357L-17 360L-21 366L-14 369L-20 375L-12 379L-20 384L-11 388L-17 393L-5 397L-16 402L-2 407L-28 409ZM35 402L-4 400L20 395L9 386L26 380L9 371L23 365L9 357L22 352L18 342L30 337L18 327L28 322L25 313L33 307L27 298L33 293L30 284L33 278L33 269L35 262L36 255L37 249L38 232L39 249L40 255L40 262L43 269L42 278L45 284L43 293L50 298L46 307L52 313L48 322L57 327L49 337L58 342L46 352L59 357L56 365L69 371L54 380L68 386L51 395L73 400L41 402ZM101 400L74 398L86 395L81 388L92 383L83 378L92 373L85 368L93 364L89 358L96 355L88 348L95 344L90 338L97 335L94 328L98 324L96 318L99 314L99 308L102 305L100 298L102 294L102 288L103 284L103 269L104 284L105 288L105 294L106 298L105 305L108 308L107 314L110 318L109 324L113 328L108 335L114 338L110 344L116 348L110 355L119 358L115 364L124 368L111 373L121 378L115 383L123 388L112 395L128 398L105 400ZM159 413L138 411L150 408L140 401L149 397L138 391L148 387L145 381L152 376L145 371L153 368L148 361L154 358L149 352L155 348L151 342L157 337L153 332L158 327L156 322L158 317L158 312L160 308L160 302L161 298L160 286L162 298L162 302L163 308L165 312L164 317L166 322L164 327L168 332L166 337L171 342L165 348L172 352L166 358L174 361L169 368L176 371L170 376L176 381L173 387L185 391L170 397L182 401L170 408L183 411L163 413ZM193 402L154 400L181 389L150 374L177 365L162 349L182 338L171 323L186 315L171 297L184 288L176 272L186 261L182 246L191 236L187 221L192 211L192 195L195 185L196 162L199 185L201 195L202 211L206 221L203 236L211 246L203 261L215 272L209 288L221 297L208 315L225 323L211 338L228 349L213 365L242 374L217 389L244 400L200 402ZM259 404L228 402L248 394L236 385L249 376L237 367L251 360L241 350L252 342L248 333L257 327L251 315L258 307L252 298L257 290L255 281L258 274L260 263L261 257L263 239L263 257L264 263L266 274L268 281L265 290L271 298L270 307L276 315L270 327L276 333L272 342L281 350L273 360L286 367L278 376L291 385L277 394L295 402L265 404ZM346 407L306 405L324 398L314 389L333 381L318 372L338 367L316 356L333 350L319 340L338 335L321 324L334 316L327 308L337 301L334 292L343 285L333 276L340 268L338 260L343 253L340 244L344 237L345 227L347 221L347 211L348 207L349 189L350 207L352 211L352 221L354 227L354 237L358 244L354 253L360 260L356 268L362 276L359 285L367 292L358 301L367 308L357 316L370 324L367 335L378 340L360 350L377 356L367 367L386 372L375 381L394 389L374 398L398 405L353 407ZM401 406L361 404L385 398L369 390L384 384L374 376L389 371L375 362L388 357L379 348L392 342L382 334L395 328L385 321L396 315L391 307L399 300L393 293L399 286L395 279L401 273L399 265L402 258L402 251L403 246L404 228L405 246L407 251L407 258L411 265L409 273L413 279L409 286L416 293L411 300L419 307L415 315L423 321L417 328L428 334L418 342L431 348L422 357L435 362L419 371L441 376L424 384L440 390L420 398L445 404L408 406ZM480 404L450 402L471 397L455 388L467 382L455 373L467 369L457 359L471 354L465 344L475 338L465 330L475 324L472 316L477 310L474 301L478 296L478 287L480 281L481 272L482 266L483 248L484 266L486 272L486 281L489 287L488 296L492 301L489 310L496 316L490 324L500 330L489 338L500 344L494 354L505 359L495 369L513 373L500 382L519 388L499 397L522 402L486 404ZM517 411L492 409L506 406L495 400L508 396L501 392L508 388L497 383L506 379L502 374L512 371L502 366L511 363L506 357L511 354L507 348L512 344L511 340L515 336L513 331L516 327L513 322L516 319L516 314L518 310L518 305L518 301L518 290L519 301L520 305L520 310L522 314L520 319L523 322L522 327L524 331L522 336L527 340L523 344L528 348L525 354L530 357L525 363L534 366L526 371L537 374L529 379L540 383L528 388L541 392L532 396L544 400L527 406L543 409L521 411ZM577 414L541 412L558 404L544 394L567 388L548 376L562 369L548 358L562 350L559 340L573 333L560 322L569 316L565 304L572 297L564 286L573 278L570 268L575 260L572 250L575 244L576 232L579 225L578 214L580 208L581 192L581 208L583 214L583 225L586 232L583 244L588 250L585 260L591 268L588 278L596 286L588 297L597 304L593 316L603 322L595 333L608 340L594 350L610 358L596 369L615 376L599 388L620 394L597 404L621 412L584 414ZM617 404L581 402L601 394L576 385L599 378L580 368L602 360L594 351L610 344L597 333L612 327L601 316L612 308L604 299L615 292L607 282L614 275L610 264L616 257L615 247L617 239L618 230L620 224L621 204L622 224L624 230L624 239L627 247L626 257L632 264L626 275L633 282L630 292L637 299L632 308L641 316L634 327L646 333L633 344L651 351L637 360L652 368L638 378L661 385L644 394L667 402L625 404ZM666 404L636 402L650 398L634 389L653 385L642 376L659 372L645 363L656 358L646 350L656 346L653 337L663 333L656 325L663 318L658 312L664 306L661 299L666 292L664 286L666 280L667 273L668 268L669 254L670 268L671 273L671 280L674 286L672 292L676 299L673 306L680 312L674 318L683 325L678 333L684 337L679 346L690 350L682 358L692 363L680 372L699 376L685 385L699 389L691 398L708 402L672 404ZM715 401L689 399L702 394L691 386L707 382L695 374L708 368L701 361L710 354L704 348L710 342L706 335L711 330L708 322L714 316L712 309L714 303L713 297L715 292L715 284L716 279L718 266L718 279L719 284L720 292L722 297L720 303L723 309L721 316L727 322L723 330L731 335L724 342L733 348L724 354L735 361L728 368L735 374L732 382L745 386L734 394L747 399L720 401ZM757 405L727 403L742 395L723 382L738 372L735 362L749 355L737 341L749 333L741 321L753 313L743 300L752 292L745 280L754 269L751 259L756 249L754 238L758 230L757 218L759 209L761 192L762 209L763 218L763 230L767 238L764 249L770 259L768 269L774 280L769 292L779 300L775 313L785 321L768 333L783 341L778 355L794 362L772 372L791 382L774 395L795 403L763 405ZM810 409L782 407L801 402L778 393L797 388L789 378L801 373L792 363L803 358L795 349L803 343L795 334L805 329L799 320L805 314L801 305L807 300L806 291L810 284L808 276L811 271L811 262L812 256L813 237L814 256L815 262L816 271L817 276L816 284L821 291L818 300L825 305L817 314L825 320L819 329L829 334L825 343L833 349L823 358L836 363L828 373L839 378L827 388L847 393L827 402L848 407L816 409ZM846 405L818 403L834 398L824 392L837 389L824 381L837 376L824 370L837 365L830 359L839 354L834 348L841 344L835 337L842 333L837 325L844 321L840 314L845 309L841 303L844 299L844 292L847 287L846 281L847 277L849 260L849 277L850 281L850 287L852 292L852 299L855 303L852 309L857 314L853 321L858 325L855 333L863 337L857 344L862 348L858 354L865 359L857 365L870 370L857 376L870 381L863 389L874 392L862 398L874 403L850 405ZM928 414L901 412L916 407L899 398L916 392L907 385L920 378L905 371L921 364L909 357L922 351L911 344L920 337L915 330L922 323L919 316L924 311L922 303L926 296L924 289L927 283L926 275L929 270L928 262L930 256L931 243L931 256L932 262L932 270L934 275L934 283L937 289L935 296L940 303L937 311L942 316L938 323L946 330L942 337L950 344L942 351L953 357L942 364L955 371L943 378L957 385L945 392L962 398L941 407L958 412L933 414ZM1004 405L968 403L989 394L971 385L987 380L974 368L993 362L978 351L991 344L986 334L996 326L986 316L995 310L991 299L1001 293L997 282L1002 274L999 265L1003 259L1002 247L1005 240L1005 230L1007 225L1009 207L1009 225L1010 230L1011 240L1014 247L1012 259L1018 265L1013 274L1022 282L1014 293L1025 299L1017 310L1031 316L1022 326L1034 334L1027 344L1041 351L1027 362L1041 368L1021 380L1042 385L1027 394L1044 403L1011 405ZM1039 407L1001 405L1020 399L1010 392L1028 387L1013 379L1027 374L1012 366L1028 361L1015 354L1026 348L1022 341L1033 336L1025 328L1034 324L1025 315L1032 309L1028 302L1037 298L1031 289L1038 283L1034 276L1038 272L1038 263L1041 257L1040 250L1041 245L1043 228L1043 245L1044 250L1045 257L1047 263L1046 272L1049 276L1046 283L1051 289L1047 298L1054 302L1050 309L1057 315L1053 324L1061 328L1051 336L1063 341L1055 348L1069 354L1061 361L1074 366L1054 374L1073 379L1058 387L1078 392L1059 399L1079 405L1046 407ZM1106 416L1077 414L1091 408L1079 400L1096 394L1082 387L1098 382L1084 373L1095 369L1084 360L1095 355L1091 346L1100 341L1092 333L1101 328L1097 319L1103 313L1098 306L1104 300L1103 292L1107 287L1104 279L1107 274L1107 265L1108 260L1109 246L1110 260L1111 265L1112 274L1114 279L1113 287L1117 292L1115 300L1120 306L1118 313L1125 319L1120 328L1128 333L1120 341L1128 346L1120 355L1131 360L1120 369L1140 373L1126 382L1145 387L1130 394L1146 400L1124 408L1150 414L1113 416ZM1175 416L1146 414L1160 409L1147 403L1159 398L1154 392L1167 388L1155 381L1166 378L1158 371L1171 367L1160 360L1171 355L1160 349L1168 346L1166 339L1174 334L1168 328L1173 323L1168 317L1172 312L1172 306L1175 301L1174 296L1176 292L1176 285L1177 281L1177 267L1179 281L1180 285L1180 292L1182 296L1181 301L1184 306L1181 312L1186 317L1184 323L1188 328L1185 334L1193 339L1185 346L1194 349L1185 355L1197 360L1187 367L1198 371L1192 378L1203 381L1192 388L1207 392L1193 398L1210 403L1195 409L1212 414L1181 416ZM1229 416L1192 414L1213 408L1200 400L1217 395L1201 386L1220 379L1205 372L1222 366L1208 357L1222 352L1211 343L1220 337L1214 329L1221 324L1217 315L1225 309L1221 301L1226 295L1225 287L1229 280L1227 273L1229 266L1229 258L1231 252L1231 236L1233 252L1234 258L1234 266L1236 273L1235 280L1240 287L1236 295L1242 301L1237 309L1246 315L1241 324L1248 329L1240 337L1249 343L1240 352L1254 357L1245 366L1261 372L1243 379L1261 386L1245 395L1264 400L1254 408L1269 414L1235 416ZM1299 402L1270 400L1284 394L1268 387L1283 381L1276 374L1290 368L1272 362L1291 357L1275 349L1290 344L1283 336L1292 332L1282 323L1291 318L1288 310L1296 306L1290 298L1295 292L1294 285L1297 280L1295 272L1299 268L1298 259L1300 253L1300 247L1301 242L1303 226L1303 242L1304 247L1304 253L1306 259L1305 268L1309 272L1308 280L1312 285L1309 292L1315 298L1309 306L1319 310L1309 318L1320 323L1311 332L1325 336L1313 344L1328 349L1314 357L1327 362L1314 368L1334 374L1318 381L1333 387L1320 394L1338 400L1305 402ZM1350 402L1311 400L1333 391L1313 379L1332 371L1319 358L1336 351L1327 337L1345 329L1331 316L1346 307L1335 296L1343 287L1338 275L1348 267L1341 254L1349 245L1346 233L1351 224L1351 212L1353 205L1354 184L1356 205L1357 212L1358 224L1363 233L1358 245L1365 254L1363 267L1372 275L1365 287L1377 296L1368 307L1377 316L1372 329L1387 337L1374 351L1393 358L1370 371L1397 379L1383 391L1406 400L1358 402Z"];
-  function trees() {
-    qa("[data-wz-trees]").forEach(function (x) {
-      if (x.getAttribute("data-on")) return;
-      x.setAttribute("data-on", "1");
-      x.innerHTML = '<svg viewBox="0 0 1400 420" preserveAspectRatio="xMidYMax slice"><path class="t3" d="' + TREES[0] + '"/><path class="t2" d="' + TREES[1] + '"/><path class="t1" d="' + TREES[2] + '"/></svg>';
+  /* ---------- le Sette Case: personaggi per casata e influenza (dal riquadro, data-inf="favore,piazze,oro") ---------- */
+  function houses() {
+    var box = q("[data-wz-houses]");
+    if (!box || box.getAttribute("data-on") || !window.WZ_DATA) return;
+    box.setAttribute("data-on", "1");
+    var HO = window.WZ_DATA.houses,
+      inf = {},
+      ch = (((window.WG_CONFIG || {}).tomo || {}).chapters || []).filter(function (c) {
+        return c[1] === "casate";
+      })[0],
+      casate = ch ? "/?t=" + ch[0] : "#";
+    qa("[data-inf]", box.parentNode).forEach(function (x) {
+      inf[x.getAttribute("data-house")] = String(x.getAttribute("data-inf")).split(",").map(Number);
     });
-  }
-
-  /* ---------- il cartello del Crocevia: le assi oscillano un poco quando passi ---------- */
-  function signpost() {
-    var sp = q(".wz-post");
-    if (!sp || sp.getAttribute("data-on")) return;
-    sp.setAttribute("data-on", "1");
-    qa(".wz-board", sp).forEach(function (b, i) {
-      b.style.setProperty("--i", i);
+    box.innerHTML = HO.map(function (h) {
+      var v = inf[h.k] || [5, 5, 5];
+      return (
+        '<a class="lg-hs" href="' + casate + "#" + h.k + '" data-k="' + h.k + '">' +
+        '<span class="lg-hs-arms">' + window.WZ_ARMS(h, 64) + "</span>" +
+        '<span class="lg-hs-t"><b>' + esc(h.n) + "</b><small>" + esc(h.office) + "</small><em>&ldquo;" + esc(h.motto) + "&rdquo;</em></span>" +
+        '<span class="lg-hs-bars">' +
+        ["Corona", "Piazze", "Oro"].map(function (l, i) {
+          return '<i style="--v:' + Math.max(0, Math.min(10, v[i] || 0)) / 10 + '"><small>' + l + "</small></i>";
+        }).join("") +
+        "</span>" +
+        '<span class="lg-hs-n"><b>0</b><small>personaggi</small></span></a>'
+      );
+    }).join("");
+    cast().then(function (list) {
+      var n = {};
+      list.forEach(function (c) {
+        var f = String(c.casata || "").toLowerCase();
+        HO.forEach(function (h) {
+          if (f.indexOf(h.n.toLowerCase()) >= 0) n[h.k] = (n[h.k] || 0) + 1;
+        });
+      });
+      qa(".lg-hs", box).forEach(function (a) {
+        var b = q(".lg-hs-n b", a);
+        if (b) b.textContent = n[a.getAttribute("data-k")] || 0;
+      });
     });
   }
 
@@ -9489,9 +9470,7 @@ var WG_CONFIG = {
     weather();
     online();
     census();
-    trees();
-    wisps();
-    signpost();
+    houses();
   }
 
   /* ---------- avvio: subito, poi quando il motore ha costruito la pagina ---------- */
@@ -9613,7 +9592,7 @@ var WG_CONFIG = {
       '<a class="olf-iris-out" href="' + MSG + '" title="Apri il Messenger a tutta pagina" aria-label="Apri il Messenger a tutta pagina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>' +
       '<div class="olf-iris-tabs" role="tablist"><button type="button" role="tab" data-p="falo">La Locanda</button><button type="button" role="tab" data-p="msg">Messaggi privati</button></div>' +
       '<div class="olf-iris-body"><div class="olf-iris-wait"><span class="olf-iris-rb"></span><p>L&rsquo;arcobaleno si sta formando&hellip;</p></div>' +
-      '<iframe data-p="falo" title="La Locanda: la tagboard di Wiedzmin" hidden></iframe><iframe data-p="msg" title="Messaggi privati" hidden></iframe></div>' +
+      '<iframe data-p="falo" title="La Locanda: la tagboard di Lilac & Gooseberries" hidden></iframe><iframe data-p="msg" title="Messaggi privati" hidden></iframe></div>' +
       '<div class="olf-iris-foot" data-for="falo"><span>Al bancone tutti ascoltano: per i segreti, scrivete un messaggio privato.</span></div>' +
       '<div class="olf-iris-foot" data-for="msg" hidden><button type="button" class="olf-iris-new">+ Nuovo messaggio</button><button type="button" class="olf-iris-inbox">In arrivo</button></div>' +
       "</div>";
@@ -10151,3 +10130,2087 @@ var WG_CONFIG = {
   setTimeout(run, 1500);
 })();
 
+
+/* =====================================================================
+   LILAC & GOOSEBERRIES - i dati del Tomo: grimorio, Bottega, armeria, Sette Case, quartieri,
+   bestiario, Lingua Antica, professioni e abilita. Testi scritti per il forum; nomi e numeri
+   adattati da The Witcher - Gioco di Ruolo (R. Talsorian Games), contenuto fan non ufficiale.
+   ===================================================================== */
+(function () {
+/* il grimorio: [nome, tipo, gruppo, livello, costo RES, portata, durata, difesa, effetto, fonte] */
+var SP = [
+  ["Bussola Magica", "Incantesimo", "Misto", "Novizio", "3", "Personale", "1d6 ore", "Nessuna", "L'incantatore sente in che direzione si trova un luogo dove è già stato.", "Base"],
+  ["Dissipazione", "Incantesimo", "Misto", "Novizio", "Variabile", "10 m", "Istantanea", "Lanciare Incantesimi", "Spezza un incantesimo, un rituale o una fattura vicini. Più è potente la magia da sciogliere, più costa.", "Base"],
+  ["Telepatia", "Incantesimo", "Misto", "Novizio", "2", "10 m", "Attiva (1 RES)", "Nessuna", "Una conversazione senza voce con una sola persona, finché l'incantatore la mantiene.", "Base"],
+  ["Cenlly Graig", "Incantesimo", "Terra", "Novizio", "3", "5 m", "Istantanea", "Schivare o Bloccare", "Una raffica di schegge di pietra: più il tiro supera la difesa, più fanno male.", "Base"],
+  ["Evoca Bordone", "Incantesimo", "Terra", "Novizio", "2", "-", "Istantanea", "Nessuna", "Il bastone dell'incantatore svanisce e ricompare in mano sua, ovunque fosse.", "Base"],
+  ["Fascino", "Incantesimo", "Terra", "Novizio", "5", "Personale", "1d6 ore", "Nessuna", "Un'illusione sottile rende l'incantatore più bello e più convincente per qualche ora.", "Base"],
+  ["Manipolazione Mentale", "Incantesimo", "Terra", "Novizio", "3", "5 m", "1d10 round", "Resistere alla Magia", "Impone al bersaglio un'emozione a scelta: odio, amore, paura, tristezza, gioia.", "Base"],
+  ["Polvere Accecante", "Incantesimo", "Terra", "Novizio", "3", "4 m", "1d10 round", "Schivare o Bloccare", "Un pugno di polvere magica negli occhi, e il bersaglio non vede più nulla per un po'.", "Base"],
+  ["Specchio di Afan", "Incantesimo", "Terra", "Novizio", "3", "10 m", "Attiva (2 RES)", "Nessuna", "Copie illusorie dell'incantatore lo circondano e confondono chi lo attacca.", "Base"],
+  ["Codi Bywyd", "Incantesimo", "Terra", "Novizio", "2", "4 m", "Istantanea", "Nessuna", "Da un seme a una pianta adulta in pochi istanti. Utile agli erboristi della Valle.", "Base"],
+  ["Guarigione Magica", "Incantesimo", "Terra", "Novizio", "5", "2 m", "1d10 round", "Nessuna", "Accelera la guarigione naturale del bersaglio, ferita dopo ferita.", "Base"],
+  ["Incantesimo Diagnostico", "Incantesimo", "Terra", "Novizio", "3", "5 m", "Istantanea", "Nessuna", "Uno sguardo, e l'incantatore sa quanto il bersaglio è ferito e di che cosa soffre.", "Base"],
+  ["Penna di Luthien", "Incantesimo", "Terra", "Novizio", "2", "1 m", "Istantanea", "Nessuna", "Scrive o disegna su qualsiasi superficie con il solo tocco delle dita.", "Base"],
+  ["Prigione di Talfryn", "Incantesimo", "Terra", "Novizio", "3", "10 m", "Finché non viene distrutta", "Schivare", "Radici spuntano dal suolo e immobilizzano il bersaglio, finché qualcuno non le taglia.", "Base"],
+  ["Soffio di Korath", "Incantesimo", "Terra", "Novizio", "2", "Cono di 3 m", "Istantanea", "Schivare o Bloccare", "La pietra si spacca e soffia sabbia rovente in faccia a chi sta davanti.", "Base"],
+  ["Spuntone di Terra", "Incantesimo", "Terra", "Novizio", "5", "6 m", "Istantanea", "Schivare o Bloccare", "Una stalagmite acuminata esce dal terreno sotto il bersaglio e lo trafigge.", "Base"],
+  ["Sacca d'Aria", "Incantesimo", "Aria", "Novizio", "3", "12 m", "2d10 round", "Nessuna", "Una bolla d'aria respirabile, sott'acqua o in mezzo al fumo.", "Base"],
+  ["Telecinesi", "Incantesimo", "Aria", "Novizio", "3", "5 m", "Attiva (2 RES)", "Nessuna", "Sollevare e muovere oggetti senza toccarli; il peso dipende dall'abilità dell'incantatore.", "Base"],
+  ["Adenydd", "Incantesimo", "Aria", "Novizio", "4", "Personale", "Attiva (2 RES)", "Nessuna", "L'incantatore diventa leggero e plana durante la caduta.", "Base"],
+  ["Arieggiare", "Incantesimo", "Aria", "Novizio", "2", "Raggio di 4 m", "Attiva (2 RES)", "Nessuna", "Spazza via fumo, gas e veleni nell'aria attorno all'incantatore.", "Base"],
+  ["Folata di Bronwyn", "Incantesimo", "Aria", "Novizio", "2", "2 m", "Istantanea", "Schivare", "Un colpo di vento che respinge il bersaglio e lo può far cadere.", "Base"],
+  ["Riparo di Urien", "Incantesimo", "Aria", "Novizio", "3", "Raggio di 8 m", "Attiva", "Nessuna", "Una bolla in cui non piove, non nevica e non fa né troppo caldo né troppo freddo.", "Base"],
+  ["Tempesta Statica", "Incantesimo", "Aria", "Novizio", "5", "Raggio di 5 m", "2d6 round", "Nessuna", "L'aria attorno all'incantatore crepita di elettricità, che colpisce chiunque si avvicini.", "Base"],
+  ["Zefiro", "Incantesimo", "Aria", "Novizio", "5", "Raggio di 2 m", "Istantanea", "Nessuna", "Un'onda di vento scaraventa via tutto ciò che sta troppo vicino.", "Base"],
+  ["Aenye", "Incantesimo", "Fuoco", "Novizio", "5", "12 m", "Istantanea", "Schivare o Bloccare", "Una palla di fuoco puro contro un bersaglio. Brucia, e spesso appicca il fuoco.", "Base"],
+  ["Aine Verseos", "Incantesimo", "Fuoco", "Novizio", "1", "Raggio di 4 m", "Attiva (2 RES)", "Nessuna", "Una luce chiara e fredda attorno all'incantatore. Il primo incantesimo di ogni novizio.", "Base"],
+  ["Alzare le Fiamme", "Incantesimo", "Fuoco", "Novizio", "3", "10 m", "Attiva (2 RES)", "Nessuna", "Guida un fuoco già acceso nella direzione voluta.", "Base"],
+  ["Fiammata", "Incantesimo", "Fuoco", "Novizio", "4", "Cono di 3 m", "Istantanea", "Schivare o Bloccare", "Un ventaglio di fiamme davanti all'incantatore.", "Base"],
+  ["Lampo Magico", "Incantesimo", "Fuoco", "Novizio", "2", "Raggio di 8 m", "Istantanea", "Resistere alla Magia", "Un lampo accecante: chi lo guarda perde la vista per qualche istante.", "Base"],
+  ["Marchio di Fuoco", "Incantesimo", "Fuoco", "Novizio", "4", "8 m", "Istantanea", "Nessuna", "Imprime a fuoco un simbolo o una parola sulla pelle del bersaglio.", "Base"],
+  ["Stretta di Cadfan", "Incantesimo", "Fuoco", "Novizio", "4", "8 m", "1d6 round", "Nessuna", "Arroventa un oggetto di metallo: spade, elmi, catene. Chi lo tiene deve lasciarlo o bruciarsi.", "Base"],
+  ["Tanio Ilchar", "Incantesimo", "Fuoco", "Novizio", "3", "8 m", "Istantanea", "Schivare", "Uno scoppio di fiamme su un quadrato di terreno: chi c'è sopra prende fuoco.", "Base"],
+  ["Acquazzone", "Incantesimo", "Acqua", "Novizio", "2", "8 m", "Attiva (2 RES)", "Nessuna", "Una pioggia torrenziale su una piccola area. Spegne ogni fuoco.", "Base"],
+  ["Controllare Acque", "Incantesimo", "Acqua", "Novizio", "5", "10 m", "Attiva (2 RES)", "CD del narratore", "Comanda la direzione e la forza di una massa d'acqua.", "Base"],
+  ["Grandinata di Carys", "Incantesimo", "Acqua", "Novizio", "3", "5 m", "Istantanea", "Schivare o Bloccare", "Chicchi di ghiaccio scagliati come proiettili. Lo inventò Carys di Cintra, e a Cintra lo sanno tutti.", "Base"],
+  ["Lastra di Ghiaccio", "Incantesimo", "Acqua", "Novizio", "2", "10 m", "2d10 round", "Schivare", "Un tratto di terreno diventa ghiaccio: chi ci mette il piede rischia di cadere.", "Base"],
+  ["Maledizione di Sedna", "Incantesimo", "Acqua", "Novizio", "5", "12 m", "Attiva (2 RES)", "Schivare", "Un vortice nell'acqua che risucchia nuotatori e barche piccole.", "Base"],
+  ["Nebbia di Dormyn", "Incantesimo", "Acqua", "Novizio", "3", "Raggio di 10 m", "Attiva (2 RES)", "Nessuna", "Una nebbia fitta che nasconde tutto attorno all'incantatore.", "Base"],
+  ["Puro Dwr", "Incantesimo", "Acqua", "Novizio", "2", "4 m", "1d10 round", "Nessuna", "Purifica l'acqua da veleni e malattie.", "Base"],
+  ["Rhewi", "Incantesimo", "Acqua", "Novizio", "2", "8 m", "1d10 round", "Schivare", "Una crosta di ghiaccio imprigiona il bersaglio.", "Base"],
+  ["Illusione", "Incantesimo", "Misto", "Esperto", "8", "20 m", "Attiva (4 RES)", "Resistere alla Magia", "Qualsiasi immagine l'incantatore desideri, abbastanza vera da ingannare chi non resiste.", "Base"],
+  ["Tecnica di Eilhart", "Incantesimo", "Misto", "Esperto", "12", "3 m", "Istantanea", "Resistere alla Magia", "Scava nella mente del bersaglio e ne strappa ricordi e segreti. Brutale, e vietata alla Torre.", "Base"],
+  ["Teletrasporto", "Incantesimo", "Misto", "Esperto", "10", "-", "Istantanea", "Nessuna", "L'incantatore svanisce e ricompare in un luogo che conosce. Da solo.", "Base"],
+  ["Rhwystr Graig", "Incantesimo", "Terra", "Esperto", "15", "20 m", "Istantanea", "Nessuna", "Una parete di roccia alzata dal nulla, che resta finché non viene abbattuta.", "Base"],
+  ["Teoria di Elgan", "Incantesimo", "Terra", "Esperto", "10", "8 m", "2d10 round", "Nessuna", "Magnetizza un oggetto di metallo: spade, elmi e fibbie vicine ci si attaccano.", "Base"],
+  ["Terremoto di Stammelford", "Incantesimo", "Terra", "Esperto", "12", "30 m", "1d10 round", "Schivare", "Il suolo si spacca e frana: restare in piedi diventa un'impresa.", "Base"],
+  ["Gwynt Troelli", "Incantesimo", "Aria", "Esperto", "12", "Raggio di 10 m", "Attiva (4 RES)", "Nessuna", "Una barriera di vento che devia frecce e dardi.", "Base"],
+  ["Soffocare", "Incantesimo", "Aria", "Esperto", "14", "10 m", "Attiva (4 RES)", "Resistere alla Magia", "Toglie l'aria ai polmoni del bersaglio, finché l'incantatore non viene interrotto.", "Base"],
+  ["Tuono di Alzur", "Incantesimo", "Aria", "Esperto", "15", "25 m", "Istantanea", "Schivare", "Una folgore che squarcia l'aria. Pochi sopravvivono a un colpo pieno.", "Base"],
+  ["Moto di Demetia Crest", "Incantesimo", "Fuoco", "Esperto", "12", "10 m", "Attiva (4 RES)", "Nessuna", "Uno scudo di fuoco che blocca i colpi e brucia chi lo tocca.", "Base"],
+  ["Seirff Haul", "Incantesimo", "Fuoco", "Esperto", "10", "10 m", "2d10 round", "Schivare", "Serpenti di fuoco avvolgono il bersaglio e lo stringono, bruciando.", "Base"],
+  ["Vortice Fiammeggiante", "Incantesimo", "Fuoco", "Esperto", "15", "Raggio di 10 m", "Attiva (4 RES)", "Schivare", "Un tornado di fiamme che l'incantatore guida sul campo.", "Base"],
+  ["Anialwch", "Incantesimo", "Acqua", "Esperto", "8", "10 m", "Istantanea", "Resistere alla Magia", "Risucchia l'acqua dal corpo del bersaglio, ferendolo e sfinendolo.", "Base"],
+  ["Grandine di Merigold", "Incantesimo", "Acqua", "Esperto", "15", "Raggio di 30 m", "Attiva (4 RES)", "Schivare", "Una tempesta di grandine su un intero campo di battaglia. Porta il nome di una maga del Nord.", "Base"],
+  ["Ondate della Naglfar", "Incantesimo", "Acqua", "Esperto", "10", "Raggio di 3 m", "Istantanea", "Schivare o Bloccare", "Un'onda di ghiaccio magico che si allarga dall'incantatore e congela chi tocca.", "Base"],
+  ["Comando Mentale", "Incantesimo", "Misto", "Maestro", "25", "10 m", "Fino a ordine eseguito", "Resistere alla Magia", "Pianta un ordine nella mente del bersaglio, che lo eseguirà alla lettera.", "Base"],
+  ["Trasmutazione", "Incantesimo", "Terra", "Maestro", "25", "2 m", "Permanente", "Nessuna", "Muta un metallo o un minerale in un altro. Il sogno di ogni alchimista, alla portata di pochissimi.", "Base"],
+  ["Portale", "Incantesimo", "Misto", "Maestro", "22", "10 m", "Attiva (6 RES)", "Nessuna", "Una porta sospesa nell'aria verso un luogo conosciuto. Ci passa chiunque, finché resta aperta.", "Base"],
+  ["Polimorfismo", "Incantesimo", "Terra", "Maestro", "22", "Personale", "Fino a nuovo lancio", "Nessuna", "L'incantatore diventa un serpente, un gatto, un uccello o un cane.", "Base"],
+  ["Derviscio", "Incantesimo", "Aria", "Maestro", "22", "Raggio di 2 m", "Attiva (6 RES)", "Schivare", "Un tornado avvolge l'incantatore, devia i colpi e trascina via chi si avvicina.", "Base"],
+  ["Tempesta di Fulmini", "Incantesimo", "Aria", "Maestro", "25", "Area", "Attiva (6 RES)", "Schivare o scudo magico", "Una tempesta che scarica fulmini su tutta l'area.", "Base"],
+  ["Effetto Specchio", "Incantesimo", "Fuoco", "Maestro", "25", "20 m", "2d6 round", "Schivare o Bloccare", "Un raggio di luce accecante, capace di fondere uno scudo.", "Base"],
+  ["Fuoco dai Cieli", "Incantesimo", "Fuoco", "Maestro", "25", "Raggio di 40 m", "2d6 round", "Schivare o Bloccare", "Fuoco che cade dall'alto su un'area enorme. Fu usato nelle guerre, e nessuno lo ha dimenticato.", "Base"],
+  ["Dividere le Acque", "Incantesimo", "Acqua", "Maestro", "25", "Raggio di 10 m", "Attiva (6 RES)", "Nessuna", "Apre un passaggio asciutto in mezzo a un lago, un fiume o il mare.", "Base"],
+  ["Tryferi Gaeaf", "Incantesimo", "Acqua", "Maestro", "22", "20 m", "1d10 round", "Schivare o Bloccare", "Una salva di lance di ghiaccio, tante quanta è l'abilità dell'incantatore.", "Base"],
+  ["Immobilizzare Lingua", "Incantesimo", "Misto", "Novizio", "5", "10 m", "10 minuti", "Resistere alla Magia", "Sigilla le labbra e la lingua del bersaglio: niente parole, niente formule.", "Tomo del Caos"],
+  ["Cercare Linee", "Incantesimo", "Misto", "Novizio", "5", "1,6 km", "Istantanea", "Nessuna", "Un impulso di Caos che rivela la linea geomantica più vicina.", "Tomo del Caos"],
+  ["Macchia", "Incantesimo", "Misto", "Novizio", "5", "4 m", "1d6 ore", "Resistere alla Magia", "Un'illusione piccola e disgustosa sul corpo del bersaglio. Molto usata alle feste delle Case.", "Tomo del Caos"],
+  ["Recupero Alchemico", "Incantesimo", "Misto", "Novizio", "3", "2 m", "Istantanea", "Nessuna", "Ridà forza a una sostanza alchemica già usata.", "Tomo del Caos"],
+  ["Riaprire Portale", "Incantesimo", "Misto", "Novizio", "6", "2 m", "1 round", "Nessuna", "Trova un portale chiuso da poco e lo riapre per un istante.", "Tomo del Caos"],
+  ["Schermo Magico", "Incantesimo", "Misto", "Novizio", "3", "4 m", "Istantanea", "Nessuna", "Un'illusione precisa che nasconde un piccolo spazio: una porta, un baule, una persona accucciata.", "Tomo del Caos"],
+  ["Acuire Sensi", "Incantesimo", "Aria", "Novizio", "2", "Personale", "30 minuti", "Nessuna", "Vista, olfatto e udito dell'incantatore diventano quelli di un witcher.", "Tomo del Caos"],
+  ["Pilastro di Terra", "Incantesimo", "Terra", "Novizio", "4", "10 m", "Istantanea", "Nessuna", "Un cubo di terra spunta dal suolo: un riparo improvvisato.", "Tomo del Caos"],
+  ["Piedi Leggeri", "Incantesimo", "Aria", "Novizio", "2", "Personale", "Attiva (2 RES)", "Nessuna", "Un soffio di vento alle spalle, e l'incantatore corre più veloce.", "Tomo del Caos"],
+  ["Velo di Polvere", "Incantesimo", "Aria", "Novizio", "3", "20 m", "Attiva (2 RES)", "Nessuna", "Una nube di pulviscolo che acceca e copre una fuga.", "Tomo del Caos"],
+  ["Fiamma Innocua", "Incantesimo", "Fuoco", "Novizio", "3", "8 m", "10 minuti", "Nessuna", "Rende una fiamma sicura da toccare, per un poco.", "Tomo del Caos"],
+  ["Velo di Fuoco", "Incantesimo", "Fuoco", "Novizio", "3", "2 m", "1 ora", "Nessuna", "Un oggetto diventa infiammabile come paglia secca, senza che nessuno se ne accorga.", "Tomo del Caos"],
+  ["Getto d'Acqua", "Incantesimo", "Acqua", "Novizio", "5", "8 m", "Istantanea", "Schivare o Bloccare", "Un geyser da qualsiasi fonte d'acqua, abbastanza forte da tagliare.", "Tomo del Caos"],
+  ["Ragnatela di Ghiaccio", "Incantesimo", "Acqua", "Novizio", "2", "2 m", "1 giorno", "Nessuna", "Una ragnatela di ghiaccio sottile su una superficie: chi la rompe, l'incantatore lo sa.", "Tomo del Caos"],
+  ["Camera di Dormyn", "Incantesimo", "Misto", "Esperto", "18", "10 m", "Attiva (8 RES)", "Schivare", "Una bolla traslucida imprigiona una creatura.", "Tomo del Caos"],
+  ["Manto", "Incantesimo", "Misto", "Esperto", "16", "Personale", "Attiva (2 RES)", "Nessuna", "L'incantatore e tutto ciò che porta diventano invisibili.", "Tomo del Caos"],
+  ["Laccio Spettrale", "Incantesimo", "Misto", "Esperto", "8", "10 m", "Attiva (4 RES)", "Resistere alla Magia", "Un cappio magico costringe uno spettro a restare nella sua forma materiale.", "Tomo del Caos"],
+  ["Rafforzare", "Incantesimo", "Misto", "Esperto", "12", "Personale", "1 minuto", "Nessuna", "Più energia in ogni incantesimo. Più potenza, più rischio.", "Tomo del Caos"],
+  ["Frana di Bekker", "Incantesimo", "Terra", "Esperto", "13", "10 m", "Istantanea", "Schivare", "Strappa un macigno dal suolo e lo scaglia.", "Tomo del Caos"],
+  ["Sciame di Javed", "Incantesimo", "Terra", "Esperto", "10", "6 m", "10 minuti", "Nessuna", "Gli insetti dei dintorni obbediscono all'incantatore.", "Tomo del Caos"],
+  ["Fulmine Globulare", "Incantesimo", "Aria", "Esperto", "14", "20 m", "5 round", "Schivare", "Una sfera di fulmine che insegue il bersaglio.", "Tomo del Caos"],
+  ["Nastro Invisibile", "Incantesimo", "Aria", "Esperto", "15", "10 m", "Istantanea", "Schivare o Bloccare", "Un filo d'aria affilato come una lama.", "Tomo del Caos"],
+  ["Forgia del Mago", "Incantesimo", "Fuoco", "Esperto", "12", "2 m", "1 giorno", "Nessuna", "Una fiamma magica che purifica il metallo: armi e armature migliori.", "Tomo del Caos"],
+  ["Tocco del Fabbro", "Incantesimo", "Fuoco", "Esperto", "10", "2 m", "Attiva (10 RES)", "Nessuna", "Il metallo diventa morbido sotto le mani nude dell'incantatore.", "Tomo del Caos"],
+  ["Arrugginire", "Incantesimo", "Acqua", "Esperto", "14", "4 m", "Permanente", "Schivare", "Un getto d'acqua che ossida all'istante qualsiasi metallo.", "Tomo del Caos"],
+  ["Essenza della Pozione", "Incantesimo", "Acqua", "Esperto", "12", "2 m", "Permanente", "Nessuna", "Chiude l'effetto di una pozione in un'essenza acquatica, da usare dopo.", "Tomo del Caos"],
+  ["Invaerne", "Incantesimo", "Acqua", "Esperto", "14", "50 m", "1 ora", "Nessuna", "Una bufera di neve su un'area enorme.", "Tomo del Caos"],
+  ["Rubare Incantesimo", "Incantesimo", "Misto", "Maestro", "20", "10 m", "Istantanea", "Lanciare Incantesimi", "Prende il controllo dell'incantesimo di un altro e lo rivolge contro un nuovo bersaglio.", "Tomo del Caos"],
+  ["Specchio Oscuro di Bekker", "Incantesimo", "Misto", "Maestro", "25", "10 m", "1 mese", "Resistere alla Magia", "Intrappola il riflesso di una creatura in uno specchio, e con il riflesso un pezzo della sua forza.", "Tomo del Caos"],
+  ["Modellare Terra", "Incantesimo", "Terra", "Maestro", "25", "6 m", "Permanente", "Nessuna", "Crea una piccola struttura usando la terra e la pietra del luogo.", "Tomo del Caos"],
+  ["Stasi Cristallina", "Incantesimo", "Terra", "Maestro", "25", "6 m", "Attiva (6 RES)", "Resistere alla Magia", "Ricopre il bersaglio di cristalli e lo ferma nel tempo.", "Tomo del Caos"],
+  ["Gwyntog", "Incantesimo", "Aria", "Maestro", "24", "20 m", "Istantanea", "Nessuna", "Una bufera localizzata che spazza tutto in un grande raggio.", "Tomo del Caos"],
+  ["Piena di Ys", "Incantesimo", "Acqua", "Maestro", "24", "40 m", "Istantanea", "Schivare", "Un'ondata d'acqua dal nulla che travolge ogni cosa.", "Tomo del Caos"],
+
+  ["Acque di Limpidezza", "Invocazione", "Predicatore", "Novizio", "1", "5 m", "Istantanea", "Resistere alla Magia", "Fa passare all'istante l'ubriacatura.", "Base"],
+  ["Benedizione d'Amore", "Invocazione", "Predicatore", "Novizio", "2", "5 m", "1d10 round", "Nessuna", "Il prete diventa più affascinante e più persuasivo.", "Base"],
+  ["Benedizione della Buona Sorte", "Invocazione", "Predicatore", "Novizio", "1", "10 m", "Finché non viene spesa", "Nessuna", "Dona al bersaglio un po' di Fortuna in più.", "Base"],
+  ["Cripte del Sapere", "Invocazione", "Predicatore", "Novizio", "3", "Personale", "Istantanea", "Nessuna", "Il prete ritrova nella memoria qualsiasi cosa abbia mai letto o sentito.", "Base"],
+  ["Luce Sacra", "Invocazione", "Predicatore", "Novizio", "1", "Personale", "3d10 round", "Nessuna", "Una luce senza calore, come una torcia che non brucia.", "Base"],
+  ["Rete di Menzogne", "Invocazione", "Predicatore", "Novizio", "3", "8 m", "Fino a un tiro di INT riuscito", "Resistere alla Magia", "Confonde i ricordi del bersaglio e gli fa credere il falso.", "Base"],
+  ["Fortificazione Sacra", "Invocazione", "Predicatore", "Esperto", "5", "10 m", "Istantanea", "Nessuna", "Dà al bersaglio una seconda possibilità contro paura e controllo mentale.", "Base"],
+  ["Fuoco Purificatore", "Invocazione", "Predicatore", "Esperto", "6", "10 m", "Finché il fuoco non si spegne", "Resistere alla Magia", "Il bersaglio prende fuoco. Il Fuoco Eterno la ama.", "Base"],
+  ["Luce della Verità", "Invocazione", "Predicatore", "Esperto", "4", "5 m", "Attiva (2 RES)", "Resistere alla Magia", "Una luce bianca che costringe il bersaglio a non mentire.", "Base"],
+  ["Portale Divino", "Invocazione", "Predicatore", "Maestro", "12", "-", "1 round", "Nessuna", "Un portale che resta aperto per un solo istante.", "Base"],
+  ["Saggezza Divina", "Invocazione", "Predicatore", "Maestro", "10", "50 m", "Attiva (5 RES)", "Nessuna", "Un presagio che risponde a una domanda. Non svela il futuro.", "Base"],
+  ["Arma Benedetta", "Invocazione", "Predicatore", "Novizio", "2", "2 m", "30 minuti", "Nessuna", "Una runa luminosa su un'arma da mischia, che colpisce più forte i mostri.", "Tomo del Caos"],
+  ["Ispirazione Divina", "Invocazione", "Predicatore", "Novizio", "2", "8 m", "10 minuti", "Nessuna", "Una mente più acuta, per un poco. La amano gli inquisitori e gli artisti.", "Tomo del Caos"],
+  ["Presenza del Divino", "Invocazione", "Predicatore", "Novizio", "3", "10 m", "10 minuti", "Nessuna", "Il prete appare circonfuso dalla sua divinità. Chi lo guarda lo ascolta.", "Tomo del Caos"],
+  ["Benedizione dell'Abbondanza", "Invocazione", "Predicatore", "Esperto", "6", "Personale", "1 giorno", "Nessuna", "Per un giorno il prete trova cibo, riparo e aiuto più facilmente.", "Tomo del Caos"],
+  ["Sagitta Aurea", "Invocazione", "Predicatore", "Maestro", "14", "20 m", "Istantanea", "Schivare", "Una lancia di luce dorata scagliata dal dio.", "Tomo del Caos"],
+  ["Riposo Guaritore", "Invocazione", "Arciprete", "Arciprete", "16", "5 m", "1 giorno", "Nessuna", "Con il potere di Melitele, un gruppo di persone dorme e si sveglia guarito.", "Base"],
+  ["Audacia di Freya", "Invocazione", "Arciprete", "Arciprete", "16", "Raggio di 20 m", "20 round", "Nessuna", "Lo spirito di Freya scende nel prete e ispira chi gli sta attorno.", "Base"],
+  ["Fiamma Bianca", "Invocazione", "Arciprete", "Arciprete", "16", "Raggio di 10 m", "1 ora", "Resistere alla Magia", "L'aura del Grande Sole: una luce bianca che brucia i nemici.", "Base"],
+  ["Fortuna del Padre", "Invocazione", "Arciprete", "Arciprete", "16", "Personale", "1 ora", "Nessuna", "Kreve guarda il prete, e per un'ora la sorte è dalla sua parte.", "Base"],
+  ["Banchetto della Signora", "Invocazione", "Arciprete", "Arciprete", "16", "2 m", "Istantanea", "Nessuna", "Un banchetto benedetto per almeno venti commensali. Alla Fiera dell'Abbondanza non manca mai.", "Tomo del Caos"],
+  ["Sigillo dei Celati", "Invocazione", "Druido", "Novizio", "2", "Personale", "Finché non viene dissipato", "Nessuna", "Rami e foglie coprono un'area e chi ci sta dentro.", "Base"],
+  ["Amico delle Bestie", "Invocazione", "Druido", "Novizio", "1", "8 m", "1d6 ore", "VOL x3 del bersaglio", "Gli animali si fidano del druido, e quelli spaventati si calmano.", "Base"],
+  ["Dono della Natura", "Invocazione", "Druido", "Novizio", "Variabile", "8 m", "Istantanea", "Nessuna", "Un piccolo cespo di piante commestibili nasce dal terreno.", "Base"],
+  ["Infermità Maledetta", "Invocazione", "Druido", "Novizio", "Variabile", "8 m", "Fino a un tiro di Tempra riuscito", "Resistere alla Magia", "Fa ammalare il bersaglio, più o meno gravemente.", "Base"],
+  ["Sangue Bollente", "Invocazione", "Druido", "Novizio", "3", "8 m", "1d10 round", "VOL x3 del bersaglio", "Un animale o una bestia vicina si scaglia contro il bersaglio scelto.", "Base"],
+  ["Vista della Natura", "Invocazione", "Druido", "Novizio", "2", "Personale", "Attiva (1 RES)", "Nessuna", "Il druido vede le creature che non appartengono al mondo naturale.", "Base"],
+  ["Sigillo d'Abbondanza", "Invocazione", "Druido", "Novizio", "1", "2 m", "10 minuti", "Nessuna", "Rinvigorisce un campo, un orto, un albero da frutto. I contadini della Valle lo chiedono a ogni primavera.", "Tomo del Caos"],
+  ["Ragnatela di Radici", "Invocazione", "Druido", "Novizio", "2", "10 m", "Attiva (1 RES)", "Schivare", "Le radici di un albero vicino afferrano il bersaglio.", "Tomo del Caos"],
+  ["Benedizione di Guarigione", "Invocazione", "Druido", "Esperto", "5", "2 m", "Attiva (3 RES)", "Nessuna", "Il bersaglio guarisce più in fretta, finché il druido lo sostiene.", "Base"],
+  ["Sorgente Primordiale", "Invocazione", "Druido", "Esperto", "6", "5 m", "2d6 round", "Resistere alla Magia", "Risveglia la bestia nel bersaglio: colpisce più forte, pensa meno.", "Base"],
+  ["Fili della Vita", "Invocazione", "Druido", "Esperto", "4", "10 m", "Attiva (2 RES)", "Nessuna", "Il druido vede i fili di vita che legano le creature attorno a lui.", "Base"],
+  ["Canto dei Cieli", "Invocazione", "Druido", "Maestro", "10", "50 m", "Attiva (5 RES)", "Nessuna", "Cambia il tempo atmosferico: pioggia, sole, vento, nebbia.", "Base"],
+  ["Plasmare la Natura", "Invocazione", "Druido", "Maestro", "12", "10 m", "1d10 round", "Nessuna", "Un alberello diventa un golem di legno al servizio del druido.", "Base"],
+  ["Ombra di Bleobheris", "Invocazione", "Ierofante", "Ierofante", "16", "Raggio di 50 m", "1 giorno", "Nessuna", "La grande quercia placa i cuori di persone e animali.", "Tomo del Caos"],
+
+  ["Aard", "Segno", "Fondamentale", "Novizio", "Variabile", "Cono di 2 m", "Istantanea", "Schivare", "Un'onda di forza che spinge, sbilancia e abbatte.", "Base"],
+  ["Axii", "Segno", "Fondamentale", "Novizio", "Variabile", "8 m", "Finché il bersaglio non resiste", "Resistere alla Magia", "Stordisce la mente di un avversario, o la calma.", "Base"],
+  ["Igni", "Segno", "Fondamentale", "Novizio", "Variabile", "Cono di 2 m", "Istantanea", "Schivare o Bloccare", "Un'ondata di fuoco e scintille, con buone probabilità di appiccare l'incendio.", "Base"],
+  ["Quen", "Segno", "Fondamentale", "Novizio", "Variabile", "Personale", "10 round o fino a esaurimento", "Nessuna", "Uno scudo luminoso che assorbe i colpi.", "Base"],
+  ["Yrden", "Segno", "Fondamentale", "Novizio", "Variabile", "Raggio di 3 m", "5 round", "Nessuna", "Un cerchio magico a terra che rallenta e rende visibili gli spettri.", "Base"],
+  ["Getto di Fiamme", "Segno", "Alternativo", "Esperto", "Variabile", "3 m", "Attiva", "Schivare o Bloccare", "Igni diventa un getto continuo di fuoco.", "Base"],
+  ["Marionetta", "Segno", "Alternativo", "Esperto", "Variabile", "8 m", "Finché il bersaglio non resiste", "Resistere alla Magia", "Axii piega la mente del bersaglio, che combatte dalla parte del witcher.", "Base"],
+  ["Onda d'Urto", "Segno", "Alternativo", "Esperto", "Variabile", "Raggio di 4 m", "Istantanea", "Schivare", "Aard esplode in tutte le direzioni attorno al witcher.", "Base"],
+  ["Bolla di Quen", "Segno", "Alternativo", "Esperto", "Variabile", "Personale", "Attiva", "Nessuna", "Quen diventa una bolla che protegge da ogni lato.", "Base"],
+  ["Trappola Magica", "Segno", "Alternativo", "Esperto", "Variabile", "Raggio di 3 m", "1 round per RES", "Schivare o Bloccare", "Yrden diventa una trappola che colpisce chi ci entra.", "Base"],
+  ["Somne", "Segno", "Avanzato", "Maestro", "Variabile", "8 m", "8 ore", "Resistere alla Magia", "Fa addormentare il bersaglio. Molto amato dai Leoni per i contratti in città.", "Tomo del Caos"],
+  ["Supirre", "Segno", "Avanzato", "Maestro", "Variabile", "Variabile", "Breve", "Nessuna", "Tracciato su una superficie, proietta i sensi del witcher oltre il muro.", "Tomo del Caos"],
+
+  ["Idromanzia", "Rituale", "Divinazione", "Novizio", "5", "-", "Attiva (2 RES)", "-", "In una bacinella d'acqua si vede un evento lontano o passato.", "Base"],
+  ["Piromanzia", "Rituale", "Divinazione", "Novizio", "5", "-", "Attiva (4 RES)", "-", "Lo stesso, ma nel fuoco: visioni più vivide e più pericolose.", "Base"],
+  ["Messaggio Magico", "Rituale", "Comunicazione", "Novizio", "3", "-", "Permanente", "-", "Un messaggio di pochi minuti chiuso in una gemma, che si ascolta toccandola.", "Base"],
+  ["Rituale della Magia", "Rituale", "Protezione", "Novizio", "3", "-", "Un uso entro 5 ore", "-", "Un cerchio che prepara il corpo a reggere più Caos.", "Base"],
+  ["Rituale Purificatore", "Rituale", "Protezione", "Novizio", "3", "-", "Istantanea", "-", "Purifica il corpo da veleni e malattie.", "Base"],
+  ["Telecomunicazione", "Rituale", "Comunicazione", "Novizio", "3", "-", "1 ora", "-", "Due telecomunicatori, due maghi, una conversazione a qualsiasi distanza.", "Base"],
+  ["Seduta Spiritica", "Rituale", "Comunicazione", "Novizio", "5", "-", "Permanente", "-", "Richiama lo spirito di un morto. Non sempre se ne va quando gli si chiede.", "Base"],
+  ["Vaso d'Incantesimi", "Rituale", "Creazione", "Novizio", "5", "-", "1d6 giorni", "-", "Chiude un vortice di magia in un vaso di coccio, da rompere al momento giusto.", "Base"],
+  ["Barriera Magica", "Rituale", "Protezione", "Esperto", "10", "-", "Attiva (2 RES)", "-", "Un cerchio di forza pura che nessuno attraversa finché regge.", "Base"],
+  ["Consacrare", "Rituale", "Protezione", "Esperto", "12", "-", "Variabile", "-", "Un cerchio che tiene lontani i mostri per un po'.", "Base"],
+  ["Rituale della Vita", "Rituale", "Protezione", "Esperto", "5", "-", "Un uso", "-", "Un cerchio che aiuta il corpo a guarire.", "Base"],
+  ["Oniromanzia", "Rituale", "Divinazione", "Esperto", "8", "-", "1d10 round", "-", "Un sogno che rivela segreti del passato e del presente. Un'arte rara.", "Base"],
+  ["Compressione in Manufatto", "Rituale", "Creazione", "Maestro", "16", "-", "Finché non viene invertito", "-", "Rimpicciolisce una creatura e la imprigiona in un oggetto.", "Base"],
+  ["Costruire Golem", "Rituale", "Creazione", "Maestro", "15", "-", "Permanente", "-", "Crea un golem fedele al suo creatore fino alla morte.", "Base"],
+  ["Illusione Interattiva", "Rituale", "Creazione", "Maestro", "12", "-", "Finché non viene dissipata", "-", "Un'illusione che si vede, si sente, si annusa e si tocca.", "Base"],
+  ["Tiromanzia", "Rituale", "Divinazione", "Novizio", "2", "-", "Istantanea", "-", "Divinazione con il formaggio. Ridicola, e stranamente affidabile.", "Tomo del Caos"],
+  ["Sogno Blu di Hanmarvyn", "Rituale", "Divinazione", "Maestro", "16", "-", "10 minuti", "-", "Vivere gli ultimi istanti di un morto attraverso i suoi occhi.", "Tomo del Caos"],
+
+  ["La Fattura delle Ombre", "Fattura", "Pericolo basso", "Novizio", "4", "-", "Fino a rottura", "Resistere alla Magia", "Sussurri nel buio e ombre negli angoli: la vittima non dorme più tranquilla.", "Base"],
+  ["Il Prurito Perenne", "Fattura", "Pericolo basso", "Novizio", "4", "-", "Fino a rottura", "Resistere alla Magia", "Un prurito che non uccide, ma rovina la vita sociale.", "Base"],
+  ["La Fortuna del Diavolo", "Fattura", "Pericolo medio", "Esperto", "8", "-", "Fino a rottura", "Resistere alla Magia", "Sfortuna continua, soprattutto quando conta.", "Base"],
+  ["L'Incubo", "Fattura", "Pericolo medio", "Esperto", "8", "-", "Fino a rottura", "Resistere alla Magia", "Lo stesso incubo, ogni notte, finché la vittima non crolla.", "Base"],
+  ["Il Bacio della Pesta", "Fattura", "Pericolo alto", "Maestro", "12", "-", "Fino a rottura", "Resistere alla Magia", "Ogni malattia attecchisce sulla vittima.", "Base"],
+  ["La Fattura della Bestia", "Fattura", "Pericolo alto", "Maestro", "12", "-", "Fino a rottura", "Resistere alla Magia", "Animali e bestie odiano la vittima e la attaccano a vista.", "Base"],
+  ["Fattura Odiosa", "Fattura", "Pericolo basso", "Novizio", "4", "-", "Fino a rottura", "Resistere alla Magia", "La vittima diventa sgradevole agli occhi di tutti.", "Tomo del Caos"],
+  ["Malocchio", "Fattura", "Pericolo medio", "Esperto", "8", "-", "Fino a rottura", "Resistere alla Magia", "Una rete di sfortuna su ogni gesto della vittima.", "Tomo del Caos"],
+  ["Ossa di Vetro", "Fattura", "Pericolo alto", "Maestro", "12", "-", "Fino a rottura", "Resistere alla Magia", "Le ossa della vittima diventano fragili come vetro.", "Tomo del Caos"],
+
+  ["Aura di Paura", "Dono", "Minore", "Dono", "1", "4 m", "Breve", "Coraggio", "Un dono minore: chi è vicino sente un brivido di paura senza sapere perché.", "Tomo del Caos"],
+  ["Calmare Bestie", "Dono", "Minore", "Dono", "1", "Vicino", "Breve", "-", "Un dono minore: un animale innocuo si calma e si fida.", "Tomo del Caos"],
+  ["Germoglio", "Dono", "Minore", "Dono", "1", "Tocco", "Istantanea", "-", "Un dono minore: un seme diventa pianta. Comune tra i bambini della Valle.", "Tomo del Caos"],
+  ["Gelo", "Dono", "Maggiore", "Dono", "2", "Vicino", "Breve", "-", "Un dono maggiore: congela un po' d'acqua, o le mani di qualcuno.", "Tomo del Caos"],
+  ["Fiutare Veleni", "Dono", "Maggiore", "Dono", "2", "Tocco", "Istantanea", "-", "Un dono maggiore: un'annusata, e si sa se il vino è avvelenato. Molto richiesto alle cene delle Case.", "Tomo del Caos"],
+  ["Accendere e Spegnere", "Dono", "Maggiore", "Dono", "2", "8 m", "Istantanea", "-", "Un dono maggiore: accende o spegne un fuoco con un gesto.", "Tomo del Caos"],
+  ["Percepire Aure", "Dono", "Maggiore", "Dono", "2", "8 m", "Breve", "-", "Un dono maggiore: si sentono le creature vicine, anche quelle nascoste.", "Tomo del Caos"],
+];
+/* la Bottega. componenti: [nome, categoria, sostanza, rarita', dove, prezzo in corone, nota] */
+var SUB = ["Vitriolo", "Rebis", "Etere", "Quebrith", "Hydragenum", "Vermiglio", "Sol", "Caelum", "Fulgur"];
+var CO = [
+  ["Ginestrella", "Erba", "Vitriolo", "Comune", "Prati della Valle", 6, "Fiori gialli lungo ogni sentiero. Gli speziali la comprano a ceste."],
+  ["Celidonia", "Erba", "Vitriolo", "Comune", "Muri vecchi della Città Bassa", 8, "Cresce nelle crepe. Il succo arancione brucia la pelle."],
+  ["Foglie di uvaspina", "Erba", "Vitriolo", "Comune", "Valle dell'Abbondanza", 4, "Le foglie amare della pianta più amata di Cintra."],
+  ["Fiore di sangue", "Erba", "Rebis", "Comune", "Campi di Marnadal", 9, "Rosso scuro. Dicono che cresca meglio dove si è combattuto."],
+  ["Bacche di sorbo", "Erba", "Rebis", "Comune", "Boschi a nord della foce", 5, "Le raccolgono i bambini, le comprano gli alchimisti."],
+  ["Muscaria", "Erba", "Rebis", "Insolito", "Sottobosco della Valle", 14, "Un fungo bello e cattivo. Mai mangiarlo crudo."],
+  ["Lillà di scogliera", "Erba", "Etere", "Insolito", "Isola della Torre Lilla", 18, "Cresce solo sulla roccia attorno alla Torre. Le novizie lo raccolgono di nascosto."],
+  ["Eufrasia", "Erba", "Etere", "Comune", "Pascoli alti", 7, "La pianta degli occhi chiari."],
+  ["Pelle di lumaca", "Erba", "Etere", "Comune", "Orti della Valle, dopo la pioggia", 3, "Per i witcher è un ingrediente. Per gli ortolani è un sollievo."],
+  ["Zolfo", "Minerale", "Quebrith", "Comune", "Vicolo degli Speziali", 10, "Puzza, brucia, serve a tutto ciò che deve esplodere."],
+  ["Salnitro", "Minerale", "Quebrith", "Insolito", "Cantine del Borgo della Foce", 16, "Si gratta dai muri umidi. Chi lo vende fa domande, chi lo compra no."],
+  ["Corno di nekker", "Mostro", "Quebrith", "Comune", "Nidi di nekker, Valle", 12, "Piccolo, duro, si macina facilmente."],
+  ["Argento vivo", "Minerale", "Hydragenum", "Raro", "Torre Lilla, con Patente", 40, "Il mercurio degli alchimisti. Velenoso da respirare."],
+  ["Perla di fiume", "Minerale", "Hydragenum", "Insolito", "Foce dello Yaruga", 25, "Le pescano i ragazzi del porto, a fondo, trattenendo il fiato."],
+  ["Squame di sirena", "Mostro", "Hydragenum", "Raro", "Scogli a sud del porto", 45, "Luccicano anche al buio. Le sirene non le cedono volentieri."],
+  ["Verbena", "Erba", "Vermiglio", "Comune", "Orti del Tempio di Melitele", 6, "La pianta delle sacerdotesse, del coraggio e dei giuramenti."],
+  ["Radice di mandragora", "Erba", "Vermiglio", "Raro", "Boschi più fitti della Valle", 50, "Urla quando la si estrae. Si estrae con le orecchie tappate."],
+  ["Sangue di grifone", "Mostro", "Vermiglio", "Raro", "Scogliere di Kaer Leòn", 60, "Caldo anche dopo giorni. I Leoni lo tengono sotto chiave."],
+  ["Camomilla di Cintra", "Erba", "Sol", "Comune", "Ovunque, d'estate", 3, "Fiori bianchi, profumo di miele. La infusione dei bambini e dei vecchi."],
+  ["Miele della Valle", "Varie", "Sol", "Comune", "Apiari dei Dunbrae", 5, "Chiaro, quasi trasparente. Il migliore del Continente, dicono i Dunbrae."],
+  ["Polvere di fata", "Mostro", "Sol", "Leggendario", "Nessuno lo sa", 250, "Si dice che si trovi dove sono cadute le luci della Valle. Nessuno ne ha mai vista."],
+  ["Belladonna", "Erba", "Caelum", "Insolito", "Margini dei boschi", 15, "Nera e lucida. Gli occhi si allargano, il cuore rallenta."],
+  ["Aconito", "Erba", "Caelum", "Insolito", "Valli ombrose", 18, "Il veleno dei lupi. Serve anche ai rituali."],
+  ["Polvere di spettro", "Mostro", "Caelum", "Raro", "Rovine e cimiteri", 55, "Quello che resta di uno spettro dissolto. È freddo al tatto."],
+  ["Ambra", "Minerale", "Fulgur", "Insolito", "Spiagge dopo le tempeste", 20, "Strofinata, attira le piume. Gli alchimisti sanno perché."],
+  ["Ali di fiammifero", "Mostro", "Fulgur", "Comune", "Paludi della foce", 9, "Ali di un insetto palustre che crepitano se si piegano."],
+  ["Cuore di elementale", "Mostro", "Fulgur", "Leggendario", "Dove muore un elementale", 300, "Pulsa ancora per giorni. Vale una piccola fortuna alla Torre."],
+  ["Mutageno minore", "Mostro", "-", "Insolito", "Ogni mostro adulto", 40, "La sostanza che rende possibili i decotti. Si estrae con Bestiario."],
+  ["Mutageno superiore", "Mostro", "-", "Raro", "Mostri potenti", 120, "Più denso, più scuro, più pericoloso."],
+  ["Acqua di Kaer Leòn", "Varie", "-", "Insolito", "Fonte sotto la fortezza", 20, "Acqua di una sorgente su una linea di terra. I Leoni la usano per tutto."],
+  ["Alcolico forte", "Varie", "-", "Comune", "Qualsiasi taverna", 4, "La base di ogni pozione: il vodka di Skellige è il preferito."],
+  ["Lingotto di ferro", "Metallo", "-", "Comune", "Strada dei Martelli", 12, "Ferro buono delle miniere di Mahakam."],
+  ["Acciaio di Cintra", "Metallo", "-", "Insolito", "Forge della Strada dei Martelli", 30, "L'acciaio temperato delle forge cintrane, con la venatura viola del fuoco."],
+  ["Lingotto d'argento", "Metallo", "-", "Insolito", "Loggia degli Ostrade", 50, "L'argento puro che serve per le lame contro i mostri."],
+  ["Ferro meteorico", "Metallo", "-", "Raro", "Collezionisti, a caro prezzo", 120, "Caduto dal cielo. Le spade dei witcher migliori ne hanno un'anima."],
+  ["Dimeritium", "Metallo", "-", "Raro", "Torre Lilla, Corona", 150, "Il metallo che blocca la magia. Il commercio è controllato dalla Corona."],
+  ["Pelle conciata", "Tessuto", "-", "Comune", "Concerie della Foce", 8, "La puzza delle concerie si sente fino al porto."],
+  ["Cuoio indurito", "Tessuto", "-", "Comune", "Concerie della Foce", 14, "Cuoio bollito nella cera, duro come legno."],
+  ["Pelle di drowner", "Mostro", "-", "Comune", "Moli e canali", 10, "Viscida e impermeabile: i marinai ne fanno stivali."],
+  ["Tela cerata", "Tessuto", "-", "Comune", "Gilda dei velai", 6, "Le vele vecchie del porto diventano mantelli."],
+  ["Seta viola", "Tessuto", "-", "Insolito", "Tessitori della Città Bassa", 35, "Il colore di Cintra, tinto con il murice. Costa quanto pesa."],
+  ["Legno di frassino", "Legno", "-", "Comune", "Boschi della Valle", 5, "Per le aste e gli archi."],
+  ["Legno di tasso", "Legno", "-", "Insolito", "Boschi antichi a nord", 18, "Il legno degli archi elfici."],
+  ["Corda di budello", "Varie", "-", "Comune", "Gilda dei cordai", 4, "Per archi, balestre e strumenti musicali."],
+  ["Gemma grezza", "Minerale", "-", "Insolito", "Orafi del Colle", 60, "Per i rituali e per i manufatti magici."],
+];
+/* formule e schemi: [nome, tipo, livello, CD, tempo, ingredienti {nome: quantita'}, effetto, tossicita'/durata, valore] */
+var RE = [
+  ["Rondine", "Pozione da witcher", "Novizio", 15, "1 ora", { Vitriolo: 2, Sol: 1, "Alcolico forte": 1 }, "Il witcher recupera più in fretta i Punti Salute per una ventina di round.", "Tossicità 50%", 60],
+  ["Gatto", "Pozione da witcher", "Novizio", 15, "1 ora", { Etere: 2, Caelum: 1, "Alcolico forte": 1 }, "Vista perfetta al buio per due ore. Le illusioni si notano.", "Tossicità 25%", 55],
+  ["Tuono", "Pozione da witcher", "Esperto", 16, "1 ora", { Vermiglio: 2, Quebrith: 1, "Alcolico forte": 1 }, "Colpi più forti, difesa più debole.", "Tossicità 75%", 80],
+  ["Bufera di Neve", "Pozione da witcher", "Esperto", 18, "1 ora", { Fulgur: 2, Etere: 1, "Alcolico forte": 1 }, "Riflessi fulminei: il mondo sembra rallentare.", "Tossicità 75%", 110],
+  ["Gufo Fulvo", "Pozione da witcher", "Novizio", 15, "1 ora", { Vitriolo: 1, Fulgur: 1, "Alcolico forte": 1 }, "La Resistenza si recupera molto più in fretta.", "Tossicità 50%", 60],
+  ["Miele Bianco", "Pozione da witcher", "Esperto", 16, "1 ora", { Sol: 2, Hydragenum: 1, "Alcolico forte": 1 }, "Neutralizza la tossicità delle altre pozioni.", "Tossicità 0%", 90],
+  ["Sangue Nero", "Pozione da witcher", "Esperto", 18, "1 ora", { Rebis: 2, Caelum: 1, "Alcolico forte": 1 }, "Il sangue del witcher diventa veleno per chi lo beve. I vampiri lo imparano in fretta.", "Tossicità 25%", 100],
+  ["Orca Assassina", "Pozione da witcher", "Novizio", 14, "1 ora", { Etere: 1, Hydragenum: 1, "Alcolico forte": 1 }, "Fiato lungo e vista chiara sott'acqua. Molto usata al porto.", "Tossicità 25%", 50],
+  ["Rigogolo Dorato", "Pozione da witcher", "Novizio", 14, "1 ora", { Sol: 1, Vitriolo: 1, "Alcolico forte": 1 }, "Protegge dai veleni e li espelle.", "Tossicità 50%", 55],
+  ["Luna Piena", "Pozione da witcher", "Maestro", 20, "2 ore", { Vermiglio: 2, Rebis: 2, "Mutageno minore": 1 }, "Più Punti Salute per mezz'ora.", "Tossicità 75%", 150],
+  ["Foresta di Maribor", "Pozione da witcher", "Esperto", 17, "1 ora", { Vitriolo: 2, Vermiglio: 1, "Alcolico forte": 1 }, "Più Resistenza per i Segni.", "Tossicità 75%", 95],
+  ["Filtro di Petri", "Pozione da witcher", "Maestro", 20, "2 ore", { Etere: 2, Sol: 2, "Mutageno minore": 1 }, "I Segni colpiscono più forte.", "Tossicità 75%", 160],
+  ["Decotto di Grifone", "Decotto", "Esperto", 16, "½ ora", { "Mutageno minore": 1, Vermiglio: 2, "Sangue di grifone": 1 }, "La pelle si indurisce come un'armatura in ogni punto del corpo.", "Dura ore", 180],
+  ["Decotto di Nekker", "Decotto", "Novizio", 14, "½ ora", { "Mutageno minore": 1, Quebrith: 1, "Corno di nekker": 1 }, "Più agile, più forte negli scontri a terra.", "Dura ore", 90],
+  ["Decotto di Lupo Mannaro", "Decotto", "Maestro", 18, "½ ora", { "Mutageno superiore": 1, Rebis: 2, Vermiglio: 1 }, "Le ferite si chiudono da sole durante la lotta.", "Dura ore", 260],
+  ["Decotto di Katakan", "Decotto", "Esperto", 16, "½ ora", { "Mutageno superiore": 1, Rebis: 2 }, "Il witcher si nutre del sangue dei nemici che ferisce.", "Dura ore", 220],
+  ["Decotto di Arachas", "Decotto", "Esperto", 16, "½ ora", { "Mutageno minore": 1, Fulgur: 1, Vitriolo: 1 }, "Più forte e più pesante: difficile da spostare.", "Dura ore", 150],
+  ["Olio Anti-Necrofagi", "Olio", "Novizio", 16, "15 minuti", { Vitriolo: 1, Caelum: 1, "Alcolico forte": 1 }, "+5 danni contro i necrofagi per mezz'ora.", "30 minuti", 40],
+  ["Olio Anti-Spettri", "Olio", "Novizio", 16, "15 minuti", { Sol: 1, Caelum: 1, "Alcolico forte": 1 }, "+5 danni contro gli spettri per mezz'ora.", "30 minuti", 45],
+  ["Olio Anti-Ibridi", "Olio", "Novizio", 16, "15 minuti", { Vermiglio: 1, Etere: 1, "Alcolico forte": 1 }, "+5 danni contro gli ibridi per mezz'ora.", "30 minuti", 45],
+  ["Olio Anti-Insettoidi", "Olio", "Novizio", 14, "15 minuti", { Quebrith: 1, Vitriolo: 1, "Alcolico forte": 1 }, "+5 danni contro gli insettoidi per mezz'ora.", "30 minuti", 35],
+  ["Olio Anti-Vampiri", "Olio", "Esperto", 16, "15 minuti", { Sol: 2, Rebis: 1, "Alcolico forte": 1 }, "+5 danni contro i vampiri per mezz'ora.", "30 minuti", 60],
+  ["Olio Anti-Maledetti", "Olio", "Esperto", 16, "15 minuti", { Sol: 1, Hydragenum: 1, "Alcolico forte": 1 }, "+5 danni contro i maledetti per mezz'ora.", "30 minuti", 55],
+  ["Olio Anti-Orchi", "Olio", "Novizio", 15, "15 minuti", { Vermiglio: 1, Quebrith: 1, "Alcolico forte": 1 }, "+5 danni contro troll, nekker e altri ogroidi per mezz'ora.", "30 minuti", 40],
+  ["Olio Anti-Dragonidi", "Olio", "Esperto", 16, "15 minuti", { Fulgur: 1, Vermiglio: 1, "Alcolico forte": 1 }, "+5 danni contro viverne, basilischi e altri dragonidi per mezz'ora.", "30 minuti", 60],
+  ["Olio Anti-Relitti", "Olio", "Maestro", 16, "15 minuti", { Sol: 1, Caelum: 1, Etere: 1, "Alcolico forte": 1 }, "+5 danni contro leshen, demoni e altri relitti per mezz'ora.", "30 minuti", 75],
+  ["Olio Anti-Costrutti", "Olio", "Esperto", 16, "15 minuti", { Fulgur: 1, Vitriolo: 1, "Alcolico forte": 1 }, "+5 danni contro golem e altri costrutti per mezz'ora.", "30 minuti", 55],
+  ["Olio Anti-Elementali", "Olio", "Esperto", 16, "15 minuti", { Sol: 1, Fulgur: 1, "Alcolico forte": 1 }, "+5 danni contro gli elementali per mezz'ora.", "30 minuti", 60],
+  ["Veleno dell'Impiccato", "Olio", "Esperto", 16, "15 minuti", { Caelum: 2, Vitriolo: 1, "Alcolico forte": 1 }, "+5 danni contro gli umanoidi. Ai Leoni è vietato usarlo in città.", "30 minuti", 50],
+  ["Samum", "Bomba", "Novizio", 15, "½ ora", { Quebrith: 2, Fulgur: 1 }, "Un lampo accecante e un tuono che stordisce.", "Un uso", 45],
+  ["Mitraglia", "Bomba", "Esperto", 17, "½ ora", { Quebrith: 3, "Lingotto di ferro": 1 }, "Esplode in schegge. Pericolosa per chiunque sia vicino.", "Un uso", 70],
+  ["Vento del Nord", "Bomba", "Esperto", 17, "½ ora", { Caelum: 2, Fulgur: 1, Etere: 1 }, "Una nube gelida che congela chi ci sta dentro.", "Un uso", 80],
+  ["Polvere Lunare", "Bomba", "Esperto", 16, "½ ora", { Sol: 2, "Lingotto d'argento": 1 }, "Polvere d'argento che impedisce ai mostri di trasformarsi o di svanire.", "Un uso", 90],
+  ["Sogno di Drago", "Bomba", "Maestro", 18, "1 ora", { Quebrith: 2, Hydragenum: 2 }, "Una nube di gas che esplode al primo fuoco.", "Un uso", 110],
+  ["Bomba di Dimeritium", "Bomba", "Maestro", 20, "1 ora", { Dimeritium: 1, Quebrith: 2 }, "Una nube che blocca la magia. La Corona sa sempre chi l'ha fatta.", "Un uso", 260],
+  ["Erbe Anestetiche", "Rimedio", "Novizio", 12, "5 round", { Caelum: 1, Sol: 1 }, "Calmano il dolore: un medico può operare senza che il paziente urli.", "1 ora", 18],
+  ["Fluido Sterilizzante", "Rimedio", "Novizio", 12, "5 round", { Vitriolo: 1, "Alcolico forte": 1 }, "Pulisce le ferite e tiene lontana l'infezione.", "Un uso", 33],
+  ["Polvere Coagulante", "Rimedio", "Novizio", 12, "5 round", { Rebis: 1, Vitriolo: 1 }, "Ferma un'emorragia in pochi istanti.", "Un uso", 30],
+  ["Sali da Fiuto", "Rimedio", "Novizio", 14, "10 minuti", { Quebrith: 1, Etere: 1 }, "Svegliano chi è svenuto. Molto richiesti alle feste delle Case.", "Un uso", 37],
+  ["Inchiostro Invisibile", "Varie", "Novizio", 11, "5 round", { Hydragenum: 1, Caelum: 1 }, "Si legge solo scaldando la carta. Le lettere dei Corvaith sono tutte così.", "Permanente", 22],
+  ["Allucinogeno", "Veleno", "Novizio", 12, "5 round", { Rebis: 1, Hydragenum: 1 }, "Visioni, paure, risate senza motivo.", "1 ora", 47],
+  ["Lacrime di Moglie", "Rimedio", "Novizio", 14, "10 minuti", { Sol: 1, Etere: 1 }, "Fa passare la sbornia all'istante. Il nome è una storia lunga.", "Un uso", 28],
+  ["Respiro di Succube", "Veleno", "Novizio", 14, "10 minuti", { Hydragenum: 2 }, "Un afrodisiaco potente. Usarlo su qualcuno senza dirlo è un reato a Cintra.", "1 ora", 30],
+  ["Cloroformio", "Veleno", "Esperto", 16, "15 minuti", { Caelum: 2, Etere: 1 }, "Un panno sul viso, e il bersaglio dorme.", "Un uso", 54],
+  ["Colla Alchemica", "Varie", "Esperto", 15, "10 minuti", { Vitriolo: 1, Vermiglio: 1, Rebis: 1 }, "Incolla qualsiasi cosa a qualsiasi cosa.", "Permanente", 52],
+  ["Fuoco Rapido", "Bomba", "Esperto", 16, "15 minuti", { Quebrith: 2, Fulgur: 1 }, "Un liquido che prende fuoco a contatto con l'aria.", "Un uso", 67],
+  ["Soluzione Acida", "Veleno", "Esperto", 16, "15 minuti", { Vitriolo: 2, Quebrith: 1 }, "Scioglie serrature, catene e pelle.", "Un uso", 84],
+  ["Veleno Nero", "Veleno", "Esperto", 15, "10 minuti", { Caelum: 1, Vitriolo: 1, Rebis: 1 }, "Un veleno lento, quasi impossibile da riconoscere.", "Un uso", 67],
+  ["Fisstech", "Veleno", "Maestro", 18, "30 minuti", { Hydragenum: 2, Fulgur: 1, Etere: 1 }, "La droga bianca dei porti. A Cintra è vietata, e si trova ovunque.", "Un uso", 120],
+  ["Fuoco Zerrikaniano", "Bomba", "Maestro", 17, "15 minuti", { Quebrith: 3, Sol: 1 }, "Un fuoco che l'acqua non spegne.", "Un uso", 97],
+  ["Lacrime di Talgar", "Veleno", "Maestro", 20, "30 minuti", { Caelum: 2, Hydragenum: 1, "Belladonna": 1 }, "Il veleno dei re. Nessuno sapeva che fosse nella coppa.", "Un uso", 118],
+  ["Elisir di Pantagran", "Rimedio", "Maestro", 17, "15 minuti", { Sol: 2, Vitriolo: 1, Vermiglio: 1 }, "Cura quasi ogni malattia conosciuta.", "Un uso", 100],
+  ["Spada di ferro cintrana", "Schema d'arma", "Novizio", 14, "1 giorno", { "Lingotto di ferro": 3, "Pelle conciata": 1 }, "La spada della Guardia del Leone. Vedi le armi.", "Arma", 200],
+  ["Lama di Kaer Leòn", "Schema d'arma", "Maestro", 20, "4 giorni", { "Acciaio di Cintra": 3, "Ferro meteorico": 1, "Pelle conciata": 1 }, "La spada d'acciaio dei Leoni. Si forgia solo a Kaer Leòn.", "Arma", 900],
+  ["Zanna d'argento del Leone", "Schema d'arma", "Maestro", 20, "4 giorni", { "Lingotto d'argento": 3, "Acciaio di Cintra": 1, "Pelle conciata": 1 }, "La spada d'argento dei Leoni, con la testa di leone sul pomolo.", "Arma", 1100],
+  ["Balestra a mano", "Schema d'arma", "Esperto", 16, "2 giorni", { "Lingotto di ferro": 1, "Legno di frassino": 1, "Corda di budello": 1 }, "Piccola, precisa, da nascondere sotto il mantello.", "Arma", 300],
+  ["Arco lungo di tasso", "Schema d'arma", "Esperto", 16, "2 giorni", { "Legno di tasso": 2, "Corda di budello": 1 }, "Un arco elfico, alto quanto chi lo usa.", "Arma", 350],
+  ["Brigantina", "Schema d'armatura", "Esperto", 16, "3 giorni", { "Lingotto di ferro": 3, "Cuoio indurito": 2, "Tela cerata": 1 }, "Placche cucite dentro una giubba. L'armatura dei mercenari del porto.", "Armatura", 400],
+  ["Giubba del Leone", "Schema d'armatura", "Maestro", 18, "4 giorni", { "Acciaio di Cintra": 2, "Cuoio indurito": 2, "Pelle di drowner": 1 }, "L'armatura media dei witcher di Kaer Leòn, leggera e resistente.", "Armatura", 800],
+  ["Mantello di seta viola", "Schema d'oggetto", "Esperto", 15, "2 giorni", { "Seta viola": 2 }, "Il mantello di chi vuole farsi notare alla Rocca.", "Abito", 160],
+  ["Telecomunicatore", "Schema d'oggetto", "Maestro", 20, "1 settimana", { "Gemma grezza": 2, "Argento vivo": 1 }, "Lo strumento dei maghi per parlarsi a distanza. Serve la Patente.", "Oggetto", 600],
+];
+/* armi: [nome, categoria, danno, tipo, affidabilita', mani, prezzo, nota] */
+var AR = [
+  ["Pugnale", "Lame corte", "1d6+2", "Perforazione", 10, "1", 50, "Libero in città. Tutti ne hanno uno."],
+  ["Stiletto dei Corvaith", "Lame corte", "1d6+4", "Perforazione", 10, "1", 180, "Sottile come un ago. Si nasconde in una manica."],
+  ["Coltello da marinaio", "Lame corte", "1d6+1", "Taglio", 15, "1", 30, "Per le corde. E per tutto il resto."],
+  ["Spada di ferro cintrana", "Spade", "2d6+2", "Taglio", 10, "1", 200, "La spada d'ordinanza della Guardia del Leone."],
+  ["Sciabola di Skellige", "Spade", "2d6+4", "Taglio", 10, "1", 300, "Curva e pesante, per gli arrembaggi."],
+  ["Spada lunga delle Case", "Spade", "3d6", "Taglio", 15, "1-2", 600, "Una spada da cavaliere, con lo stemma della casata inciso alla guardia."],
+  ["Spada di Toussaint", "Spade", "2d6+3", "Perforazione", 10, "1", 450, "Elegante, sottile, da duello. Di moda sul Colle."],
+  ["Lama di Kaer Leòn", "Spade dei witcher", "4d6", "Taglio", 15, "1-2", 900, "La spada d'acciaio dei Leoni, contro uomini e bestie."],
+  ["Zanna d'argento del Leone", "Spade dei witcher", "1d6+2 (4d6 ai mostri)", "Taglio", 10, "1-2", 1100, "La spada d'argento dei Leoni. Contro i mostri è letale, contro gli uomini quasi inutile."],
+  ["Spada d'argento antica", "Spade dei witcher", "1d6+2 (3d6+2 ai mostri)", "Taglio", 10, "1-2", 1300, "Delle scuole antiche. Ne restano poche, e hanno tutte un nome."],
+  ["Ascia da battaglia", "Asce e mazze", "3d6", "Taglio", 10, "2", 250, "L'arma dei mercenari skelligesi."],
+  ["Mazza ferrata", "Asce e mazze", "2d6+3", "Botta", 15, "1", 160, "Non taglia, ma l'armatura non la ferma."],
+  ["Martello da guerra", "Asce e mazze", "4d6", "Botta", 15, "2", 400, "Pesante e lento. Un colpo basta."],
+  ["Bastone ferrato", "Armi in asta", "1d6+3", "Botta", 15, "2", 40, "L'arma dei viandanti, dei druidi e dei maghi."],
+  ["Lancia", "Armi in asta", "3d6", "Perforazione", 10, "2", 120, "Tiene il nemico a distanza."],
+  ["Alabarda della Guardia", "Armi in asta", "3d6+3", "Taglio", 15, "2", 300, "L'arma dei mantelli viola alle porte della città."],
+  ["Arco corto", "Archi", "2d6", "Perforazione", 10, "2", 100, "Per la caccia nella Valle."],
+  ["Arco lungo di tasso", "Archi", "4d6", "Perforazione", 10, "2", 350, "Elfico, potente, difficile da tendere."],
+  ["Balestra a mano", "Balestre", "2d6+2", "Perforazione", 10, "1", 300, "Piccola, precisa, da nascondere."],
+  ["Balestra pesante", "Balestre", "4d6+2", "Perforazione", 15, "2", 500, "Trapassa le piastre. Si ricarica in eterno."],
+  ["Coltelli da lancio", "Da lancio", "1d6", "Perforazione", 5, "1", 15, "Prezzo a coltello. I bardi li usano nei numeri da fiera."],
+  ["Pugni", "Rissa", "1d6", "Botta", 0, "-", 0, "Più la FIS del personaggio."],
+];
+/* armature: [nome, dove, PA, ingombro, prezzo, nota] */
+var AM = [
+  ["Cappuccio di feltro", "Testa", 2, "0", 30, "Tiene il freddo, ferma poco altro."],
+  ["Elmo aperto", "Testa", 8, "0", 150, "L'elmo della Guardia del Leone, con la cresta viola."],
+  ["Elmo chiuso", "Testa", 14, "-1", 500, "Da cavaliere. Non si vede niente, non si sente niente."],
+  ["Giubba imbottita", "Torso", 3, "0", 60, "Lino a strati. La indossano tutti, sotto tutto."],
+  ["Giaco di cuoio", "Torso", 5, "0", 120, "Leggero e silenzioso: lo preferiscono ladri e bardi."],
+  ["Brigantina", "Torso", 10, "-1", 400, "Placche cucite in una giubba. L'armatura dei mercenari."],
+  ["Cotta di maglia", "Torso", 12, "-1", 600, "Anelli di ferro, dalle spalle alle ginocchia."],
+  ["Giubba del Leone", "Torso", 12, "0", 800, "L'armatura media dei witcher di Kaer Leòn: protegge come la maglia, pesa come il cuoio."],
+  ["Corazza a piastre", "Torso", 18, "-2", 1500, "Dei cavalieri delle Case. Chi la porta non corre e non nuota."],
+  ["Brache di cuoio", "Gambe", 4, "0", 80, "Per cavalcare e camminare."],
+  ["Gambali di maglia", "Gambe", 10, "-1", 350, "Con le ginocchiere di ferro."],
+  ["Schinieri a piastre", "Gambe", 16, "-2", 900, "Da abbinare alla corazza, per chi può permetterseli."],
+  ["Brocchiere", "Scudo", 8, "0", 60, "Piccolo e rotondo, si porta alla cintura."],
+  ["Scudo a goccia", "Scudo", 14, "-1", 180, "Con il leone dipinto sopra, per la Guardia."],
+  ["Mantello di seta viola", "Abito", 0, "0", 160, "Non protegge da niente, ma alla Rocca apre le porte."],
+];
+/* le Sette Case: chiave, nome, campo, carica, motto, sede, carica nel regno, capo, persone, alleati, rivali, testo */
+var HO = [
+  ["leonmar", "Leonmar", "#4f3570", "#d9dbe2", "lions", "Dal mare, il ruggito", "La Rocca di Cintra", "La Corona",
+    "La regina Elowen I, ventisei anni",
+    "Il duca Cassian Leonmar, zio della regina ed ex Lord Protettore; la principessa Ysmay, sorella minore, quindici anni e già troppo popolare",
+    "Morvenna, Ardael", "Varn",
+    "La casa reale. Discendono dalla vecchia stirpe di Cintra per un ramo cadetto: quando la linea principale si spense, nel 1263, i Leonmar erano in esilio alle Skellige. Tornarono con le navi nella Notte dei Leoni. Tre leoni d'argento in campo viola: uno per la terra, uno per il mare, uno per il popolo."],
+  ["morvenna", "Morvenna", "#24504c", "#d9dbe2", "ship", "Il mare non dimentica", "La Torre delle Maree, sul Molo Alto", "L'Ammiragliato",
+    "L'ammiraglia Sigrun Morvenna",
+    "Il capitano Ivar Morvenna, figlio maggiore, che non ha mai perso una nave e una scommessa; Brenna Morvenna, vedova di guerra e cassiera della flotta",
+    "Leonmar, le Skellige", "Ostrade",
+    "Metà sangue cintrano e metà skelligese, comandano la flotta e il porto. Furono le loro navi a portare a casa i Leonmar nel 1296. Ricchi di onore e di debiti, sono amatissimi dai moli e trattati da pirati sul Colle."],
+  ["dunbrae", "Dunbrae", "#e4e1d8", "#5f7f32", "gooseberry", "Chi semina, resta", "Villa Uvaspina, nella Valle dell'Abbondanza", "Il Granaio del Regno",
+    "Lady Maelis Dunbrae",
+    "Ser Tobiah Dunbrae, cugino e capo delle guardie della Valle; Rhosyn Dunbrae, giovane erede, appassionata di erbe e di alchimia più del dovuto",
+    "Ardael, la gilda dei mercanti di grano", "Corvaith",
+    "Signori della Valle dell'Abbondanza: grano, frutteti, vigne e uvaspina. Sfamano Cintra e lo ricordano a tutti. La Fiera dell'Abbondanza, a fine estate, è la loro festa, e dal 1325 le luci sopra la Valle sono il loro problema."],
+  ["corvaith", "Corvaith", "#e4e1d8", "#1c1a20", "raven", "Vediamo, e taciamo", "Il Palazzo delle Chiavi, sul Colle", "La Cancelleria e la Giustizia",
+    "Il cancelliere Oswin Corvaith",
+    "Dama Liesel Corvaith, che dirige gli archivi e non dimentica una data; Aldric Corvaith, giudice della Corte Alta; e molti nipoti di cui nessuno conosce il mestiere",
+    "Leonmar, finché conviene", "Dunbrae, Varn",
+    "Tengono i sigilli, i tribunali e gli archivi. Ufficialmente custodiscono la legge; ufficiosamente sanno tutto di tutti. Il loro corvo nero sta su campo d'argento, e a Cintra si dice che ogni corvo sul tetto lavori per loro."],
+  ["ardael", "Ardael", "#1c1a20", "#c2a9df", "lilac", "Fiorisce due volte", "I Giardini di Ardael, ai margini dei Tigli", "La Diplomazia e le Arti",
+    "Dama Isolde aep Ardael, mezzelfa, centoquaranta anni",
+    "Caerwyn Ardael, ambasciatore a Dol Blathanna; Sefa Ardael, magistra della Torre Lilla e sua patrona segreta",
+    "Leonmar, Dunbrae, la Torre Lilla", "Varn",
+    "Una casa con sangue elfico nelle vene, legata da secoli al Popolo Antico. Hanno pagato la Torre Lilla, proteggono il Quartiere dei Tigli e organizzano le feste più belle del regno. Il ramo di lillà sul loro stemma ha dato il colore alla Torre."],
+  ["varn", "Varn", "#6e2626", "#d9dbe2", "tower", "Né un passo indietro", "La Fortezza di Marnadal, sulla Marca del Sud", "La Marca e l'Esercito",
+    "Il margravio Darek Varn",
+    "Dama Agnieszka Varn, comandante della cavalleria; Teodor Varn, figlio cadetto, mandato a Kaer Leòn a dodici anni e tornato witcher",
+    "Nessuno, dichiaratamente", "Ardael, Corvaith, Leonmar",
+    "Custodi della frontiera meridionale, sull'Amell, contro Nilfgaard. Hanno combattuto ogni giorno della Guerra del Leone e non perdonano a nessuno di non averlo fatto. Nel 1317 persero l'Ammiragliato per una storia di grano venduto all'Impero: dicono che fosse una calunnia."],
+  ["ostrade", "Ostrade", "#24324f", "#d9dbe2", "scales", "Ogni debito si paga", "La Loggia Ostrade, nel Quartiere delle Logge", "Il Tesoro",
+    "Madonna Beatrix Ostrade",
+    "Matteo Ostrade, il figlio che gestisce le cambiali con i nani; Lavinia Ostrade, nipote, sposata con un Morvenna per motivi che nessuno ha capito",
+    "Le banche naniche, la gilda degli orafi", "Morvenna",
+    "La casa più giovane: mercanti di Novigrad trasferiti a Cintra dopo il Grande Incendio del 1311, nobilitati nel 1314 per aver prestato alla Corona l'oro della ricostruzione. Metà della nobiltà ha un debito con loro, e l'altra metà lo avrà."],
+];
+/* i quartieri di Cintra: chiave, nome, sezione, testo, luoghi */
+var DI = [
+  ["rocca", "La Rocca", "65123541", "Il castello in cima alla scogliera, con la Sala dei Leoni dove siede il Consiglio. Torri di pietra chiara, stendardi viola, la Guardia Reale.", "Sala dei Leoni, Giardino della Regina, Torre del Sigillo, Prigioni Vecchie"],
+  ["colle", "Il Colle delle Case", "65123541", "I palazzi delle Sette Case, uno accanto all'altro, ognuno con il suo stemma sul portone e le sue spie alle finestre.", "Palazzo delle Chiavi, Torre delle Maree (vista dal Colle), Loggia dei Balli, Piazza delle Fontane"],
+  ["tempio", "Il Tempio di Melitele", "65123542", "Il tempio più grande del Continente, con l'Ospitale dove si curano i poveri e i witcher feriti.", "Ospitale, Orti delle Sacerdotesse, Cappella dei Marinai"],
+  ["citta", "La Città Bassa", "65123542", "Il cuore della città: mercati, gilde, taverne e la Borsa del grano dove si riunisce l'Assemblea delle Piazze.", "Piazza del Leone, Borsa del grano, Strada dei Martelli, Vicolo degli Speziali, Mercato del Lunedì, Locanda dei Tre Leoni"],
+  ["logge", "Il Quartiere delle Logge", "65123542", "Banche, case di cambio, notai e uffici delle compagnie mercantili. Nato dopo il Grande Incendio di Novigrad.", "Loggia Ostrade, Banco Giancardi, Casa dei Notai"],
+  ["tigli", "Il Quartiere dei Tigli", "65123542", "Il quartiere elfico, all'ombra di tigli vecchi di secoli. La Carta del Leone, qui, è scritta anche in Lingua Antica.", "Giardini di Ardael, Vicolo dei Tigli, la Fontana delle Rondini"],
+  ["porto", "Il Porto e i Moli", "65123542", "Navi di ogni regno, scaricatori, marinai di Skellige, la bacheca dei contratti alla Porta del Mare.", "Porta del Mare, Molo Alto, Molo Nero, Taverna dell'Ancora Storta, Mercato del Pesce"],
+  ["foce", "Il Borgo della Foce", "65123542", "Dove lo Yaruga incontra il mare: concerie, palafitte, contrabbandieri e la bottega della Vedova Merle. La Guardia ci viene in coppia.", "Concerie, Bottega della Vedova Merle, Palafitte, il Ponte Marcio"],
+  ["porta", "Il Borgo della Porta", "65123542", "La porta di terra, con le stalle, le locande delle carovane e la strada per la Valle e per il Sud.", "Porta di Terra, Stalle Reali, Locanda del Viandante, Strada della Valle"],
+  ["torre", "L'Isola della Torre Lilla", "65123543", "L'accademia di magia, su uno scoglio nella baia, collegata alla città dal ponte dei Dodici Archi che si alza al tramonto.", "Ponte dei Dodici Archi, i Tre Chiostri, la Biblioteca (quarto piano chiuso), il Faro"],
+  ["kaer", "Kaer Leòn", "65123544", "A mezza giornata di cavallo verso nord, sulle scogliere: la Scuola del Leone.", "Cortile delle Prove, Sentiero dei Pendoli, Fonte di Kaer Leòn, la Sala dei Medaglioni"],
+  ["valle", "La Valle dell'Abbondanza", "65123545", "Verso l'interno, lungo lo Yaruga: campi, frutteti, uvaspina, villaggi e, da un anno, luci nel cielo.", "Villa Uvaspina, Marnadal, il Cerchio di Pietre, il Bosco di Gwyn, i villaggi di Orzo e Merla"],
+];
+/* il bestiario: nome, famiglia, minaccia, dove, debolezze, cosa se ne ricava, testo, nota a margine */
+var BE = [
+  ["Affogatore", "Necrofagi", "Bassa", "Moli, canali, la Foce", "Olio Anti-Necrofagi, Igni, bomba Samum", "Pelle di drowner, Mutageno minore", "Cadaveri d'annegato diventati cacciatori. Escono dall'acqua al tramonto, in branco.", "Mai combatterli con i piedi in acqua. Mai."],
+  ["Ghoul", "Necrofagi", "Media", "Campi di Marnadal, cimiteri", "Olio Anti-Necrofagi, Aard", "Mutageno minore, Corno di nekker", "Si nutrono dei morti dei campi di battaglia. Dopo la Guerra del Leone, Marnadal ne era piena.", "Quando urlano, chiamano gli altri."],
+  ["Nekker", "Ogroidi", "Bassa", "Boschi e grotte della Valle", "Olio Anti-Orchi, bomba Mitraglia", "Corno di nekker, Mutageno minore", "Piccoli, svelti, vivono in colonie sotto terra. Uno è un fastidio, venti sono un funerale.", "Si brucia il nido, o tornano."],
+  ["Spettro di mezzogiorno", "Spettri", "Media", "Campi della Valle, d'estate", "Yrden, Olio Anti-Spettri, Polvere Lunare", "Polvere di spettro", "Lo spirito di una sposa morta il giorno delle nozze. Appare nei campi quando il sole è a picco.", "Cerca l'oggetto che la lega al mondo. Poi, argento."],
+  ["Spettro di mezzanotte", "Spettri", "Media", "Cimiteri, rovine, la Rocca Vecchia", "Yrden, Olio Anti-Spettri", "Polvere di spettro", "La sorella notturna dello spettro di mezzogiorno. Si mostra solo alla luce della luna.", "Senza Yrden non la tocchi nemmeno."],
+  ["Sirena", "Ibridi", "Media", "Scogli a sud del porto", "Aard (le fa cadere in acqua), Olio Anti-Ibridi", "Squame di sirena", "Bellissime da lontano, terribili da vicino. Cantano ai marinai, e i marinai ci cascano.", "Tapparsi le orecchie è inutile: cantano anche nella testa."],
+  ["Grifone", "Ibridi", "Alta", "Scogliere a nord, attorno a Kaer Leòn", "Aard per abbatterlo, balestre, Olio Anti-Ibridi", "Sangue di grifone, Mutageno superiore", "Metà leone e metà aquila. Il simbolo di una vecchia scuola, e la prova finale di molti allievi del Leone.", "Mira alle ali. Un grifone a terra è mezzo grifone."],
+  ["Arpia", "Ibridi", "Bassa", "Rupi lungo la costa", "Frecce, Olio Anti-Ibridi", "Mutageno minore", "Rubano tutto ciò che luccica. Una colonia di arpie è una gazza moltiplicata per cinquanta.", "Si combattono al riparo."],
+  ["Arachas", "Insettoidi", "Alta", "Paludi della Foce", "Igni, Olio Anti-Insettoidi, bomba Vento del Nord", "Ali di fiammifero, Mutageno minore", "Un ragno corazzato grande come un carro. Il veleno uccide in un'ora.", "Rigogolo Dorato prima di entrare nella palude."],
+  ["Viverna", "Dragonidi", "Alta", "Montagne a sud, verso la Marca", "Balestre, Olio Anti-Dragonidi", "Mutageno superiore", "Un drago piccolo, stupido e affamato. Non sputa fuoco, ma la coda è avvelenata.", "Tenersi sotto, mai davanti."],
+  ["Basilisco", "Dragonidi", "Alta", "Rovine e cantine abbandonate", "Igni, Quen, specchi", "Mutageno superiore", "Il suo veleno trasforma il sangue in pietra. La storia dello sguardo è una leggenda, il veleno no.", "Le cantine della Rocca Vecchia andrebbero controllate."],
+  ["Bruxa", "Vampiri", "Mortale", "Ovunque ci siano feste e sangue", "Olio Anti-Vampiri, Sangue Nero, Polvere Lunare", "Mutageno superiore", "Un vampiro superiore che sembra una bella donna. Ama i giovani, le feste e la musica.", "Se il padrone di casa non mangia mai al banchetto, fai attenzione."],
+  ["Katakan", "Vampiri", "Alta", "Borgo della Foce, di notte", "Olio Anti-Vampiri, Polvere Lunare", "Mutageno superiore", "Un vampiro che diventa invisibile. Uccide in silenzio e lascia i corpi asciutti.", "Polvere Lunare, e poi resta schiena al muro."],
+  ["Lupo mannaro", "Maledetti", "Alta", "Villaggi della Valle", "Olio Anti-Maledetti, argento, la luna", "Mutageno superiore", "Un uomo maledetto che diventa bestia. Di giorno è un vicino qualunque.", "Prima di ucciderlo, chiediti se si può spezzare la maledizione."],
+  ["Striga", "Maledetti", "Mortale", "Nessuno lo sa, ancora", "Argento, resistere fino all'alba", "Mutageno superiore", "Una bambina maledetta prima di nascere, che diventa mostro. A Cintra non se ne vede una da cent'anni.", "Una notte nel suo sepolcro, e la maledizione si spezza. Forse."],
+  ["Leshen", "Relitti", "Mortale", "Il Bosco di Gwyn, nella Valle", "Olio Anti-Relitti, fuoco, trovare il suo segno", "Mutageno superiore, Legno di tasso", "Lo spirito del bosco, con il cranio di cervo e i corvi. Protegge il suo bosco da chi lo taglia.", "Ha sempre un marchiato tra la gente del villaggio. Trova lui."],
+  ["Demonio", "Relitti", "Mortale", "Boschi profondi a nord", "Olio Anti-Relitti, Quen", "Mutageno superiore", "Un relitto enorme con le corna e un terzo occhio che ipnotizza.", "Spegnere il terzo occhio prima di tutto il resto."],
+  ["Golem", "Costrutti", "Alta", "Torre Lilla, rovine di maghi", "Olio Anti-Costrutti, Dimeritium", "Cuore di elementale", "Un servo di pietra o di ferro creato con un rituale. Obbedisce, e non si stanca.", "Il suo padrone è il vero problema."],
+  ["Elementale di terra", "Elementali", "Mortale", "Dove un mago ha sbagliato qualcosa", "Dimeritium, Olio Anti-Elementali", "Cuore di elementale", "Pietra viva, chiamata da un rituale. Da un anno ne sono apparsi due nella Valle.", "La bomba di Dimeritium lo spegne. Una sola, se va bene."],
+  ["Troll di roccia", "Ogroidi", "Media", "Ponti e guadi dello Yaruga", "Olio Anti-Orchi, birra", "Mutageno minore", "Grande, lento, parla male e conta peggio. Molti troll non sono cattivi: chiedono solo il pedaggio.", "Prima di combattere, prova a contrattare."],
+  ["Doppler", "Ibridi", "Media", "In città, nei panni di chiunque", "Argento, Polvere Lunare", "Niente: un doppler non si fa a pezzi", "Un mutaforma che prende l'aspetto di chi vuole. A Cintra ce n'è almeno uno, dice la Guardia.", "Ce n'è uno che fa il mercante di stoffe alle Logge. Non lo dire a nessuno."],
+  ["Le luci della Valle", "Sconosciuto", "Sconosciuta", "Cielo sopra la Valle dell'Abbondanza", "Nessuno lo sa", "Polvere di fata?", "Dal 1325, nelle notti senza luna, luci pallide scendono sulla Valle. Il bestiame si agita, i bambini sognano, qualcuno scompare.", "Non sono fuochi fatui. Non sono spettri. Il Vecchio Leone dice di non averle mai viste in cento anni."],
+];
+/* Lingua Antica: si accende nei messaggi */
+var EL = [
+  ["Aen Seidhe", "gli elfi del Continente"], ["Aen Elle", "gli elfi di un altro mondo"], ["Dh'oine", "umani (detto dagli elfi)"],
+  ["Vatt'ghern", "witcher"], ["Gwynbleidd", "Lupo Bianco"], ["Zireael", "rondine"], ["Hen Ichaer", "Sangue Antico"],
+  ["Tedd Deireadh", "il Tempo della Fine"], ["Dol Blathanna", "la Valle dei Fiori"], ["Glaeddyv", "spada"], ["Va faill", "addio"],
+  ["Cáemm", "vieni"], ["Bloede", "maledetto (imprecazione)"], ["Scoia'tael", "gli Scoiattoli"], ["Seidhe", "elfo"],
+];
+/* le professioni: chiave (come in vill.js), abilita' esclusiva [nome, stat, testo], vigore, abilita', rami [[nome, gradini]], a Cintra, inizio magico */
+var PR = {
+  armigero: [["Duro come una Roccia", "FIS", "Quando i Punti Salute arrivano a zero, l'armigero può restare in piedi e combattere ancora."], 0,
+    ["5 abilità di combattimento a scelta", "Sopravvivenza", "Coraggio", "Prestanza", "Intimidire", "Eludere"],
+    [["Il Tiratore", "Gittata Superiore, Tiro Doppio, Mira Precisa"], ["Il Cacciatore di Taglie", "Segugio, Tranelli, Accortezza Tattica"], ["Il Massacratore", "Furia, Zweihand, Irriducibile"]],
+    "La Guardia del Leone, le compagnie del porto, le guardie delle Case, i veterani della Marca.", ""],
+  artigiano: [["Riparare", "MAN", "Rimette in sesto armi e armature rotte, anche senza una forgia vera."], 0,
+    ["Manifattura", "Commercio", "Atletica", "Tempra", "Prestanza", "Scaltrezza", "Belle Arti", "Alchimia", "Istruzione", "Persuasione"],
+    [["Il Mastro di Forgia", "Ampio Catalogo, Qualificato, Mastro Artigiano"], ["L'Alchimista", "Farmacia Mentale, Doppia Dose, Assuefazione"], ["Il Perfezionatore", "Miglioramento, Rivestimento d'Argento, Localizzare"]],
+    "Le quattordici gilde, la Strada dei Martelli, il Vicolo degli Speziali.", ""],
+  bardo: [["Artista di Strada", "EMP", "Un'esibizione in piazza: monete, notizie, e ogni tanto un ammiratore."], 0,
+    ["Carisma", "Inganno", "Esibirsi", "Lingua (una a scelta)", "Sensibilità", "Persuasione", "Scaltrezza", "Belle Arti", "Seduzione", "Etichetta"],
+    [["La Fama", "Grande Ritorno, Attrarre la Folla, Buon Amico"], ["L'Informatore", "Confondersi, Diffondere la Parola, Adattarsi"], ["Il Manipolatore", "Avvelenare il Pozzo, Pungolare, Tu Quoque Brute"]],
+    "Le taverne dei moli, le feste del Colle, i cantastorie della Piazza del Leone.", ""],
+  criminale: [["Paranoico Esperto", "INT", "Sente quando qualcosa non va: un'imboscata, una trappola, uno sguardo di troppo."], 0,
+    ["Rapidità di Mano", "Scassinare", "Scaltrezza", "Falsificare", "Inganno", "Nascondersi", "Intimidire", "Lame Corte", "Atletica", "Accortezza"],
+    [["Il Ladro", "Tastare l'Area, Chiave Mentale, Stare Basso"], ["Il Capobanda", "Punto Debole, Marchiato, Adunare"], ["L'Assassino", "Mira Accurata, Occhio Cavato, Colpo dell'Assassino"]],
+    "Il Borgo della Foce, i contrabbandieri di Skellige, chi lavora per i Corvaith e chi contro.", ""],
+  mago: [["Arte del Mago", "INT", "Riconosce la magia, i maghi e gli oggetti incantati, e sa da dove vengono."], 5,
+    ["Sensibilità", "Lanciare Incantesimi", "Intessere Fatture", "Resistere alla Magia", "Armi in Asta", "Istruzione", "Officiare Rituali", "Etichetta", "Seduzione", "Eleganza"],
+    [["Il Politico", "Intrigo, Malelingue, Risorse"], ["Lo Scienziato", "Ingegneria Inversa, Distillazione, Mutare"], ["L'Arcimago", "In Contatto, Immutabile, Magia Ampliata"]],
+    "La Torre Lilla, le corti delle Sette Case, e chi si nasconde senza Patente.", "5 incantesimi da novizio, 1 rituale da novizio, 1 fattura di pericolo basso"],
+  medico: [["Mani Guaritrici", "MAN", "Cura le ferite critiche e opera dove un altro farebbe solo danni."], 0,
+    ["Resistere a Coercizioni", "Carisma", "Etichetta", "Coraggio", "Sensibilità", "Sopravvivenza", "Commercio", "Deduzione", "Lame Corte", "Alchimia"],
+    [["Il Chirurgo", "Diagnosi, Analisi, Chirurgia Efficace"], ["L'Erborista", "Tenda Sanatorio, Improvvisare, Rimedio Erboristico"], ["L'Anatomista", "Ferita Sanguinante, Macello Pratico, Menomare"]],
+    "L'Ospitale di Melitele, i barbieri del porto, i medici di corte.", ""],
+  mercante: [["Cosmopolita", "INT", "Conosce qualcuno in ogni città, e sa che cosa si vende e dove."], 0,
+    ["Carisma", "Lame Corte", "Istruzione", "Lingue (due a scelta)", "Scaltrezza", "Commercio", "Persuasione", "Sensibilità", "Gioco d'Azzardo", "Resistere a Coercizioni"],
+    [["Il Sensale", "Opzioni, Cattivo Affare, Promessa"], ["Il Contatto", "Uccellini, Informatore, Mappa del Tesoro"], ["Lo Havekar", "Ammanicato, Ricettazione, Debito del Guerriero"]],
+    "La Loggia degli Ostrade, le carovane per il Sud, i banchi del Mercato del Lunedì.", ""],
+  prete: [["Iniziato degli Dei", "EMP", "La gente del suo culto lo ascolta, lo aiuta e lo protegge."], 2,
+    ["Officiare Rituali", "Autorità", "Coraggio", "Sensibilità", "Intessere Fatture", "Pronto Soccorso", "Carisma", "Sopravvivenza", "Insegnamento", "Lanciare Incantesimi"],
+    [["Il Predicatore", "Potere Divino, Sovranità Divina, Precognizione"], ["Il Druido", "Sintonia con la Natura, Leggere la Natura, Patto Animale"], ["Il Fanatico", "Rituali di Sangue, Fervore, Parola di Dio"]],
+    "Il Tempio di Melitele, le cappelle dei marinai, i predicatori del Fuoco Eterno.", "2 invocazioni da novizio, 1 rituale da novizio"],
+  druido: [["Rito della Quercia e del Vischio", "INT", "Un rito che lega il druido al suo bosco e ai suoi Circoli."], 2,
+    ["Accortezza", "Bestiario", "Insegnamento", "Intessere Fatture", "Lanciare Incantesimi", "Officiare Rituali", "Persuasione", "Pronto Soccorso", "Sopravvivenza", "Tempra"],
+    [["Il Saggio Mistico", "Guaritore di Bestie, Leggere la Natura, Bosco Sacro"], ["Il Militante", "Sangue e Ossa, Patto Animale, Guardiano del Bosco"], ["Il Custode del Sapere", "Sintonia con la Natura e i gradini del Circolo"]],
+    "I Circoli della Valle dell'Abbondanza, il Bosco di Gwyn, il Cerchio di Pietre.", "2 invocazioni da novizio, 2 rituali da novizio, 2 fatture di pericolo basso"],
+  witcher: [["Arte del Witcher", "INT", "Il sapere dei witcher: tracce, mostri, pozioni e medaglione."], 2,
+    ["Accortezza", "Deduzione", "Lanciare Incantesimi", "Alchimia", "Eludere", "Sopravvivenza", "Scherma", "Atletica", "Nascondersi", "Cavalcare"],
+    [["Il Guerriero Magico", "Meditazione, Fonte Magica, Eliotropo"], ["Il Mutante", "Stomaco di Ferro, Frenesia, Trasmutazione"], ["Lo Sterminatore", "Parare Frecce, Colpo Repentino, Turbine"]],
+    "Kaer Leòn, i Contratti della Corona, la Porta del Mare.", "I cinque Segni fondamentali"],
+};
+/* le abilita' per statistica */
+var SK = {
+  INT: ["Accortezza", "Bestiario", "Commercio", "Deduzione", "Etichetta", "Insegnamento", "Istruzione", "Lingua Antica", "Lingua Comune", "Lingua Nanica", "Scaltrezza", "Sopravvivenza", "Tattica"],
+  RIF: ["Armi in Asta", "Cavalcare", "Eludere", "Lame Corte", "Mischia", "Navigazione", "Rissa", "Scherma"],
+  DES: ["Archi", "Atletica", "Balestre", "Nascondersi", "Rapidità di Mano"],
+  FIS: ["Prestanza", "Tempra"],
+  EMP: ["Autorità", "Belle Arti", "Carisma", "Eleganza", "Esibirsi", "Gioco d'Azzardo", "Inganno", "Persuasione", "Seduzione", "Sensibilità"],
+  MAN: ["Alchimia", "Camuffare", "Costruire Trappole", "Falsificare", "Manifattura", "Pronto Soccorso", "Scassinare"],
+  VOL: ["Coraggio", "Intessere Fatture", "Intimidire", "Lanciare Incantesimi", "Officiare Rituali", "Resistere a Coercizioni", "Resistere alla Magia"],
+};
+var RA = {
+  umano: ["Umano", "Affidabile, Ingegno, Cocciuto"],
+  elfo: ["Elfo", "Occhio d'artista, Arcieri nati, Legame con la natura"],
+  nano: ["Nano", "Duro come la roccia, Occhio da mercante, Forza e muscoli"],
+  witcher: ["Witcher", "Sensi potenziati, Smorzamento emotivo, Riflessi fulminei"],
+};
+  function o(a, keys) {
+    return a.map(function (r) {
+      var x = {};
+      keys.forEach(function (k, i) {
+        x[k] = r[i];
+      });
+      return x;
+    });
+  }
+  window.WZ_DATA = {
+    spells: o(SP, ["n", "t", "g", "lv", "c", "r", "d", "def", "x", "src"]),
+    subs: SUB,
+    comps: o(CO, ["n", "cat", "s", "r", "w", "p", "x"]),
+    recipes: o(RE, ["n", "t", "lv", "cd", "tm", "ing", "x", "dur", "p"]),
+    weapons: o(AR, ["n", "cat", "dmg", "ty", "rel", "h", "p", "x"]),
+    armour: o(AM, ["n", "loc", "pa", "enc", "p", "x"]),
+    houses: o(HO, ["k", "n", "field", "charge", "glyph", "motto", "seat", "office", "head", "people", "allies", "rivals", "x"]),
+    districts: o(DI, ["k", "n", "f", "x", "places"]),
+    beasts: o(BE, ["n", "fam", "th", "w", "weak", "loot", "x", "note"]),
+    elder: EL,
+    profs: PR,
+    skills: SK,
+    races: RA,
+  };
+})();
+
+/* =====================================================================
+   LILAC & GOOSEBERRIES - il Tomo a diapositive e i suoi strumenti
+   Ogni capitolo del manuale e' una discussione nella sezione Il Tomo. Il primo messaggio si
+   scrive in BBCode normale: [b]Titolo[/b] su una riga da sola apre una diapositiva,
+   "- [b]Voce[/b]: testo" diventa una scheda, "> testo" una nota, {{nome}} uno strumento.
+   Il testo resta un messaggio qualunque: si modifica come sempre, la grafica fa il resto.
+   Strumenti: mappa, casate, costruttore, professioni, statistiche, abilita, dadi,
+   catalogo (incantesimi, segni, rituali, fatture, componenti, ricette, armi, armature),
+   banco, cambio, bestiario, glossario.
+   Ovunque nel forum: [tomo=capitolo#parte]testo[/tomo], [lettera=...], [contratto=...],
+   [canzone=...] e le parole in Lingua Antica che si accendono al passaggio.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    H = d.documentElement,
+    B = d.body,
+    C = window.WG_CONFIG || {},
+    T = C.tomo || {},
+    D = window.WZ_DATA || {};
+  if (!B || H.classList.contains("lg-tomo-on")) return;
+  H.classList.add("lg-tomo-on");
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"];
+  function q(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function qa(s, r) {
+    return Array.prototype.slice.call((r || d).querySelectorAll(s));
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function slug(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+  function photo(id, w) {
+    return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&auto=format&fit=crop" : "";
+  }
+  function store(k, v) {
+    try {
+      if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null");
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+    return null;
+  }
+  var CH = (T.chapters || []).map(function (c, i) {
+    return { t: String(c[0]), s: c[1], title: c[2], kick: c[3], img: c[4], n: i + 1 };
+  });
+  var BY = {};
+  CH.forEach(function (c) {
+    BY[c.s] = c;
+  });
+  function chapterHref(sl, an) {
+    var c = BY[sl];
+    return c ? "/?t=" + c.t + (an ? "#" + an : "") : "/?f=" + (T.section || "");
+  }
+  function tid() {
+    return (location.search.match(/[?&]t=(\d+)/) || [])[1] || "";
+  }
+  var CUR = null;
+  CH.forEach(function (c) {
+    if (c.t === tid()) CUR = c;
+  });
+
+  /* ---------- gli stemmi delle Sette Case, disegnati in codice ---------- */
+  function lionHead(cx, cy, r, f, c) {
+    var p = [];
+    for (var i = 0; i < 24; i++) {
+      var a = (Math.PI * 2 * i) / 24 - Math.PI / 2,
+        rr = i % 2 ? r * 0.74 : r;
+      p.push((cx + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr).toFixed(1));
+    }
+    return (
+      '<polygon points="' + p.join(" ") + '" fill="' + c + '"/>' +
+      '<circle cx="' + cx + '" cy="' + (cy + r * 0.05) + '" r="' + (r * 0.5).toFixed(1) + '" fill="' + f + '"/>' +
+      '<path d="M' + (cx - r * 0.22) + " " + (cy - r * 0.06) + "h" + r * 0.12 + "M" + (cx + r * 0.1) + " " + (cy - r * 0.06) + "h" + r * 0.12 + '" stroke="' + c + '" stroke-width="' + (r * 0.09).toFixed(2) + '" stroke-linecap="round"/>' +
+      '<path d="M' + (cx - r * 0.12) + " " + (cy + r * 0.14) + "h" + r * 0.24 + "l-" + r * 0.12 + " " + r * 0.14 + 'z" fill="' + c + '"/>'
+    );
+  }
+  var GLYPH = {
+    lions: function (f, c) {
+      return lionHead(22, 23, 9, f, c) + lionHead(42, 23, 9, f, c) + lionHead(32, 42, 9, f, c);
+    },
+    ship: function (f, c) {
+      return (
+        '<path d="M14 38h36l-6 8H20z" fill="' + c + '"/><path d="M32 12v26" stroke="' + c + '" stroke-width="2"/>' +
+        '<path d="M34 15c9 6 9 14 0 20z" fill="' + c + '"/><path d="M30 17c-8 5-8 12 0 17z" fill="' + c + '" opacity=".75"/>' +
+        '<path d="M12 52c4-3 6-3 10 0s6 3 10 0 6-3 10 0 6 3 10 0" fill="none" stroke="' + c + '" stroke-width="2"/>'
+      );
+    },
+    gooseberry: function (f, c) {
+      var b = function (x, y, r) {
+        return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/><path d="M' + x + " " + (y - r + 1.5) + "v" + (r * 2 - 3) + "M" + (x - r * 0.55) + " " + (y - r * 0.6) + "q" + r * 0.4 + " " + r * 0.6 + " 0 " + r * 1.2 + "M" + (x + r * 0.55) + " " + (y - r * 0.6) + "q-" + r * 0.4 + " " + r * 0.6 + " 0 " + r * 1.2 + '" stroke="' + f + '" stroke-width=".9" fill="none" opacity=".8"/>';
+      };
+      return (
+        '<path d="M32 10c-1 8 2 14 0 22M32 22c-5 3-8 8-8 12M32 22c5 2 8 7 8 10" stroke="' + c + '" stroke-width="2" fill="none"/>' +
+        '<path d="M33 15c6-6 14-5 17 0-6 4-12 4-17 0z" fill="' + c + '"/>' + b(24, 40, 7) + b(40, 38, 7) + b(32, 51, 6.5)
+      );
+    },
+    raven: function (f, c) {
+      return (
+        '<path d="M12 42c7-1 11-7 16-10l3-8c2-4 6-6 10-4l7 3-7 2c1 6-2 12-8 15l7 11-4 1-7-10c-6 2-12 2-17 0z" fill="' + c + '"/>' +
+        '<circle cx="39" cy="22.5" r="1.3" fill="' + f + '"/>'
+      );
+    },
+    lilac: function (f, c) {
+      var o = '<path d="M32 50V18M32 44c-6-1-10 2-12 6 5 1 9 0 12-6zM32 40c6-1 10 2 12 6-5 1-9 0-12-6z" stroke="' + c + '" stroke-width="2" fill="' + c + '"/>',
+        rows = [[13, 1], [18.5, 2], [24, 3], [29.5, 2], [35, 1]];
+      rows.forEach(function (r) {
+        for (var i = 0; i < r[1]; i++) o += '<circle cx="' + (32 + (i - (r[1] - 1) / 2) * 6.2) + '" cy="' + r[0] + '" r="3.1" fill="' + c + '"/>';
+      });
+      return o;
+    },
+    tower: function (f, c) {
+      return (
+        '<path d="M22 54V26h-3v-9h5v4h4v-4h8v4h4v-4h5v9h-3v28z" fill="' + c + '"/>' +
+        '<path d="M28.5 54v-8a3.5 3.5 0 0 1 7 0v8z" fill="' + f + '"/><rect x="30.5" y="29" width="3" height="6" rx="1.5" fill="' + f + '"/>'
+      );
+    },
+    scales: function (f, c) {
+      return (
+        '<path d="M32 14v34M15 22h34M24 52h16M17 22l-6 14M17 22l6 14M47 22l-6 14M47 22l6 14" stroke="' + c + '" stroke-width="2" fill="none"/>' +
+        '<path d="M9 36h16a8 5 0 0 1-16 0zM39 36h16a8 5 0 0 1-16 0z" fill="' + c + '"/><circle cx="32" cy="13" r="2.5" fill="' + c + '"/>'
+      );
+    },
+  };
+  function arms(h, size) {
+    var f = h.field,
+      c = h.charge,
+      shield = "M6 5h52v28c0 15-11 23-26 27C17 56 6 48 6 33z";
+    return (
+      '<svg class="lg-arms" viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '" aria-hidden="true">' +
+      '<path d="' + shield + '" fill="' + f + '"/>' +
+      (GLYPH[h.glyph] ? GLYPH[h.glyph](f, c) : "") +
+      '<path d="' + shield + '" fill="none" stroke="#b9bcc6" stroke-width="2"/><path d="M9.5 8.5h45v24.5c0 13-9.5 20-22.5 23.6C19 53 9.5 46 9.5 33z" fill="none" stroke="#b9bcc6" stroke-width=".6" opacity=".7"/></svg>'
+    );
+  }
+  window.WZ_ARMS = arms;
+
+  /* =====================================================================
+     1. IL CAPITOLO A DIAPOSITIVE
+     ===================================================================== */
+  function lines(cell) {
+    var out = [],
+      cur = "";
+    function push() {
+      out.push({ h: cur });
+      cur = "";
+    }
+    Array.prototype.slice.call(cell.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) cur += esc(n.nodeValue);
+      else if (n.nodeName === "BR") push();
+      else if (n.nodeType === 1 && /^(DIV|TABLE|PRE|BLOCKQUOTE|UL|OL|P|H\d)$/.test(n.nodeName)) {
+        if (cur.replace(/&nbsp;|\s/g, "")) push();
+        else cur = "";
+        if (n.nodeName === "P") {
+          out.push({ h: n.innerHTML });
+          return;
+        }
+        out.push({ raw: n });
+      } else if (n.nodeType === 1) cur += n.outerHTML;
+    });
+    if (cur) push();
+    return out;
+  }
+  function plain(h) {
+    var t = d.createElement("div");
+    t.innerHTML = h;
+    return (t.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function build(cell) {
+    var L = lines(cell),
+      secs = [],
+      s = null,
+      intro = { parts: [] };
+    function part(p) {
+      (s || intro).parts.push(p);
+    }
+    L.forEach(function (l) {
+      if (l.raw) return part({ raw: l.raw });
+      var h = l.h.replace(/^\s+|\s+$/g, ""),
+        t = plain(h);
+      if (!t) return part({ gap: 1 });
+      var hm = h.match(/^<b>([\s\S]+)<\/b>$/i);
+      if (hm && plain(hm[1]) === t && t.length < 70) {
+        s = { title: t, id: slug(t), parts: [] };
+        secs.push(s);
+        return;
+      }
+      var wm = t.match(/^\{\{\s*([a-zà-ù]+)(?:\s+([a-zà-ù ]+?))?\s*\}\}$/i);
+      if (wm) return part({ w: wm[1].toLowerCase(), a: (wm[2] || "").toLowerCase() });
+      if (/^(-|•)\s+/.test(t)) return part({ li: h.replace(/^(\s|&nbsp;)*(-|•)\s+/, "") });
+      if (/^(&gt;|>)\s?/.test(h)) return part({ note: h.replace(/^(&gt;|>)\s?/, "") });
+      part({ p: h });
+    });
+    return { intro: intro, secs: secs };
+  }
+  function partsHtml(parts) {
+    var h = "",
+      list = [];
+    function flush() {
+      if (!list.length) return;
+      var terms = list.every(function (x) {
+        return /^<b>[^<]{1,70}<\/b>\s*:/.test(x);
+      });
+      if (terms && list.length > 1) {
+        var years = list.every(function (x) {
+          return /^<b>\d{3,4}<\/b>/.test(x);
+        });
+        h +=
+          '<div class="lg-terms' + (years ? " is-years" : "") + '">' +
+          list
+            .map(function (x) {
+              var m = x.match(/^<b>([^<]+)<\/b>\s*:\s*([\s\S]*)$/);
+              return '<div class="lg-term" data-t="' + esc(slug(m[1])) + '"><b>' + m[1] + "</b><p>" + m[2] + "</p></div>";
+            })
+            .join("") +
+          "</div>";
+      } else
+        h +=
+          '<ul class="lg-list">' +
+          list
+            .map(function (x) {
+              return "<li>" + x + "</li>";
+            })
+            .join("") +
+          "</ul>";
+      list = [];
+    }
+    parts.forEach(function (p) {
+      if (p.li) return list.push(p.li);
+      flush();
+      if (p.gap) return;
+      if (p.w) h += '<div class="lg-w" data-w="' + esc(p.w) + '" data-a="' + esc(p.a) + '"></div>';
+      else if (p.note) h += '<p class="lg-note">' + p.note + "</p>";
+      else if (p.p) h += "<p>" + p.p + "</p>";
+      else if (p.raw) {
+        var box = d.createElement("div");
+        box.className = "lg-raw";
+        box.appendChild(p.raw.cloneNode(true));
+        h += box.outerHTML;
+      }
+    });
+    flush();
+    return h;
+  }
+  function strip(cur) {
+    return (
+      '<nav class="lg-tm-strip" aria-label="Tutti i capitoli del Tomo">' +
+      CH.map(function (c) {
+        return (
+          '<a class="' + (cur && c.t === cur.t ? "is-on" : "") + '" href="/?t=' + c.t + '" style="--img:url(\'' + esc(photo(c.img, 420)) + "')\">" +
+          "<span>" + ROMAN[c.n] + "</span><b>" + esc(c.title) + "</b><small>" + esc(c.kick) + "</small></a>"
+        );
+      }).join("") +
+      "</nav>"
+    );
+  }
+  function inTomo() {
+    return T.section && new RegExp("(^|\\s)f" + T.section + "(\\s|$)").test(B.className);
+  }
+  function chapter() {
+    if (B.id !== "topic" || !inTomo()) return;
+    var li = q(".topic li.post");
+    if (!li || li.classList.contains("lg-tm-post")) return;
+    var tbl = q("tr.center > td.right table.color", li) || q("table.color", li);
+    if (!tbl) return;
+    var cell = qa("td", tbl).sort(function (a, b) {
+      return (b.textContent || "").length - (a.textContent || "").length;
+    })[0];
+    if (!cell || !(cell.textContent || "").trim()) return;
+    var c = CUR || { n: 0, title: "", kick: "", img: "", s: "" },
+      doc = build(cell),
+      title = c.title || ((q(".mtitle h1, h1.mtitle") || {}).textContent || "Il Tomo").trim();
+    if (!doc.secs.length) doc.secs.push({ title: title, id: "inizio", parts: doc.intro.parts.splice(0) });
+    var n = doc.secs.length,
+      i0 = CH.indexOf(c),
+      prev = i0 > 0 ? CH[i0 - 1] : null,
+      next = i0 >= 0 && i0 < CH.length - 1 ? CH[i0 + 1] : null;
+    var h =
+      '<div class="lg-tomo" data-ch="' + esc(c.s) + '">' +
+      '<header class="lg-tm-hero"' + (c.img ? " style=\"--img:url('" + esc(photo(c.img, 1800)) + "')\"" : "") + ">" +
+      '<p class="lg-tm-tc"><span>Il Tomo</span>' + (c.n ? "<span>Capitolo " + ROMAN[c.n] + " di " + ROMAN[CH.length] + "</span>" : "") + "<span>" + n + (n === 1 ? " parte" : " parti") + "</span></p>" +
+      '<div class="lg-tm-t"><h2>' + esc(title) + "</h2>" + (c.kick ? '<p class="lg-tm-sub">' + esc(c.kick) + "</p>" : "") + "</div></header>" +
+      (doc.intro.parts.length ? '<div class="lg-tm-intro">' + partsHtml(doc.intro.parts) + "</div>" : "") +
+      '<div class="lg-tm-body">' +
+      '<nav class="lg-tm-idx" aria-label="Le parti del capitolo"><p>Le parti</p><ol>' +
+      doc.secs
+        .map(function (s, i) {
+          return '<li><a href="#' + s.id + '" data-i="' + i + '"><span>' + String(i + 1).padStart(2, "0") + "</span>" + esc(s.title) + "</a></li>";
+        })
+        .join("") +
+      "</ol></nav>" +
+      '<div class="lg-tm-deck" tabindex="-1">' +
+      doc.secs
+        .map(function (s, i) {
+          return '<section class="lg-tm-slide" id="' + s.id + '" data-i="' + i + '"><p class="lg-tm-num">' + String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0") + "</p><h3>" + esc(s.title) + "</h3>" + partsHtml(s.parts) + "</section>";
+        })
+        .join("") +
+      '<div class="lg-tm-ctrl"><button type="button" class="is-prev" aria-label="Parte precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Indietro</span></button>' +
+      '<div class="lg-tm-prog"><b class="lg-tm-c">01</b><i><s></s></i><b>' + String(n).padStart(2, "0") + "</b></div>" +
+      '<button type="button" class="is-next" aria-label="Parte successiva"><span>Avanti</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
+      "</div></div>" +
+      '<footer class="lg-tm-foot">' +
+      (prev ? '<a class="is-prev" href="/?t=' + prev.t + '"><small>&larr; Capitolo ' + ROMAN[prev.n] + "</small><b>" + esc(prev.title) + "</b></a>" : "<span></span>") +
+      (next ? '<a class="is-next" href="/?t=' + next.t + '"><small>Capitolo ' + ROMAN[next.n] + " &rarr;</small><b>" + esc(next.title) + "</b></a>" : "<span></span>") +
+      "</footer>" + strip(c) + "</div>";
+    li.classList.add("lg-tm-post", "al3-is-sheet");
+    var wrap = d.createElement("div");
+    wrap.className = "lg-tm-wrap";
+    wrap.innerHTML = h;
+    tbl.parentNode.insertBefore(wrap, tbl);
+    tbl.style.display = "none";
+    tbl.classList.add("al3-hide");
+    H.classList.add("lg-tm-on");
+    links(wrap);
+    mountAll(wrap);
+    deck(wrap);
+  }
+  function deck(root) {
+    var slides = qa(".lg-tm-slide", root),
+      idx = qa(".lg-tm-idx a", root),
+      dk = q(".lg-tm-deck", root),
+      cnt = q(".lg-tm-c", root),
+      bar = q(".lg-tm-prog s", root),
+      bp = q(".lg-tm-ctrl .is-prev", root),
+      bn = q(".lg-tm-ctrl .is-next", root),
+      cur = -1;
+    function go(i, how) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      if (i === cur) return;
+      var dir = i > cur ? "is-fwd" : "is-back";
+      slides.forEach(function (s, k) {
+        s.classList.toggle("is-on", k === i);
+        s.classList.remove("is-fwd", "is-back");
+        if (k === i && cur >= 0 && !RM) s.classList.add(dir);
+        s.setAttribute("aria-hidden", k === i ? "false" : "true");
+      });
+      idx.forEach(function (a, k) {
+        a.classList.toggle("is-on", k === i);
+        if (k === i) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      cur = i;
+      cnt.textContent = String(i + 1).padStart(2, "0");
+      bar.style.transform = "scaleX(" + ((i + 1) / slides.length).toFixed(3) + ")";
+      bp.disabled = i === 0;
+      bn.disabled = i === slides.length - 1;
+      if (how !== "init" && history.replaceState) history.replaceState(null, "", "#" + slides[i].id);
+      if (how && how !== "init") {
+        var r = dk.getBoundingClientRect();
+        if (r.top < 60 || r.top > innerHeight * 0.6) window.scrollTo({ top: scrollY + r.top - 90, behavior: RM ? "auto" : "smooth" });
+      }
+    }
+    function byId(id) {
+      for (var k = 0; k < slides.length; k++) if (slides[k].id === id) return k;
+      /* un'ancora dentro una diapositiva (per esempio una casata) */
+      var el = id ? q('[id="' + id.replace(/"/g, "") + '"], [data-t="' + id.replace(/"/g, "") + '"]', root) : null,
+        s = el && el.closest ? el.closest(".lg-tm-slide") : null;
+      return s ? +s.getAttribute("data-i") : -1;
+    }
+    root.lgGo = function (id) {
+      var k = byId(id);
+      if (k >= 0) {
+        go(k, "link");
+        var el = q('[data-t="' + id + '"]', slides[k]) || q('[data-hk="' + id + '"]', slides[k]);
+        if (el && el.click && el.hasAttribute("data-hk")) el.click();
+      }
+      return k >= 0;
+    };
+    idx.forEach(function (a, k) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        go(k, "idx");
+      });
+    });
+    bp.addEventListener("click", function () {
+      go(cur - 1, "btn");
+    });
+    bn.addEventListener("click", function () {
+      go(cur + 1, "btn");
+    });
+    d.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.nodeName)))) return;
+      if (e.key === "ArrowRight") go(cur + 1, "key");
+      else if (e.key === "ArrowLeft") go(cur - 1, "key");
+    });
+    var sx = 0,
+      sy = 0;
+    dk.addEventListener(
+      "touchstart",
+      function (e) {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    dk.addEventListener(
+      "touchend",
+      function (e) {
+        var t = e.changedTouches[0],
+          dx = t.clientX - sx,
+          dy = t.clientY - sy;
+        if (Math.abs(dx) > 70 && Math.abs(dy) < 45 && !(e.target.closest && e.target.closest(".lg-w"))) go(cur + (dx < 0 ? 1 : -1), "swipe");
+      },
+      { passive: true },
+    );
+    window.addEventListener("hashchange", function () {
+      var k = byId(location.hash.slice(1));
+      if (k >= 0) go(k, "hash");
+    });
+    var k0 = byId(decodeURIComponent(location.hash.slice(1)));
+    go(k0 >= 0 ? k0 : 0, "init");
+    if (k0 >= 0) root.lgGo(decodeURIComponent(location.hash.slice(1)));
+  }
+
+  /* la pagina della sezione: la pellicola dei capitoli in cima */
+  function index() {
+    if (B.id !== "forum" || !T.section || !new RegExp("[?&]f=" + T.section + "(&|$)").test(location.search) || q(".lg-tm-index")) return;
+    var host = q(".forum") || q(".mainbg");
+    if (!host || !CH.length) return;
+    var box = d.createElement("section");
+    box.className = "lg-tm-index";
+    box.innerHTML =
+      '<header><p class="lg-tm-tc"><span>Il Tomo</span><span>' + CH.length + ' capitoli</span><span>da leggere prima di entrare in scena</span></p><h2>Il manuale di Cintra</h2><p>Ogni capitolo si sfoglia come una sequenza di diapositive: frecce, tastiera o un dito sullo schermo.</p></header>' +
+      strip(null);
+    host.parentNode.insertBefore(box, host);
+  }
+
+  /* =====================================================================
+     2. I CODICI NEI MESSAGGI: [tomo], [lettera], [contratto], [canzone]
+     ===================================================================== */
+  var TAGS = /\[(tomo|lettera|contratto|canzone)(?:=([^\]]*))?\]/i;
+  function bbcodes() {
+    if (B.id !== "topic" && B.id !== "send" && B.id !== "board") return;
+    qa("li.post, .lg-tomo, .wz-home, .preview, #preview").forEach(function (root) {
+      var w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT),
+        t,
+        hosts = [];
+      while ((t = w.nextNode())) {
+        if (!TAGS.test(t.nodeValue)) continue;
+        var el = t.parentNode,
+          m = t.nodeValue.match(TAGS),
+          close = "[/" + m[1].toLowerCase() + "]";
+        while (el && el !== root.parentNode && (el.textContent || "").toLowerCase().indexOf(close) < 0) el = el.parentNode;
+        if (el && hosts.indexOf(el) < 0 && !(el.closest && el.closest("textarea, pre, code, .code, .lg-raw"))) hosts.push(el);
+      }
+      hosts.forEach(function (el) {
+        var h = el.innerHTML,
+          o = h;
+        h = h.replace(/\[tomo=([a-z0-9-]+)(?:#([a-z0-9-]+))?\]([\s\S]*?)\[\/tomo\]/gi, function (_, s, a, txt) {
+          return '<a class="lg-tl" href="' + chapterHref(s.toLowerCase(), a) + '" data-s="' + esc(s.toLowerCase()) + '" data-a="' + esc(a || "") + '">' + txt + "</a>";
+        });
+        h = h.replace(/\[lettera(?:=([^\]|]*)(?:\|([^\]]*))?)?\]([\s\S]*?)\[\/lettera\]/gi, function (_, to, at, txt) {
+          return (
+            '<div class="lg-letter"><div class="lg-letter-p">' +
+            (at ? '<p class="lg-letter-at">' + at + "</p>" : "") +
+            (to ? '<p class="lg-letter-to">' + to + "</p>" : "") +
+            '<div class="lg-letter-x">' + txt.replace(/^(\s|<br\s*\/?>)+|(\s|<br\s*\/?>)+$/gi, "") + '</div></div><span class="lg-seal" aria-hidden="true"></span></div>'
+          );
+        });
+        h = h.replace(/\[contratto(?:=([^\]|]*)(?:\|([^\]]*))?)?\]([\s\S]*?)\[\/contratto\]/gi, function (_, ti, pay, txt) {
+          return (
+            '<div class="lg-contract"><p class="lg-ct-k">Contratto &middot; Porta del Mare</p><h4>' + (ti || "Cercasi witcher") + "</h4>" +
+            '<div class="lg-ct-x">' + txt.replace(/^(\s|<br\s*\/?>)+|(\s|<br\s*\/?>)+$/gi, "") + "</div>" +
+            (pay ? '<p class="lg-ct-pay"><small>Ricompensa</small><b>' + pay + "</b></p>" : "") + '<i class="lg-ct-nail" aria-hidden="true"></i></div>'
+          );
+        });
+        h = h.replace(/\[canzone(?:=([^\]]*))?\]([\s\S]*?)\[\/canzone\]/gi, function (_, ti, txt) {
+          return '<div class="lg-song">' + (ti ? "<h4>" + ti + "</h4>" : "") + '<div class="lg-song-x">' + txt.replace(/^(\s|<br\s*\/?>)+|(\s|<br\s*\/?>)+$/gi, "") + "</div></div>";
+        });
+        if (h !== o) {
+          el.innerHTML = h;
+          links(el);
+        }
+      });
+    });
+  }
+  function links(root) {
+    qa("a.lg-tl", root).forEach(function (a) {
+      if (a.getAttribute("data-on")) return;
+      a.setAttribute("data-on", "1");
+      a.addEventListener("click", function (e) {
+        var s = a.getAttribute("data-s"),
+          an = a.getAttribute("data-a"),
+          tm = a.closest(".lg-tomo");
+        if (tm && tm.getAttribute("data-ch") === s && tm.lgGo) {
+          e.preventDefault();
+          if (!an || !tm.lgGo(an)) tm.lgGo(q(".lg-tm-slide", tm).id);
+        }
+      });
+    });
+  }
+
+  /* le parole in Lingua Antica si accendono al passaggio (solo nei messaggi) */
+  var ELR = null;
+  function elder() {
+    if (B.id !== "topic" || !D.elder) return;
+    if (!ELR)
+      ELR = new RegExp(
+        "(^|[^\\wÀ-ÿ'’])(" +
+          D.elder
+            .map(function (e) {
+              return e[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]");
+            })
+            .sort(function (a, b) {
+              return b.length - a.length;
+            })
+            .join("|") +
+          ")(?![\\wÀ-ÿ])",
+        "i",
+      );
+    var map = {};
+    D.elder.forEach(function (e) {
+      map[e[0].toLowerCase().replace(/’/g, "'")] = e[1];
+    });
+    qa("li.post .color td, li.post .lg-tm-slide, li.post [class*='story'], li.post [class*='post-text']").forEach(function (root) {
+      if (root.getAttribute("data-el")) return;
+      root.setAttribute("data-el", "1");
+      var w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT),
+        t,
+        list = [];
+      while ((t = w.nextNode())) if (ELR.test(t.nodeValue) && !(t.parentNode.closest && t.parentNode.closest("a, abbr, code, pre, textarea, .lg-term b, h2, h3, h4, button"))) list.push(t);
+      list.forEach(function (tn) {
+        var s = tn.nodeValue,
+          frag = d.createDocumentFragment(),
+          m,
+          guard = 0;
+        while ((m = s.match(ELR)) && guard++ < 20) {
+          var i = m.index + m[1].length;
+          frag.appendChild(d.createTextNode(s.slice(0, i)));
+          var ab = d.createElement("abbr");
+          ab.className = "lg-el";
+          ab.title = "Lingua Antica: " + (map[m[2].toLowerCase().replace(/’/g, "'")] || "");
+          ab.textContent = m[2];
+          frag.appendChild(ab);
+          s = s.slice(i + m[2].length);
+        }
+        frag.appendChild(d.createTextNode(s));
+        tn.parentNode.replaceChild(frag, tn);
+      });
+    });
+  }
+
+  /* =====================================================================
+     3. GLI STRUMENTI
+     ===================================================================== */
+  function mountAll(root) {
+    qa(".lg-w", root).forEach(function (w) {
+      if (w.getAttribute("data-on")) return;
+      w.setAttribute("data-on", "1");
+      var f = W[w.getAttribute("data-w")];
+      if (!f) {
+        w.innerHTML = '<p class="lg-w-miss">Strumento non trovato: ' + esc(w.getAttribute("data-w")) + "</p>";
+        return;
+      }
+      try {
+        f(w, w.getAttribute("data-a") || "");
+      } catch (e) {
+        w.innerHTML = '<p class="lg-w-miss">Questo strumento non si &egrave; caricato. Ricarica la pagina.</p>';
+      }
+    });
+  }
+  function chip(t, cls) {
+    return '<span class="lg-chip' + (cls ? " " + cls : "") + '">' + t + "</span>";
+  }
+  function sel(name, label, opts) {
+    return (
+      '<label class="lg-f"><small>' + label + '</small><select data-f="' + name + '"><option value="">Tutti</option>' +
+      opts
+        .map(function (o) {
+          return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+        })
+        .join("") +
+      "</select></label>"
+    );
+  }
+  function uniq(a) {
+    var o = [];
+    a.forEach(function (x) {
+      if (x != null && x !== "" && o.indexOf(x) < 0) o.push(x);
+    });
+    return o;
+  }
+  function sectionHref(f) {
+    return f ? "/?f=" + f : "#";
+  }
+  var W = {};
+
+  /* ---------- la mappa di Cintra ---------- */
+  var MAP = {
+    rocca: "M118 92 L210 70 L268 96 L262 168 L196 186 L128 168 Z",
+    colle: "M268 96 L388 84 L430 120 L418 196 L330 206 L262 168 Z",
+    tempio: "M430 120 L528 112 L556 158 L530 222 L418 196 Z",
+    tigli: "M528 112 L640 120 L664 196 L620 246 L540 236 L530 222 L556 158 Z",
+    porta: "M640 120 L790 118 L816 202 L760 252 L664 196 Z",
+    citta: "M196 186 L262 168 L330 206 L418 196 L530 222 L540 236 L520 318 L408 340 L292 326 L230 286 Z",
+    logge: "M540 236 L620 246 L664 196 L760 252 L728 316 L620 336 L520 318 Z",
+    porto: "M128 168 L196 186 L230 286 L292 326 L408 340 L398 392 L250 404 L150 362 L104 268 Z",
+    foce: "M408 340 L520 318 L620 336 L728 316 L780 370 L700 430 L560 440 L430 420 L398 392 Z",
+  };
+  var LBL = { rocca: [192, 128], colle: [344, 146], tempio: [486, 166], tigli: [594, 184], porta: [728, 186], citta: [386, 266], logge: [630, 290], porto: [214, 330], foce: [590, 384] };
+  W.mappa = function (w) {
+    var DI = D.districts || [],
+      by = {};
+    DI.forEach(function (x) {
+      by[x.k] = x;
+    });
+    var svg =
+      '<svg class="lg-map-svg" viewBox="0 0 900 600" role="img" aria-label="Mappa di Cintra">' +
+      '<defs><pattern id="lgw" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q4-3 8 0t8 0" fill="none" class="lg-map-wv"/></pattern></defs>' +
+      '<rect class="lg-map-sea" x="0" y="0" width="900" height="600"/><rect x="0" y="0" width="900" height="600" fill="url(#lgw)" opacity=".5"/>' +
+      '<path class="lg-map-land" d="M90 40 L900 30 L900 330 L820 360 L780 370 L700 430 L560 440 L430 420 L398 392 L250 404 L150 362 L104 268 L80 160 Z"/>' +
+      '<path class="lg-map-river" d="M900 250 C840 270 820 320 790 350 C760 380 740 410 720 470 C700 520 700 560 690 600"/>' +
+      '<path class="lg-map-road" d="M790 160 L900 140"/><path class="lg-map-road" d="M210 70 L180 0"/>' +
+      '<path class="lg-map-bridge" d="M170 380 L150 470"/>' +
+      Object.keys(MAP)
+        .map(function (k) {
+          return '<path class="lg-map-d" data-k="' + k + '" d="' + MAP[k] + '" tabindex="0" role="button" aria-label="' + esc((by[k] || {}).n || k) + '"/>';
+        })
+        .join("") +
+      '<g class="lg-map-d is-isle" data-k="torre" tabindex="0" role="button" aria-label="Isola della Torre Lilla"><ellipse cx="138" cy="500" rx="58" ry="40"/><circle cx="138" cy="492" r="9" class="lg-map-tw"/></g>' +
+      Object.keys(LBL)
+        .map(function (k) {
+          return '<text class="lg-map-l" x="' + LBL[k][0] + '" y="' + LBL[k][1] + '">' + esc(((by[k] || {}).n || k).replace(/^(Il|La|L'|I) /, "")) + "</text>";
+        })
+        .join("") +
+      '<text class="lg-map-l is-i" x="138" y="556">Torre Lilla</text>' +
+      '<g class="lg-map-out" data-k="kaer" tabindex="0" role="button"><path d="M150 34 L180 6 L210 34" /><text x="220" y="26">Kaer Le&ograve;n &middot; mezza giornata a nord</text></g>' +
+      '<g class="lg-map-out" data-k="valle" tabindex="0" role="button"><path d="M842 120 L878 140 L842 160"/><text x="836" y="104" text-anchor="end">Valle dell&rsquo;Abbondanza &rarr;</text></g>' +
+      '<text class="lg-map-sea-l" x="430" y="520">Mare</text><text class="lg-map-sea-l is-r" x="770" y="520" transform="rotate(-62 770 520)">Yaruga</text>' +
+      '<g class="lg-map-rose" transform="translate(830 520)"><circle r="26"/><path d="M0-24L5 0 0 24-5 0z"/><text y="-30">N</text></g>' +
+      "</svg>";
+    w.className += " lg-map";
+    w.innerHTML = '<div class="lg-map-fig">' + svg + '</div><aside class="lg-map-info" aria-live="polite"><p class="lg-map-k">Tocca un quartiere</p><h4>Cintra</h4><p>Nove quartieri sulla scogliera, un&rsquo;isola nella baia e due strade che escono dalla citt&agrave;.</p></aside>';
+    var info = q(".lg-map-info", w);
+    function show(k) {
+      var x = by[k];
+      if (!x) return;
+      qa("[data-k]", w).forEach(function (p) {
+        p.classList.toggle("is-on", p.getAttribute("data-k") === k);
+      });
+      info.innerHTML =
+        '<p class="lg-map-k">' + (k === "kaer" || k === "valle" ? "Fuori citt&agrave;" : k === "torre" ? "Nella baia" : "Quartiere") + "</p><h4>" + esc(x.n) + "</h4><p>" + esc(x.x) + "</p>" +
+        '<p class="lg-map-pl"><small>Luoghi</small>' + x.places.split(", ").map(function (p) {
+          return chip(esc(p));
+        }).join("") + "</p>" +
+        '<a class="lg-btn" href="' + sectionHref(x.f) + '">Gioca qui &rarr;</a>';
+    }
+    qa("[data-k]", w).forEach(function (p) {
+      p.addEventListener("click", function () {
+        show(p.getAttribute("data-k"));
+      });
+      p.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          show(p.getAttribute("data-k"));
+        }
+      });
+    });
+  };
+
+  /* ---------- le Sette Case ---------- */
+  W.casate = function (w) {
+    var HO = D.houses || [];
+    w.className += " lg-houses";
+    w.innerHTML =
+      '<div class="lg-hs-row">' +
+      HO.map(function (h) {
+        return '<button type="button" class="lg-hs-b" data-hk="' + h.k + '" id="' + h.k + '" aria-label="Casa ' + esc(h.n) + '">' + arms(h, 72) + "<b>" + esc(h.n) + "</b><small>" + esc(h.office) + "</small></button>";
+      }).join("") +
+      '</div><article class="lg-hs-card"></article>';
+    var card = q(".lg-hs-card", w);
+    function show(k) {
+      var h = HO.filter(function (x) {
+        return x.k === k;
+      })[0];
+      if (!h) return;
+      qa(".lg-hs-b", w).forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-hk") === k);
+      });
+      card.style.setProperty("--hf", h.field);
+      card.style.setProperty("--hc", h.charge);
+      card.innerHTML =
+        '<div class="lg-hs-ban">' + arms(h, 120) + '<div><p class="lg-hs-k">Casa</p><h4>' + esc(h.n) + '</h4><p class="lg-hs-m">&ldquo;' + esc(h.motto) + "&rdquo;</p></div></div>" +
+        '<div class="lg-hs-tx"><p>' + esc(h.x) + "</p>" +
+        '<dl class="lg-dl"><div><dt>Sede</dt><dd>' + esc(h.seat) + "</dd></div><div><dt>Carica</dt><dd>" + esc(h.office) + "</dd></div><div><dt>Capo casata</dt><dd>" + esc(h.head) + "</dd></div><div><dt>Nella casa</dt><dd>" + esc(h.people) + "</dd></div><div><dt>Alleati</dt><dd>" + esc(h.allies) + "</dd></div><div><dt>Rivali</dt><dd>" + esc(h.rivals) + "</dd></div></dl>" +
+        '<p class="lg-hs-pc" data-hs-pc="' + h.k + '"><small>Personaggi della casa</small><span>si contano&hellip;</span></p></div>';
+      pcs(h);
+    }
+    function pcs(h) {
+      var box = q("[data-hs-pc]", card);
+      if (!window.OLF_PG || !box) return;
+      window.OLF_PG.all()
+        .then(function (l) {
+          var mine = (l || []).filter(function (c) {
+            return c && c.nome && String(c.casata || "").toLowerCase().indexOf(h.n.toLowerCase()) >= 0;
+          });
+          var sp = q("span", box);
+          if (!sp) return;
+          sp.innerHTML = mine.length
+            ? mine
+                .map(function (c) {
+                  return '<a class="lg-chip" href="/?t=' + esc(c.tid || c.t || "") + '">' + esc(c.nome) + "</a>";
+                })
+                .join("")
+            : "Nessuno, per ora. Il posto &egrave; libero.";
+        })
+        .catch(function () {});
+    }
+    qa(".lg-hs-b", w).forEach(function (b) {
+      b.addEventListener("click", function () {
+        show(b.getAttribute("data-hk"));
+      });
+    });
+    show((HO[0] || {}).k);
+  };
+
+  /* ---------- le professioni ---------- */
+  function vill(k) {
+    var V = (window.NR && window.NR.VILL) || [];
+    return (
+      V.filter(function (v) {
+        return v.k === k;
+      })[0] || { k: k, name: k, c: "#888", svg: "" }
+    );
+  }
+  function vIcon(v) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (v.svg || "") + "</svg>";
+  }
+  W.professioni = function (w) {
+    var P = D.profs || {},
+      keys = Object.keys(P);
+    w.className += " lg-profs";
+    w.innerHTML =
+      '<div class="lg-pf-row">' +
+      keys
+        .map(function (k) {
+          var v = vill(k);
+          return '<button type="button" class="lg-pf-b" data-k="' + k + '" style="--vc:' + v.c + '"><i>' + vIcon(v) + "</i><b>" + esc(v.name) + "</b><small>Vigore " + P[k][1] + "</small></button>";
+        })
+        .join("") +
+      '</div><article class="lg-pf-card"></article>';
+    var card = q(".lg-pf-card", w);
+    function show(k) {
+      var p = P[k],
+        v = vill(k);
+      qa(".lg-pf-b", w).forEach(function (b) {
+        b.classList.toggle("is-on", b.getAttribute("data-k") === k);
+      });
+      card.style.setProperty("--vc", v.c);
+      card.innerHTML =
+        '<header><i>' + vIcon(v) + '</i><div><p class="lg-hs-k">Professione</p><h4>' + esc(v.name) + "</h4><p>" + esc(v.land) + "</p></div></header>" +
+        '<div class="lg-pf-ex"><small>Abilit&agrave; esclusiva &middot; ' + p[0][1] + "</small><b>" + esc(p[0][0]) + "</b><p>" + esc(p[0][2]) + "</p></div>" +
+        '<div class="lg-pf-g"><div><small>Abilit&agrave; di professione</small><p>' + p[2].map(function (s) {
+          return chip(esc(s));
+        }).join("") + "</p></div>" +
+        "<div><small>I rami</small>" + p[3].map(function (r, i) {
+          return '<p class="lg-pf-br"><b>' + ROMAN[i + 1] + " &middot; " + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></p>";
+        }).join("") + "</div></div>" +
+        '<dl class="lg-dl"><div><dt>Vigore</dt><dd>' + p[1] + "</dd></div>" + (p[5] ? "<div><dt>Magia iniziale</dt><dd>" + esc(p[5]) + "</dd></div>" : "") + "<div><dt>A Cintra</dt><dd>" + esc(p[4]) + "</dd></div></dl>";
+    }
+    qa(".lg-pf-b", w).forEach(function (b) {
+      b.addEventListener("click", function () {
+        show(b.getAttribute("data-k"));
+      });
+    });
+    show(keys[0]);
+  };
+
+  /* ---------- statistiche e abilita' ---------- */
+  var STATS = [
+    ["INT", "Intelligenza", "Sapere, memoria, ragionamento"],
+    ["RIF", "Riflessi", "Combattere da vicino, schivare, cavalcare"],
+    ["DES", "Destrezza", "Mira, agilità, mani leste"],
+    ["FIS", "Fisico", "Forza e resistenza del corpo"],
+    ["VEL", "Velocità", "Correre, saltare, arrivare primi"],
+    ["EMP", "Empatia", "Capire e convincere le persone"],
+    ["MAN", "Manualità", "Costruire, curare, falsificare"],
+    ["VOL", "Volontà", "Coraggio, magia, resistere"],
+    ["FOR", "Fortuna", "Punti da spendere sui tiri"],
+  ];
+  W.statistiche = function (w) {
+    var SK = D.skills || {};
+    w.className += " lg-stats";
+    w.innerHTML =
+      '<div class="lg-st-row">' +
+      STATS.map(function (s) {
+        return '<button type="button" class="lg-st-b" data-k="' + s[0] + '"><b>' + s[0] + "</b><span>" + s[1] + "</span><small>" + s[2] + "</small></button>";
+      }).join("") +
+      '</div><p class="lg-st-out">Tocca una statistica per vedere quali abilit&agrave; ci si appoggiano.</p>';
+    var out = q(".lg-st-out", w);
+    qa(".lg-st-b", w).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-k");
+        qa(".lg-st-b", w).forEach(function (x) {
+          x.classList.toggle("is-on", x === b);
+        });
+        out.innerHTML = (SK[k] || []).length
+          ? "<small>Abilit&agrave; di " + k + "</small>" + SK[k].map(function (s) {
+              return chip(esc(s));
+            }).join("")
+          : k === "FOR"
+            ? "La Fortuna non ha abilit&agrave;: si spende sui tiri, un punto alla volta, e torna a ogni giocata."
+            : "La Velocit&agrave; non ha abilit&agrave;: decide quanto corri e quanto salti.";
+      });
+    });
+  };
+  W.abilita = function (w) {
+    var SK = D.skills || {};
+    w.className += " lg-skills";
+    w.innerHTML =
+      '<label class="lg-f is-wide"><small>Cerca un&rsquo;abilit&agrave;</small><input type="search" placeholder="per esempio: Seduzione" data-f="q"></label>' +
+      '<div class="lg-sk-g">' +
+      Object.keys(SK)
+        .map(function (k) {
+          return '<div class="lg-sk-c"><b>' + k + "</b><p>" + SK[k].map(function (s) {
+            return '<span class="lg-chip" data-n="' + esc(s.toLowerCase()) + '">' + esc(s) + "</span>";
+          }).join("") + "</p></div>";
+        })
+        .join("") +
+      "</div>";
+    q("input", w).addEventListener("input", function (e) {
+      var v = e.target.value.toLowerCase().trim();
+      qa(".lg-chip", w).forEach(function (c) {
+        c.classList.toggle("is-dim", !!v && c.getAttribute("data-n").indexOf(v) < 0);
+        c.classList.toggle("is-hit", !!v && c.getAttribute("data-n").indexOf(v) >= 0);
+      });
+    });
+  };
+
+  /* ---------- i dadi ---------- */
+  function d10() {
+    return 1 + Math.floor(Math.random() * 10);
+  }
+  function rollTest(base) {
+    var f = [d10()],
+      tot = f[0],
+      note = "";
+    if (f[0] === 10) {
+      note = "critico";
+      var x;
+      do {
+        x = d10();
+        f.push(x);
+        tot += x;
+      } while (x === 10 && f.length < 8);
+    } else if (f[0] === 1) {
+      note = "disastro";
+      var y = d10();
+      f.push(-y);
+      tot = 1 - y;
+    }
+    return { f: f, tot: tot + base, note: note };
+  }
+  W.dadi = function (w) {
+    w.className += " lg-dice";
+    w.innerHTML =
+      '<div class="lg-dc-in"><label class="lg-f"><small>Base (statistica + abilit&agrave;)</small><input type="number" min="0" max="40" value="12" data-f="b"></label>' +
+      '<label class="lg-f"><small>CD</small><select data-f="cd"><option value="">nessuna</option><option>10</option><option selected>14</option><option>18</option><option>20</option><option>30</option></select></label>' +
+      '<label class="lg-f"><small>Abilit&agrave; (facoltativa)</small><input type="text" maxlength="30" placeholder="Accortezza" data-f="n"></label>' +
+      '<button type="button" class="lg-btn is-main" data-do="roll">Tira il d10</button></div>' +
+      '<div class="lg-dc-show"><div class="lg-die" aria-live="polite"><b>&middot;</b></div><div class="lg-dc-res"><p class="lg-dc-t">Prova un tiro: qui il dado &egrave; solo per esercizio.</p><p class="lg-dc-code"><code>[tira 1d10+12 cd 14]</code><button type="button" class="lg-mini" data-do="copy">Copia il codice</button></p></div></div>' +
+      '<ol class="lg-dc-log"></ol>';
+    var inB = q('[data-f="b"]', w),
+      inC = q('[data-f="cd"]', w),
+      inN = q('[data-f="n"]', w),
+      die = q(".lg-die", w),
+      res = q(".lg-dc-t", w),
+      code = q("code", w),
+      log = q(".lg-dc-log", w);
+    function cd() {
+      var b = Math.max(0, +inB.value || 0),
+        c = inC.value,
+        n = inN.value.trim().replace(/[\[\]]/g, "");
+      code.textContent = "[tira 1d10+" + b + (c ? " cd " + c : "") + (n ? " " + n : "") + "]";
+    }
+    [inB, inC, inN].forEach(function (x) {
+      x.addEventListener("input", cd);
+    });
+    q('[data-do="roll"]', w).addEventListener("click", function () {
+      var b = Math.max(0, +inB.value || 0),
+        c = +inC.value || 0,
+        R = rollTest(b);
+      die.classList.remove("is-spin");
+      void die.offsetWidth;
+      die.classList.add("is-spin");
+      die.innerHTML = "<b>" + R.f[0] + "</b>";
+      var ok = c ? R.tot >= c : null;
+      die.className = "lg-die is-spin" + (R.note === "critico" ? " is-crit" : R.note === "disastro" ? " is-fumble" : "") + (ok === true ? " is-ok" : ok === false ? " is-ko" : "");
+      res.innerHTML =
+        "<b>" + R.tot + "</b> <span>= " + R.f.join(" ").replace(/ -/g, " &minus; ") + " + " + b + "</span>" +
+        (R.note ? ' <em class="is-' + (R.note === "critico" ? "crit" : "fumble") + '">' + (R.note === "critico" ? "il dieci esplode" : "l&rsquo;uno tradisce") + "</em>" : "") +
+        (c ? "<small>" + (ok ? "riuscito" : "fallito") + " contro CD " + c + "</small>" : "");
+      var li = d.createElement("li");
+      li.innerHTML = "<b>" + R.tot + "</b>" + (c ? (ok ? " &#10003;" : " &#10007;") : "");
+      log.insertBefore(li, log.firstChild);
+      while (log.children.length > 8) log.removeChild(log.lastChild);
+    });
+    q('[data-do="copy"]', w).addEventListener("click", function (e) {
+      var t = code.textContent,
+        b = e.target;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+        function () {
+          b.textContent = "Copiato";
+          setTimeout(function () {
+            b.textContent = "Copia il codice";
+          }, 1600);
+        },
+        function () {
+          b.textContent = "Selezionalo e copia";
+        },
+      );
+    });
+    cd();
+  };
+
+  /* ---------- i cataloghi ---------- */
+  function lvN(x) {
+    return { Novizio: 1, Esperto: 2, Maestro: 3, Arciprete: 4, Ierofante: 4, Dono: 0 }[x] || 0;
+  }
+  var CAT = {
+    incantesimi: {
+      data: function () {
+        return (D.spells || []).filter(function (s) {
+          return /Incantesimo|Invocazione|Dono/.test(s.t);
+        });
+      },
+      f: [["t", "Tipo"], ["g", "Elemento o ordine"], ["lv", "Livello"], ["src", "Fonte"]],
+      sort: function (a, b) {
+        return lvN(a.lv) - lvN(b.lv) || a.n.localeCompare(b.n);
+      },
+      card: spellCard,
+    },
+    segni: { data: function () { return (D.spells || []).filter(function (s) { return s.t === "Segno"; }); }, f: [["g", "Forma"]], card: spellCard },
+    rituali: { data: function () { return (D.spells || []).filter(function (s) { return s.t === "Rituale"; }); }, f: [["g", "Scopo"], ["lv", "Livello"]], card: spellCard },
+    fatture: { data: function () { return (D.spells || []).filter(function (s) { return s.t === "Fattura"; }); }, f: [["g", "Pericolo"]], card: spellCard },
+    componenti: {
+      data: function () {
+        return D.comps || [];
+      },
+      f: [["cat", "Categoria"], ["s", "Sostanza"], ["r", "Rarità"]],
+      card: function (c) {
+        return {
+          h: c.n,
+          k: [c.cat, c.s !== "-" ? c.s : "", c.r],
+          big: c.p + " cr",
+          x: c.x,
+          dl: [["Dove", c.w], ["Sostanza", c.s !== "-" ? c.s : "nessuna: si usa come materiale"]],
+          cls: "r-" + slug(c.r),
+        };
+      },
+    },
+    ricette: {
+      data: function () {
+        return D.recipes || [];
+      },
+      f: [["t", "Tipo"], ["lv", "Livello"]],
+      sort: function (a, b) {
+        return a.t.localeCompare(b.t) || lvN(a.lv) - lvN(b.lv) || a.n.localeCompare(b.n);
+      },
+      card: function (r) {
+        return {
+          h: r.n,
+          k: [r.t, r.lv],
+          big: "CD " + r.cd,
+          x: r.x,
+          dl: [["Componenti", ingTxt(r.ing)], ["Tempo", r.tm], ["Durata", r.dur], ["Valore", r.p + " corone"], ["Si tira", /Schema/.test(r.t) ? "Manifattura" : "Alchimia"]],
+        };
+      },
+    },
+    armi: {
+      data: function () {
+        return D.weapons || [];
+      },
+      f: [["cat", "Categoria"], ["ty", "Danno"]],
+      card: function (a) {
+        return { h: a.n, k: [a.cat, a.ty], big: a.dmg, x: a.x, dl: [["Affidabilità", a.rel], ["Mani", a.h], ["Prezzo", a.p + " corone"]] };
+      },
+    },
+    armature: {
+      data: function () {
+        return D.armour || [];
+      },
+      f: [["loc", "Dove si porta"]],
+      card: function (a) {
+        return { h: a.n, k: [a.loc, a.enc !== "0" ? "ingombro " + a.enc : "leggera"], big: "PA " + a.pa, x: a.x, dl: [["Prezzo", a.p + " corone"]] };
+      },
+    },
+  };
+  function ingTxt(ing) {
+    return Object.keys(ing)
+      .map(function (k) {
+        return ing[k] + " &times; " + esc(k);
+      })
+      .join(", ");
+  }
+  function spellCard(s) {
+    return {
+      h: s.n,
+      k: [s.t === "Incantesimo" ? s.g : s.t + (s.g ? " &middot; " + s.g : ""), s.lv !== "Dono" ? s.lv : ""],
+      big: (s.c === "Variabile" ? "var." : s.c) + " RES",
+      x: s.x,
+      dl: [["Portata", s.r], ["Durata", s.d], ["Difesa", s.def], ["Fonte", s.src === "Base" ? "manuale base" : s.src]],
+      cls: "el-" + slug(s.g),
+    };
+  }
+  W.catalogo = function (w, kind) {
+    var K = CAT[kind] || CAT.incantesimi,
+      all = K.data().slice();
+    if (K.sort) all.sort(K.sort);
+    w.className += " lg-cat";
+    w.innerHTML =
+      '<div class="lg-cat-bar"><label class="lg-f is-wide"><small>Cerca</small><input type="search" data-f="q" placeholder="un nome, una parola"></label>' +
+      K.f
+        .map(function (f) {
+          return sel(f[0], f[1], uniq(all.map(function (x) {
+            return x[f[0]];
+          })));
+        })
+        .join("") +
+      '<p class="lg-cat-n"><b>' + all.length + "</b> voci</p></div>" +
+      '<div class="lg-cat-g"></div>';
+    var g = q(".lg-cat-g", w),
+      nb = q(".lg-cat-n b", w);
+    function draw() {
+      var v = (q('[data-f="q"]', w).value || "").toLowerCase().trim(),
+        fs = {};
+      qa("select[data-f]", w).forEach(function (s) {
+        if (s.value) fs[s.getAttribute("data-f")] = s.value;
+      });
+      var list = all.filter(function (x) {
+        for (var k in fs) if (String(x[k]) !== fs[k]) return false;
+        return !v || (x.n + " " + (x.x || "")).toLowerCase().indexOf(v) >= 0;
+      });
+      nb.textContent = list.length;
+      g.innerHTML = list.length
+        ? list
+            .map(function (x) {
+              var c = K.card(x);
+              return (
+                '<article class="lg-card ' + (c.cls || "") + '" tabindex="0"><header><b>' + esc(c.h) + '</b><span class="lg-card-big">' + c.big + "</span></header>" +
+                '<p class="lg-card-k">' + c.k.filter(Boolean).join(" &middot; ") + "</p>" +
+                '<p class="lg-card-x">' + esc(c.x) + "</p>" +
+                '<dl class="lg-dl is-mini">' + c.dl.map(function (r) {
+                  return "<div><dt>" + r[0] + "</dt><dd>" + (r[0] === "Componenti" ? r[1] : esc(r[1])) + "</dd></div>";
+                }).join("") + "</dl></article>"
+              );
+            })
+            .join("")
+        : '<p class="lg-empty">Niente da mostrare con questi filtri.</p>';
+    }
+    q('[data-f="q"]', w).addEventListener("input", draw);
+    qa("select[data-f]", w).forEach(function (s) {
+      s.addEventListener("change", draw);
+    });
+    g.addEventListener("click", function (e) {
+      var c = e.target.closest(".lg-card");
+      if (c) c.classList.toggle("is-open");
+    });
+    g.addEventListener("keydown", function (e) {
+      var c = e.target.closest(".lg-card");
+      if (c && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        c.classList.toggle("is-open");
+      }
+    });
+    draw();
+  };
+
+  /* ---------- il banco: che cosa posso fare con quello che ho ---------- */
+  W.banco = function (w) {
+    var CO = D.comps || [],
+      RE = D.recipes || [],
+      SUB = D.subs || [],
+      bag = store("wg-bisaccia") || {};
+    w.className += " lg-bench";
+    var cats = uniq(CO.map(function (c) {
+      return c.cat;
+    }));
+    w.innerHTML =
+      '<div class="lg-bn-bag"><header><b>La bisaccia</b><button type="button" class="lg-mini" data-do="clear">Svuota</button></header>' +
+      cats
+        .map(function (cat) {
+          return (
+            '<details class="lg-bn-cat"' + (cat === "Erba" ? " open" : "") + "><summary>" + esc(cat) + "</summary>" +
+            CO.filter(function (c) {
+              return c.cat === cat;
+            })
+              .map(function (c) {
+                return '<div class="lg-bn-i" data-n="' + esc(c.n) + '"><span><b>' + esc(c.n) + "</b><small>" + (c.s !== "-" ? esc(c.s) : esc(c.r)) + '</small></span><button type="button" data-d="-1" aria-label="Togli">&minus;</button><output>0</output><button type="button" data-d="1" aria-label="Aggiungi">+</button></div>';
+              })
+              .join("") +
+            "</details>"
+          );
+        })
+        .join("") +
+      '</div><div class="lg-bn-out"><div class="lg-bn-subs"></div><div class="lg-bn-res"></div></div>';
+    function count(n) {
+      return +bag[n] || 0;
+    }
+    function subs() {
+      var s = {};
+      SUB.forEach(function (x) {
+        s[x] = 0;
+      });
+      CO.forEach(function (c) {
+        if (c.s && c.s !== "-") s[c.s] += count(c.n);
+      });
+      return s;
+    }
+    function draw() {
+      store("wg-bisaccia", bag);
+      qa(".lg-bn-i", w).forEach(function (i) {
+        var n = count(i.getAttribute("data-n"));
+        q("output", i).textContent = n;
+        i.classList.toggle("is-have", n > 0);
+      });
+      var S = subs();
+      q(".lg-bn-subs", w).innerHTML =
+        "<small>Sostanze in bisaccia</small><p>" +
+        SUB.map(function (x) {
+          return '<span class="lg-sub s-' + slug(x) + (S[x] ? " is-have" : "") + '"><b>' + S[x] + "</b>" + esc(x) + "</span>";
+        }).join("") +
+        "</p>";
+      var ready = [],
+        near = [];
+      RE.forEach(function (r) {
+        var miss = [],
+          gap = 0;
+        Object.keys(r.ing).forEach(function (k) {
+          var need = r.ing[k],
+            have = SUB.indexOf(k) >= 0 ? S[k] : count(k);
+          if (have < need) {
+            miss.push(need - have + " &times; " + esc(k));
+            gap += need - have;
+          }
+        });
+        if (!miss.length) ready.push(r);
+        else if (gap <= 2) near.push([r, miss]);
+      });
+      q(".lg-bn-res", w).innerHTML =
+        '<h5>Puoi preparare <b>' + ready.length + "</b></h5>" +
+        (ready.length
+          ? ready.map(function (r) {
+              return '<div class="lg-bn-r is-ok"><b>' + esc(r.n) + "</b><small>" + esc(r.t) + " &middot; CD " + r.cd + " &middot; " + esc(r.tm) + "</small><p>" + esc(r.x) + "</p></div>";
+            }).join("")
+          : '<p class="lg-empty">Ancora niente. Aggiungi componenti alla bisaccia.</p>') +
+        '<h5>Ti manca poco per <b>' + near.length + "</b></h5>" +
+        near
+          .slice(0, 12)
+          .map(function (x) {
+            return '<div class="lg-bn-r"><b>' + esc(x[0].n) + "</b><small>" + esc(x[0].t) + "</small><p>Manca: " + x[1].join(", ") + "</p></div>";
+          })
+          .join("");
+    }
+    w.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.getAttribute("data-do") === "clear") {
+        bag = {};
+        return draw();
+      }
+      var i = b.closest(".lg-bn-i");
+      if (!i) return;
+      var n = i.getAttribute("data-n");
+      bag[n] = Math.max(0, Math.min(99, count(n) + +b.getAttribute("data-d")));
+      if (!bag[n]) delete bag[n];
+      draw();
+    });
+    draw();
+  };
+
+  /* ---------- il cambiavalute ---------- */
+  var COINS = [
+    ["corona", "Corona di Cintra", 1],
+    ["oren", "Oren redano", 0.85],
+    ["fiorino", "Fiorino nilfgaardiano", 1.25],
+    ["ducato", "Ducato nanico", 2.5],
+    ["soldo", "Soldo", 0.1],
+    ["bezzo", "Bezzo di rame", 0.01],
+  ];
+  W.cambio = function (w) {
+    w.className += " lg-fx";
+    w.innerHTML =
+      '<div class="lg-fx-in"><label class="lg-f"><small>Quanto</small><input type="number" min="0" step="1" value="100" data-f="v"></label>' +
+      '<label class="lg-f"><small>Di che moneta</small><select data-f="c">' + COINS.map(function (c) {
+        return '<option value="' + c[0] + '">' + c[1] + "</option>";
+      }).join("") + "</select></label></div>" +
+      '<div class="lg-fx-out"></div><p class="lg-fx-note">Cambi della Loggia Ostrade, questa luna. I cambiavalute del porto prendono un soldo ogni dieci corone.</p>';
+    function draw() {
+      var v = Math.max(0, +q('[data-f="v"]', w).value || 0),
+        c = q('[data-f="c"]', w).value,
+        base = v * COINS.filter(function (x) {
+          return x[0] === c;
+        })[0][2];
+      q(".lg-fx-out", w).innerHTML = COINS.map(function (x) {
+        var n = base / x[2];
+        return '<div class="' + (x[0] === c ? "is-on" : "") + '"><b>' + (n >= 100 ? Math.round(n) : Math.round(n * 100) / 100).toLocaleString("it-IT") + "</b><small>" + x[1] + "</small></div>";
+      }).join("");
+    }
+    qa("[data-f]", w).forEach(function (x) {
+      x.addEventListener("input", draw);
+      x.addEventListener("change", draw);
+    });
+    draw();
+  };
+
+  /* ---------- il bestiario: un quaderno da sfogliare ---------- */
+  W.bestiario = function (w) {
+    var BE = D.beasts || [],
+      fams = uniq(BE.map(function (b) {
+        return b.fam;
+      })),
+      i = 0;
+    w.className += " lg-book";
+    w.innerHTML =
+      '<nav class="lg-bk-tabs">' + fams.map(function (f) {
+        return '<button type="button" data-fam="' + esc(f) + '">' + esc(f) + "</button>";
+      }).join("") + "</nav>" +
+      '<div class="lg-bk-spread"></div>' +
+      '<div class="lg-bk-nav"><button type="button" class="lg-mini" data-d="-1">&larr; pagina prima</button><span class="lg-bk-pg"></span><button type="button" class="lg-mini" data-d="1">pagina dopo &rarr;</button></div>';
+    var sp = q(".lg-bk-spread", w),
+      pg = q(".lg-bk-pg", w);
+    function th(t) {
+      return { Bassa: 1, Media: 2, Alta: 3, Mortale: 4 }[t] || 0;
+    }
+    function draw(dir) {
+      var b = BE[i];
+      sp.className = "lg-bk-spread" + (dir && !RM ? (dir > 0 ? " is-fwd" : " is-back") : "");
+      var n = th(b.th);
+      sp.innerHTML =
+        '<div class="lg-bk-l"><p class="lg-bk-fam">' + esc(b.fam) + '</p><span class="lg-bk-init" aria-hidden="true">' + esc(b.n.charAt(0)) + "</span>" +
+        '<p class="lg-bk-th"><small>Minaccia</small><span>' + [1, 2, 3, 4].map(function (k) {
+          return '<i class="' + (k <= n ? "is-on" : "") + '"></i>';
+        }).join("") + "</span><b>" + esc(b.th) + "</b></p>" +
+        '<p class="lg-bk-note">' + esc(b.note) + "</p></div>" +
+        '<div class="lg-bk-r"><h4>' + esc(b.n) + "</h4><p>" + esc(b.x) + "</p>" +
+        '<dl class="lg-dl"><div><dt>Dove</dt><dd>' + esc(b.w) + "</dd></div><div><dt>Punti deboli</dt><dd>" + esc(b.weak) + "</dd></div><div><dt>Se ne ricava</dt><dd>" + esc(b.loot) + "</dd></div></dl></div>";
+      pg.textContent = i + 1 + " / " + BE.length;
+      qa(".lg-bk-tabs button", w).forEach(function (t) {
+        t.classList.toggle("is-on", t.getAttribute("data-fam") === b.fam);
+      });
+    }
+    w.addEventListener("click", function (e) {
+      var t = e.target.closest("button");
+      if (!t) return;
+      if (t.hasAttribute("data-fam")) {
+        var f = t.getAttribute("data-fam");
+        for (var k = 0; k < BE.length; k++)
+          if (BE[k].fam === f) {
+            var dir = k > i ? 1 : -1;
+            i = k;
+            return draw(dir);
+          }
+      }
+      if (t.hasAttribute("data-d")) {
+        var dd = +t.getAttribute("data-d");
+        i = (i + dd + BE.length) % BE.length;
+        draw(dd);
+      }
+    });
+    draw(0);
+  };
+
+  /* ---------- il glossario: cerca tra le voci del capitolo ---------- */
+  W.glossario = function (w) {
+    var root = w.closest(".lg-tomo") || d,
+      terms = qa(".lg-term", root).map(function (t) {
+        return { b: (q("b", t) || {}).textContent || "", p: (q("p", t) || {}).innerHTML || "" };
+      });
+    w.className += " lg-gloss";
+    w.innerHTML = '<label class="lg-f is-wide"><small>Cerca una parola</small><input type="search" placeholder="per esempio: Voce, Caed, Patente"></label><div class="lg-gl-out"></div>';
+    var out = q(".lg-gl-out", w);
+    q("input", w).addEventListener("input", function (e) {
+      var v = e.target.value.toLowerCase().trim();
+      if (!v) return (out.innerHTML = "");
+      var hit = terms.filter(function (t) {
+        return (t.b + " " + t.p).toLowerCase().indexOf(v) >= 0;
+      });
+      out.innerHTML = hit.length
+        ? hit.slice(0, 12).map(function (t) {
+            return '<div class="lg-term"><b>' + esc(t.b) + "</b><p>" + t.p + "</p></div>";
+          }).join("")
+        : '<p class="lg-empty">Nessuna parola trovata.</p>';
+    });
+  };
+
+  /* ---------- il costruttore del personaggio ---------- */
+  W.costruttore = function (w) {
+    var P = D.profs || {},
+      RA = D.races || {},
+      SK = D.skills || {},
+      st = store("wg-costruttore") || {};
+    st.s = st.s || { INT: 6, RIF: 6, DES: 6, FIS: 6, VEL: 6, EMP: 6, MAN: 6, VOL: 6, FOR: 6 };
+    st.r = st.r || "umano";
+    st.p = st.p || "armigero";
+    st.lv = st.lv || 70;
+    st.k = st.k || {};
+    st.x = st.x || {};
+    var allSk = [];
+    Object.keys(SK).forEach(function (k) {
+      SK[k].forEach(function (s) {
+        allSk.push(s);
+      });
+    });
+    allSk.sort();
+    w.className += " lg-build";
+    w.innerHTML =
+      '<div class="lg-bd-top">' +
+      '<label class="lg-f"><small>Nome</small><input type="text" maxlength="60" data-b="nome" placeholder="Nome e cognome"></label>' +
+      '<label class="lg-f"><small>Razza</small><select data-b="r">' + Object.keys(RA).map(function (k) {
+        return '<option value="' + k + '">' + RA[k][0] + "</option>";
+      }).join("") + "</select></label>" +
+      '<label class="lg-f"><small>Professione</small><select data-b="p">' + Object.keys(P).map(function (k) {
+        return '<option value="' + k + '">' + esc(vill(k).name) + "</option>";
+      }).join("") + "</select></label>" +
+      '<label class="lg-f"><small>Livello</small><select data-b="lv"><option value="60">Gente comune (60)</option><option value="70">Esperto (70)</option><option value="75">Eccezionale (75)</option></select></label></div>' +
+      '<div class="lg-bd-g"><section class="lg-bd-st"><header><b>Statistiche</b><span class="lg-bd-left"></span></header><div class="lg-bd-sg"></div><div class="lg-bd-der"></div></section>' +
+      '<section class="lg-bd-sk"><header><b>Abilit&agrave; di professione</b><span class="lg-bd-pool"></span></header><p class="lg-bd-ex"></p><div class="lg-bd-pl"></div>' +
+      '<header><b>Abilit&agrave; libere</b><span class="lg-bd-free"></span></header><div class="lg-bd-fx"></div>' +
+      '<label class="lg-f is-wide"><small>Aggiungi un&rsquo;abilit&agrave; libera</small><select data-b="add"><option value="">scegli&hellip;</option>' + allSk.map(function (s) {
+        return '<option value="' + esc(s) + '">' + esc(s) + "</option>";
+      }).join("") + "</select></label></section></div>" +
+      '<div class="lg-bd-out"><header><b>La scheda pronta</b><button type="button" class="lg-btn is-main" data-do="copy">Copia la scheda</button></header><textarea readonly rows="12"></textarea><p class="lg-fx-note">Incollala in una nuova discussione in Schede in revisione, poi completa aspetto, carattere, storia e legami. Il costruttore ricorda le tue scelte su questo dispositivo.</p></div>';
+    var STK = STATS.map(function (s) {
+      return s[0];
+    });
+    function profSk() {
+      return P[st.p][2].filter(function (s) {
+        return !/a scelta/.test(s);
+      });
+    }
+    function spent() {
+      return STK.reduce(function (a, k) {
+        return a + st.s[k];
+      }, 0);
+    }
+    function der() {
+      var b = Math.floor((st.s.FIS + st.s.VOL) / 2),
+        run = st.s.VEL * 3;
+      return [["PS", b * 5], ["RES", b * 5], ["REC", b], ["GRI", b], ["Corsa", run + " m"], ["Balzo", Math.floor(run / 5) + " m"], ["Ingombro", st.s.FIS * 10 + " kg"], ["Vigore", P[st.p][1]]];
+    }
+    function txt() {
+      var nm = (q('[data-b="nome"]', w).value || "").trim(),
+        ps = profSk()
+          .map(function (s) {
+            return s + " " + (+st.k[s] || 0);
+          })
+          .filter(function (s) {
+            return !/ 0$/.test(s);
+          }),
+        fx = Object.keys(st.x).map(function (s) {
+          return s + " " + st.x[s];
+        });
+      return [
+        "Nome: " + nm,
+        "Ritratto: https://",
+        "Volto:",
+        "Soprannome:",
+        "Età:",
+        "Razza: " + RA[st.r][0],
+        "Professione: " + vill(st.p).name,
+        "Patria:",
+        "Famiglia:",
+        "Rango:",
+        "Scuola:" + (st.r === "witcher" ? " Scuola del Leone" : st.p === "mago" ? " Torre Lilla" : ""),
+        "Fede:",
+        "Livello: " + { 60: "Gente comune (60 punti)", 70: "Esperto (70 punti)", 75: "Eccezionale (75 punti)" }[st.lv],
+        "Statistiche: " + STK.map(function (k) {
+          return k + " " + st.s[k];
+        }).join(", "),
+        "Abilità esclusiva: " + P[st.p][0][0] + " " + (+st.k.__ex || 0),
+        "Abilità: " + ps.concat(fx).join(", "),
+        "Magia:" + (P[st.p][5] ? " (" + P[st.p][5] + ")" : ""),
+        "Armi:",
+        "Equipaggiamento:",
+        "Paura:",
+        "Ciò che vuole:",
+        "Citazione:",
+        "Moodboard: https:// https:// https://",
+        "PE: 0",
+        "Interpretato da:",
+        "",
+        "[b]Aspetto[/b]",
+        "",
+        "[b]Carattere[/b]",
+        "",
+        "[b]Storia[/b]",
+        "",
+        "[b]Segreti[/b]",
+        "",
+        "[b]Legami[/b]",
+        "- Nome: chi è per il tuo personaggio.",
+      ].join("\n");
+    }
+    function draw() {
+      store("wg-costruttore", st);
+      q('[data-b="r"]', w).value = st.r;
+      q('[data-b="p"]', w).value = st.p;
+      q('[data-b="lv"]', w).value = String(st.lv);
+      var left = st.lv - spent();
+      q(".lg-bd-left", w).innerHTML = "<b>" + left + "</b> punti da spendere";
+      q(".lg-bd-left", w).classList.toggle("is-ko", left < 0);
+      q(".lg-bd-sg", w).innerHTML = STATS.map(function (s) {
+        return '<div class="lg-bd-s" data-k="' + s[0] + '"><span><b>' + s[0] + "</b><small>" + s[1] + '</small></span><button type="button" data-d="-1" aria-label="Meno ' + s[0] + '">&minus;</button><output>' + st.s[s[0]] + '</output><button type="button" data-d="1" aria-label="Più ' + s[0] + '">+</button></div>';
+      }).join("");
+      q(".lg-bd-der", w).innerHTML = der()
+        .map(function (x) {
+          return "<span><small>" + x[0] + "</small><b>" + x[1] + "</b></span>";
+        })
+        .join("");
+      var pool = 44 - profSk().reduce(function (a, s) {
+        return a + (+st.k[s] || 0);
+      }, 0) - (+st.k.__ex || 0);
+      q(".lg-bd-pool", w).innerHTML = "<b>" + pool + "</b> di 44 punti";
+      q(".lg-bd-pool", w).classList.toggle("is-ko", pool < 0);
+      var ex = P[st.p][0];
+      q(".lg-bd-ex", w).innerHTML = "";
+      q(".lg-bd-pl", w).innerHTML =
+        '<div class="lg-bd-k is-ex" data-s="__ex"><span><b>' + esc(ex[0]) + "</b><small>esclusiva &middot; " + ex[1] + '</small></span><button type="button" data-d="-1">&minus;</button><output>' + (+st.k.__ex || 0) + '</output><button type="button" data-d="1">+</button></div>' +
+        profSk()
+          .map(function (s) {
+            return '<div class="lg-bd-k" data-s="' + esc(s) + '"><span><b>' + esc(s) + '</b></span><button type="button" data-d="-1">&minus;</button><output>' + (+st.k[s] || 0) + '</output><button type="button" data-d="1">+</button></div>';
+          })
+          .join("") +
+        (/a scelta/.test(P[st.p][2].join()) ? '<p class="lg-fx-note">L&rsquo;armigero sceglie anche cinque abilit&agrave; di combattimento: aggiungile tra le libere, pagandole con questi punti.</p>' : "");
+      var free = st.s.INT + st.s.RIF - Object.keys(st.x).reduce(function (a, s) {
+        return a + st.x[s];
+      }, 0);
+      q(".lg-bd-free", w).innerHTML = "<b>" + free + "</b> di " + (st.s.INT + st.s.RIF) + " (INT + RIF)";
+      q(".lg-bd-free", w).classList.toggle("is-ko", free < 0);
+      q(".lg-bd-fx", w).innerHTML = Object.keys(st.x)
+        .map(function (s) {
+          return '<div class="lg-bd-k is-x" data-x="' + esc(s) + '"><span><b>' + esc(s) + '</b></span><button type="button" data-d="-1">&minus;</button><output>' + st.x[s] + '</output><button type="button" data-d="1">+</button></div>';
+        })
+        .join("");
+      q("textarea", w).value = txt();
+    }
+    w.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.getAttribute("data-do") === "copy") {
+        var ta = q("textarea", w);
+        ta.select();
+        (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(
+          function () {
+            b.textContent = "Copiata";
+            setTimeout(function () {
+              b.textContent = "Copia la scheda";
+            }, 1800);
+          },
+          function () {
+            try {
+              d.execCommand("copy");
+              b.textContent = "Copiata";
+            } catch (x) {}
+          },
+        );
+        return;
+      }
+      var dd = +b.getAttribute("data-d");
+      if (!dd) return;
+      var s = b.closest(".lg-bd-s"),
+        k = b.closest(".lg-bd-k");
+      if (s) {
+        var key = s.getAttribute("data-k");
+        st.s[key] = Math.max(2, Math.min(10, st.s[key] + dd));
+      } else if (k && k.hasAttribute("data-x")) {
+        var xs = k.getAttribute("data-x");
+        st.x[xs] = Math.min(6, st.x[xs] + dd);
+        if (st.x[xs] <= 0) delete st.x[xs];
+      } else if (k) {
+        var ks = k.getAttribute("data-s");
+        st.k[ks] = Math.max(0, Math.min(6, (+st.k[ks] || 0) + dd));
+      }
+      draw();
+    });
+    w.addEventListener("change", function (e) {
+      var t = e.target,
+        b = t.getAttribute("data-b");
+      if (b === "r") {
+        st.r = t.value;
+        if (st.r === "witcher") st.p = "witcher";
+      } else if (b === "p") {
+        st.p = t.value;
+        st.k = {};
+      } else if (b === "lv") st.lv = +t.value;
+      else if (b === "add" && t.value) {
+        if (!st.x[t.value]) st.x[t.value] = 1;
+        t.value = "";
+      }
+      draw();
+    });
+    q('[data-b="nome"]', w).addEventListener("input", function () {
+      q("textarea", w).value = txt();
+    });
+    draw();
+  };
+
+  /* =====================================================================
+     AVVIO
+     ===================================================================== */
+  /* in homepage: la pellicola dei capitoli */
+  function homeStrip() {
+    var box = q("[data-wz-tomo]");
+    if (!box || box.getAttribute("data-on") || !CH.length) return;
+    box.setAttribute("data-on", "1");
+    box.innerHTML = strip(null);
+  }
+  /* sulla pagina principale le categorie si alternano: avorio, banda nera, avorio */
+  function bands() {
+    qa(".board>li.skin_tbl").forEach(function (li, i) {
+      li.classList.toggle("lg-dark", i % 2 === 1);
+    });
+  }
+  function run() {
+    try {
+      bands();
+    } catch (e) {}
+    try {
+      homeStrip();
+    } catch (e) {}
+    try {
+      chapter();
+    } catch (e) {}
+    try {
+      index();
+    } catch (e) {}
+    try {
+      bbcodes();
+    } catch (e) {}
+    try {
+      elder();
+    } catch (e) {}
+    try {
+      mountAll(d);
+    } catch (e) {}
+  }
+  run();
+  if (window.WG && window.WG.ready) (window.WG.after = window.WG.after || []).push(run);
+  else
+    (window.WG_PLUGINS = window.WG_PLUGINS || []).push(function (W0) {
+      W0.after = W0.after || [];
+      W0.after.push(run);
+    });
+  var tm = 0,
+    until = Date.now() + 15000;
+  if ("MutationObserver" in window)
+    new MutationObserver(function () {
+      if (Date.now() > until) return;
+      clearTimeout(tm);
+      tm = setTimeout(run, 220);
+    }).observe(B, { childList: true, subtree: true });
+  setTimeout(run, 1200);
+})();
