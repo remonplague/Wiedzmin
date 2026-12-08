@@ -5147,3 +5147,21 @@ a.lg-notice .lg-ct-nail{top:12px}
 .lg-beast .lg-more{color:var(--gold-text)!important}
 @media (max-width:1100px){.lg-board-g{grid-template-columns:1fr}}
 @media (max-width:760px){.lg-notices{grid-template-columns:1fr}a.lg-notice{min-height:0}}
+
+/* ritocchi: le colonne delle categorie, il sottotitolo allineato */
+#board .board>li.skin_tbl .mainbg{padding:0!important; background:none!important; box-shadow:none!important; border:0!important}
+.board .mtitle, .board .mtitle::after{text-align:left!important}
+.board .mtitle{display:block!important; width:100%!important}
+.lg-claw{opacity:.26}
+/* il nome resta sempre nella barra, anche quando la testata e' visibile */
+html body div.wg-topbar .al-brand .al-brand-name, html body div.wg-topbar .al-brand .wz-wm, html body div.wg-topbar .al-brand .al-brand-name small{opacity:1!important; visibility:visible!important; transform:none!important; max-width:none!important; width:auto!important; clip-path:none!important}
+/* le pagine interne: la testata e' una banda sottile, il titolo grande e' quello della sezione */
+.container>.header, h1.header.wg-hero{height:150px!important}
+.container>.header a>span:not(.wg-tagline){font-size:42px!important}
+.container>.header .wg-tagline{display:none!important}
+.wg-sec-head::after{background:linear-gradient(90deg, transparent, var(--lg-lilac) 20%, var(--lg-silver) 50%, var(--lg-lilac) 80%, transparent)!important; height:1px!important}
+.wg-sec-head{border-bottom-color:transparent!important}
+.wg-sec-head .wg-mi, a.wg-mi{border-color:rgba(200,179,230,.6)!important; font-family:var(--f-title)!important}
+/* il riquadro di ForumFree in fondo */
+.FFA-head span{font:400 30px/1.1 var(--f-display)!important; text-transform:none!important; letter-spacing:0!important; color:var(--text-strong)!important}
+@media screen and (max-width:768px){.container>.header{height:110px!important}.container>.header a>span:not(.wg-tagline){font-size:30px!important}}

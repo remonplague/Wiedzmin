@@ -12177,7 +12177,13 @@ var RA = {
       '<circle cx="50" cy="64" r="44" fill="url(#' + id + 'a)"/>' +
       '<circle cx="50" cy="64" r="38" fill="url(#' + id + 'b)"/>' +
       '<circle cx="50" cy="64" r="38" fill="none" stroke="#eef0f4" stroke-opacity=".5" stroke-width="1"/>' +
-      lionHead(50, 66, 25, "#6a6e79", "#e9ebf0") +
+      '<circle cx="50" cy="64" r="41" fill="none" stroke="#3f424b" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="1.2 3.2"/>' +
+      '<g transform="translate(17 33) scale(1.08)">' +
+      '<path fill="#e9ebf0" d="M30 10L18 14L8 22L6 28L18 30L16 35L20 31L22 36L10 40L16 46L26 45L24 52L32 50L34 58L42 53L46 60L48 50L56 52L50 43L60 40L51 33L61 26L50 22L57 13L46 15L47 5L38 9L34 0Z"/>' +
+      '<path fill="#3f424b" d="M7.5 29L19 31L21 35L11 39Z"/>' +
+      '<path fill="#f6f7fa" d="M9 29.4L11 33L12.6 29.7ZM12.5 38.5L13.6 35.2L15.6 37.6Z"/>' +
+      '<circle cx="22" cy="19" r="1.7" fill="#3f424b"/>' +
+      '<path d="M17 16.5Q22 14 27 16.5M28 24Q32 30 30 38M36 14Q40 22 40 30M42 34Q46 40 44 46" fill="none" stroke="#6a6e79" stroke-width="1.1" stroke-linecap="round"/></g>' +
       '<circle cx="50" cy="64" r="44" fill="none" stroke="#4a4d57" stroke-opacity=".6" stroke-width="1.2"/></svg>'
     );
   }
@@ -12198,9 +12204,9 @@ var RA = {
   /* i graffi: tre artigli, dietro i titoli */
   var CLAW =
     '<svg class="lg-claw" viewBox="0 0 420 300" aria-hidden="true" preserveAspectRatio="none">' +
-    '<path d="M38 268C120 196 214 112 372 22l10 6C226 124 134 206 50 276z"/>' +
-    '<path d="M86 290C170 214 258 136 404 50l7 7C268 148 182 226 98 296z"/>' +
-    '<path d="M8 232C86 166 170 92 318 6l9 5C182 100 100 176 20 240z"/></svg>';
+    '<path d="M34 284Q196 168 398 14Q180 150 34 284Z"/>' +
+    '<path d="M84 298Q238 196 414 58Q222 176 84 298Z"/>' +
+    '<path d="M4 236Q150 128 336 4Q132 106 4 236Z"/></svg>';
   function brand() {
     var b = q(".wg-topbar .al-brand");
     if (!b || q(".lg-brand-medal", b)) return;
@@ -12218,7 +12224,7 @@ var RA = {
     h.insertAdjacentHTML(
       "beforeend",
       '<div class="lg-mist is-1" aria-hidden="true"></div><div class="lg-mist is-2" aria-hidden="true"></div><canvas class="lg-motes" aria-hidden="true"></canvas>' +
-        '<button type="button" class="lg-hero-medal" aria-label="Il medaglione della Scuola del Leone"><span class="lg-hm-in">' + medal(86) + '</span><span class="lg-hm-tip">Il medaglione vibra: c&rsquo;&egrave; magia nei paraggi</span></button>',
+        '<button type="button" class="lg-hero-medal" aria-label="Il medaglione della Scuola del Leone"><span class="lg-hm-in">' + medal(104) + '</span><span class="lg-hm-tip">Il medaglione vibra: c&rsquo;&egrave; magia nei paraggi</span></button>',
     );
     qa(".lg-subs a", h).forEach(function (a, i) {
       var sm = q("small", a);
