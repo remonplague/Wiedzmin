@@ -12578,10 +12578,10 @@ var RA = {
   }
   /* ---------- i sensi del witcher: il cursore rivela le tracce nel quadro ---------- */
   var CLUES = [
-    [17, 74, "tracks", "Impronte palmate che salgono dal molo: affogatori, almeno tre."],
-    [36, 62, "claws", "Tre graffi sul legno della banchina, troppo larghi per un lupo."],
-    [55, 84, "drop", "Sangue scuro e freddo. Non &egrave; umano."],
-    [28, 34, "eye", "Una luce bassa sull&rsquo;acqua, dove non c&rsquo;&egrave; nessuna barca."],
+    [22, 78, "tracks", "Impronte nel fango, a quattro dita: un ghoul, forse due."],
+    [41, 54, "claws", "Tre graffi sulla corteccia, troppo larghi per un lupo."],
+    [63, 84, "drop", "Sangue scuro e freddo. Non &egrave; umano."],
+    [33, 30, "eye", "Una luce bassa tra le torri, dove non dovrebbe esserci nessuno."],
   ];
   function senses(p) {
     var h = q(".lg-p-hero", p),
@@ -12605,7 +12605,7 @@ var RA = {
       wel.insertAdjacentHTML(
         "beforeend",
         '<button type="button" class="lg-sense-btn" aria-pressed="false">' + ico("eye") + '<span><b>Sensi da witcher</b><small>passa il cursore sul quadro e cerca le tracce</small></span><i class="lg-sense-n">0 / ' + CLUES.length + "</i></button>" +
-          '<p class="lg-sense-msg" hidden>Tutte le tracce trovate. C&rsquo;&egrave; un contratto che fa per te: <a href="/?f=65123542">Affogatori sotto le banchine &rarr;</a></p>',
+          '<p class="lg-sense-msg" hidden>Tutte le tracce trovate. C&rsquo;&egrave; un contratto che fa per te: <a href="/?f=65123545">Corna tra gli alberi &rarr;</a></p>',
       );
     var btn = q(".lg-sense-btn", h),
       cnt = q(".lg-sense-n", h),
