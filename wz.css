@@ -5270,3 +5270,7 @@ html body .wg-topbar .wg-fn-kbd{color:#d9dce1!important; background:rgba(217,220
 /* il ritratto vuoto riempie l'ovale (prima restava un bollino in mezzo alla cornice) */
 .wz-frame-in{width:100%!important; justify-self:stretch!important; align-self:stretch!important}
 .wz-frame-in i{font-size:96px!important}
+.wz-frame{display:block!important}
+.wz-frame .wz-tag{color:#2b2d31!important; text-shadow:0 1px 0 rgba(255,255,255,.55); margin:12px 2px -2px!important; justify-content:center!important}
+.wz-frame .wz-tag b{color:#7e242b!important}
+.wz-frame{aspect-ratio:auto!important; height:auto!important}.wz-frame-in{aspect-ratio:3/4!important; height:auto!important}
