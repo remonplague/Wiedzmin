@@ -12843,7 +12843,7 @@ var RA = {
       });
       places = places.concat(extra);
     }
-    places = places.filter(Boolean).slice(0, 12);
+    places = places.filter(Boolean).slice(0, 8);
     var beasts = (D.beasts || []).filter(function (b) {
         return Z[4].indexOf(b.n) >= 0;
       }),
@@ -12876,7 +12876,7 @@ var RA = {
         return esc(b.n);
       }).join(", ") + "." : "Niente di noto. Il che non vuol dire niente.") + '</small></div></div><a class="lg-more" href="' + chapterHref("bestiario") + '">Il quaderno dei Leoni &rarr;</a></div>' +
       '<div class="lg-zt is-rumor"><p class="lg-p-kick">Si dice in giro</p><q data-zone="rum">' + esc(rum[ri]) + '</q><button type="button" class="lg-zt-more" data-zone="next">' + ico("tankard") + "<span>Un&rsquo;altra voce</span></button></div>" +
-      '<div class="lg-zt is-places"><p class="lg-p-kick">I luoghi di ' + esc(name) + '</p><ul>' + places.map(function (p) {
+      '<div class="lg-zt is-places"><p class="lg-p-kick">I luoghi della zona</p><ul>' + places.map(function (p) {
         return "<li>" + ico("signpost") + esc(p) + "</li>";
       }).join("") + "</ul></div>" +
       "</div>" +
@@ -12907,6 +12907,11 @@ var RA = {
         }
       });
     zoneHunt(id, q(".lg-zone-ct", box));
+    qa(".forum .big_list>li.wg-trow").forEach(function (li) {
+      if (q("a", li) || q(".lg-zone-first", li)) return;
+      li.classList.add("lg-zone-empty");
+      li.insertAdjacentHTML("beforeend", '<a class="lg-zone-first" href="' + esc(newH) + '">' + ico("quill") + "<span>Apri la prima giocata</span></a>");
+    });
     d.documentElement.classList.add("lg-in-zone");
   }
   function portal() {
