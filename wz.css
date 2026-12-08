@@ -4145,7 +4145,7 @@ html.wg-light{
 }
 /* le bande nere: qualunque cosa ci stia dentro torna scura, anche di giorno */
 .lg-band, .board>li.skin_tbl.lg-dark{
- --panel:#1d1924; --panel2:#241f2c; --panel3:#2d2736; --tile:#342d3e; --head:#1a1620;
+ --page:#15121a; --frame:#1d1924; --panel:#1d1924; --panel2:#241f2c; --panel3:#2d2736; --tile:#342d3e; --head:#1a1620;
  --line:#2e2836; --line2:#3d3647; --line3:#5c5269;
  --text:#e3dee9; --text-strong:#f8f5fb; --soft:#d4cede; --muted:#a8a0b3; --dim:#938b9f; --faint:#736c7e;
  --gold:#c8b3e6; --gold-text:#c8b3e6; --acc-rgb:200,179,230; --on-acc:#15121a; --moss:#a8c06a; --red:#d07a8c; --blood:#d07a8c;
@@ -4284,6 +4284,7 @@ input[type=text], input[type=search], textarea, select{border-radius:0!important
 /* ---------- le categorie: scene numerate, avorio e banda nera alternate ---------- */
 .board>li.skin_tbl{background:var(--panel)!important; border:0!important; border-radius:0!important; box-shadow:0 0 0 1px var(--line)!important; margin-left:-16px!important; margin-right:-16px!important; padding-left:16px!important; padding-right:16px!important}
 .board>li.skin_tbl.lg-dark{background:var(--lg-black)!important; box-shadow:none!important; color:var(--text)}
+html body .board li.skin_tbl .mback_center, html body .board li.skin_tbl td.mback_center{background:none!important}
 .board .mback_center{position:relative; display:flex!important; flex-direction:column; align-items:flex-start!important; justify-content:center!important; height:auto!important; min-height:0; padding:44px 8px 22px 92px!important; overflow:visible!important; background:none!important; text-align:left!important}
 .board .mback_center::before{content:attr(data-k)!important; position:absolute!important; left:10px!important; top:38px!important; width:64px!important; height:64px!important; margin:0!important; display:grid!important; place-items:center!important; padding:0!important; border-radius:50%!important; background:none!important; box-shadow:0 0 0 1px var(--line3), 0 0 0 5px transparent, 0 0 0 6px rgba(180,154,214,.45)!important; font:italic 400 22px/1 var(--f-display)!important; color:var(--gold-text)!important; border:0!important; transform:none!important}
 .board .mback_center::after{content:''!important; position:absolute!important; left:92px!important; right:8px!important; top:auto!important; bottom:10px!important; width:auto!important; height:1px!important; margin:0!important; transform:none!important; border-radius:0!important; background:linear-gradient(90deg, var(--line3), transparent)!important; box-shadow:none!important; opacity:.8}
@@ -4316,6 +4317,10 @@ li.post td.left .al-pc-pic, li.post td.left .al-pc-pic img{border-radius:0!impor
 li.post td.left .al-pc-pic{box-shadow:var(--frame-line)!important}
 .al-pc-name a, .al-pc-name>span{font:400 23px/1.1 var(--f-display)!important; letter-spacing:0!important; text-transform:none!important}
 .al-pc-name small{font:700 9.5px/1.3 var(--f-title)!important; letter-spacing:.2em!important; text-transform:uppercase!important; color:var(--muted)!important}
+
+/* la ricerca nella barra: una riga, niente scatola chiara */
+html body .wg-topbar input[type=search], html body .wg-topbar input[type=text]{background:transparent!important; color:#efeaf4!important; border:0!important; box-shadow:none!important; font:400 15px/1 var(--f-text)!important}
+html body .wg-topbar input::placeholder{color:rgba(239,234,244,.5)!important}
 
 /* =====================================================================
    WIEDZMIN - la scheda: una pagina del registro dei viandanti
@@ -4595,6 +4600,34 @@ a.lg-hs{padding-bottom:28px}
 
 /* ---------- scena 6: il Tomo ---------- */
 .lg-tomo-s{padding:76px 7% 80px; background:var(--panel)}
+
+/* ---------- ritocchi dopo il primo giro sul forum vero ---------- */
+/* ForumFree centra ogni div con margin:0 auto: dentro le scene i blocchi devono riempire la colonna */
+div:where(.lg-home *, .lg-tomo *, .lg-w *, .lg-tm-index *){margin-left:0; margin-right:0}
+/* il riquadro della homepage sta in una tabella: larghezza fissa, testo a sinistra */
+table:has(.lg-home){table-layout:fixed!important; width:100%!important}
+td:has(>.lg-home), td:has(.lg-home){text-align:left!important; padding:0!important}
+.lg-home{text-align:left; min-width:0; overflow:hidden}
+.lg-vc-side>*, .lg-gz-side>*{width:100%; justify-self:stretch}
+.lg-news-col{align-content:start}
+.lg-hs-arms{grid-column:1; grid-row:1/3}
+.lg-hs-t{grid-column:2; grid-row:1; min-width:0}
+.lg-hs-n{grid-column:3; grid-row:1}
+.lg-hs-bars{grid-column:2/4; grid-row:2}
+/* la luna */
+.wz-moon-svg{width:100%; height:100%}
+.wz-moon-svg .dk{fill:#2d2736}
+.wz-moon-svg .lt{fill:#efeaf4}
+.wz-moon-svg .rim{fill:none; stroke:rgba(185,188,198,.55); stroke-width:1}
+/* lo staff e chi c'e' in piazza */
+.lg-staff .tc-staff-list{display:grid; gap:10px}
+.lg-staff .tc-mem{display:flex!important; align-items:center; gap:14px}
+.lg-staff .tc-pic{flex:0 0 46px; width:46px!important; height:46px!important; display:grid; place-items:center; overflow:hidden; border-radius:50%; background:#2a2432; color:var(--lg-lilac); font:italic 400 20px/1 var(--f-display); box-shadow:0 0 0 1px rgba(185,188,198,.6), 0 0 0 4px var(--lg-black-2), 0 0 0 5px rgba(180,154,214,.4)}
+.lg-staff .tc-pic img{width:100%!important; height:100%!important; object-fit:cover; max-width:none}
+.lg-staff .tc-mem-t b{display:block; font:400 19px/1.1 var(--f-display); color:#f8f5fb}
+.lg-staff .tc-mem-t small{display:block; margin-top:3px; font:700 9px/1 var(--f-title); letter-spacing:.22em; text-transform:uppercase; color:rgba(239,234,244,.5)}
+.lg-voices .wz-inn-l a{display:inline-flex; align-items:baseline; gap:6px; text-decoration:none!important}
+.lg-voices .wz-inn-l a span{font:italic 400 13.5px/1 var(--f-text); color:rgba(239,234,244,.5)}
 /* =====================================================================
    LILAC & GOOSEBERRIES - il Tomo a diapositive, gli strumenti, i codici dei messaggi
    ===================================================================== */
@@ -4602,6 +4635,10 @@ a.lg-hs{padding-bottom:28px}
 li.post.lg-tm-post td.left{display:none!important}
 li.post.lg-tm-post td.right{width:100%!important; padding:0!important}
 li.post.lg-tm-post{background:none!important; box-shadow:none!important; border:0!important}
+li.post.lg-tm-post table{table-layout:fixed!important; width:100%!important}
+.lg-tm-wrap{max-width:100%; min-width:0}
+/* le pellicole e le griglie lunghe non devono allargare la tabella del messaggio */
+.lg-tm-strip, .lg-cat-g, .lg-tm-idx ol, .lg-bk-tabs, .lg-w{contain:inline-size}
 .lg-tomo{--pad:clamp(20px,4vw,56px); color:var(--text); font:400 17.5px/1.65 var(--f-text)}
 .lg-tomo *, .lg-w *{box-sizing:border-box}
 /* la testata del capitolo: un fotogramma tra le bande */
@@ -4714,7 +4751,7 @@ a.lg-chip:hover{box-shadow:0 0 0 1px var(--lg-violet)}
 .lg-map{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr); gap:0; background:var(--panel2); box-shadow:0 0 0 1px var(--line2)}
 .lg-map-fig{padding:16px; background:var(--lg-ivory)}
 html:not(.wg-light) .lg-map-fig{background:#e9e3d9}
-.lg-map-svg{display:block; width:100%; height:auto}
+.lg-map .lg-map-svg{display:block; width:100%!important; height:auto!important; max-width:none}
 .lg-map-sea{fill:#d9dee6}.lg-map-wv{stroke:#b9c2cf; stroke-width:1}
 .lg-map-land{fill:#f1ece2; stroke:#8a8e99; stroke-width:1.5}
 .lg-map-river{fill:none; stroke:#aeb9c8; stroke-width:14; stroke-linecap:round}
@@ -4737,7 +4774,7 @@ g.lg-map-d.is-isle:hover, g.lg-map-d.is-isle.is-on{fill:#b49ad6}
 .lg-map-rose circle{fill:none; stroke:#8a8e99}.lg-map-rose path{fill:#5b3f86}.lg-map-rose text{font:700 11px 'Manrope', sans-serif; fill:#5b3f86; text-anchor:middle}
 .lg-map-info{padding:26px 24px}
 .lg-map-info h4{margin:4px 0 12px; font:400 30px/1.05 var(--f-display); color:var(--text-strong)}
-.lg-map-k{margin:0; font:700 9.5px/1 var(--f-title); letter-spacing:.3em; text-transform:uppercase; color:var(--gold-text)}
+.lg-map-info .lg-map-k{margin:0; font:700 9.5px/1 var(--f-title); letter-spacing:.3em; text-transform:uppercase; color:var(--gold-text)}
 .lg-map-info p{margin:0 0 14px; font:400 16px/1.55 var(--f-text); color:var(--soft)}
 .lg-map-pl small{display:block; margin-bottom:8px; font:700 9.5px/1 var(--f-title); letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
 @media (max-width:900px){.lg-map{grid-template-columns:1fr}}
@@ -4872,11 +4909,11 @@ g.lg-map-d.is-isle:hover, g.lg-map-d.is-isle.is-on{fill:#b49ad6}
 .lg-bn-out{padding:18px 22px}
 .lg-bn-subs small{display:block; margin-bottom:8px; font:700 9.5px/1 var(--f-title); letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
 .lg-bn-subs p{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
-.lg-sub{display:inline-flex; align-items:center; gap:6px; padding:5px 10px 5px 6px; font:400 13.5px/1 var(--f-text); color:var(--muted); box-shadow:0 0 0 1px var(--line2)}
-.lg-sub b{min-width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:var(--line); font:700 10px/1 var(--f-title); color:var(--text)}
-.lg-sub.is-have{color:var(--text-strong)}
-.lg-sub.is-have b{color:#fff}
-.lg-sub.s-vitriolo.is-have b{background:#6f8a32}.lg-sub.s-rebis.is-have b{background:#a33a3a}.lg-sub.s-etere.is-have b{background:#5d86b5}.lg-sub.s-quebrith.is-have b{background:#b79a2e}.lg-sub.s-hydragenum.is-have b{background:#8a8e99}.lg-sub.s-vermiglio.is-have b{background:#c0504a}.lg-sub.s-sol.is-have b{background:#c9a24a}.lg-sub.s-caelum.is-have b{background:#2a2432}.lg-sub.s-fulgur.is-have b{background:#7c5aa8}
+.lg-subst{display:inline-flex; align-items:center; gap:6px; padding:5px 10px 5px 6px; font:400 13.5px/1 var(--f-text); color:var(--muted); box-shadow:0 0 0 1px var(--line2)}
+.lg-subst b{min-width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:var(--line); font:700 10px/1 var(--f-title); color:var(--text)}
+.lg-subst.is-have{color:var(--text-strong)}
+.lg-subst.is-have b{color:#fff}
+.lg-subst.s-vitriolo.is-have b{background:#6f8a32}.lg-subst.s-rebis.is-have b{background:#a33a3a}.lg-subst.s-etere.is-have b{background:#5d86b5}.lg-subst.s-quebrith.is-have b{background:#b79a2e}.lg-subst.s-hydragenum.is-have b{background:#8a8e99}.lg-subst.s-vermiglio.is-have b{background:#c0504a}.lg-subst.s-sol.is-have b{background:#c9a24a}.lg-subst.s-caelum.is-have b{background:#2a2432}.lg-subst.s-fulgur.is-have b{background:#7c5aa8}
 .lg-bn-res h5{margin:16px 0 10px; font:700 10px/1 var(--f-title); letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
 .lg-bn-res h5 b{font:italic 400 22px/1 var(--f-display); letter-spacing:0; color:var(--gold-text)}
 .lg-bn-r{padding:10px 14px; margin-bottom:6px; background:var(--panel); box-shadow:0 0 0 1px var(--line)}
@@ -4983,3 +5020,8 @@ abbr.lg-el{text-decoration:none; border-bottom:1px dotted var(--lg-lilac); curso
 .lg-song h4{margin:0 0 14px; font:italic 400 26px/1.1 var(--f-display); color:var(--text-strong)}
 .lg-song h4::after{content:'\2766'; display:block; margin-top:8px; font-size:16px; color:var(--lg-goose)}
 .lg-song-x{font:italic 400 18px/1.75 var(--f-text); color:var(--soft)}
+
+/* ritocchi dopo il primo giro */
+#f_up{display:none!important}
+.lg-dl dt::after{content:none!important}
+.lg-hs-ban{align-items:flex-start}

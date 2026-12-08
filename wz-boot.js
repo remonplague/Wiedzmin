@@ -20,7 +20,11 @@
   /* segnale per la base di emergenza in "Colori e stili": la grafica completa e' arrivata */
   H.classList.add('olf-skin', 'inc-skin', 'wz-skin', 'lg-skin');
   /* tema: il giorno sulla baia (predefinito, avorio) o la notte (viola scuro). Si cambia dalla barra */
-  try { if (localStorage.getItem('wg-theme') !== 'dark') H.classList.add('wg-light'); } catch (e) { H.classList.add('wg-light'); }
+  try {
+    /* una volta sola: chi veniva dalla versione precedente (notte predefinita) riparte dal giorno */
+    if (!localStorage.getItem('wg-lgv')) { localStorage.removeItem('wg-theme'); localStorage.setItem('wg-lgv', '1'); }
+    if (localStorage.getItem('wg-theme') !== 'dark') H.classList.add('wg-light');
+  } catch (e) { H.classList.add('wg-light'); }
   /* ingresso riservato: chi non ha un account vede solo il primo fotogramma */
   var b = document.body;
   if (!b || !/(^|\s)guest(\s|$)/.test(b.className)) return;

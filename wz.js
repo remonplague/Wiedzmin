@@ -10723,17 +10723,20 @@ var RA = {
 
   /* ---------- gli stemmi delle Sette Case, disegnati in codice ---------- */
   function lionHead(cx, cy, r, f, c) {
-    var p = [];
-    for (var i = 0; i < 24; i++) {
-      var a = (Math.PI * 2 * i) / 24 - Math.PI / 2,
-        rr = i % 2 ? r * 0.74 : r;
-      p.push((cx + Math.cos(a) * rr).toFixed(1) + "," + (cy + Math.sin(a) * rr).toFixed(1));
+    var o = "";
+    for (var i = 0; i < 11; i++) {
+      var a = (Math.PI * 2 * i) / 11 - Math.PI / 2;
+      o += '<circle cx="' + (cx + Math.cos(a) * r * 0.68).toFixed(1) + '" cy="' + (cy + 0.6 + Math.sin(a) * r * 0.68).toFixed(1) + '" r="' + (r * 0.36).toFixed(1) + '" fill="' + c + '"/>';
     }
+    var e = r * 0.2;
     return (
-      '<polygon points="' + p.join(" ") + '" fill="' + c + '"/>' +
-      '<circle cx="' + cx + '" cy="' + (cy + r * 0.05) + '" r="' + (r * 0.5).toFixed(1) + '" fill="' + f + '"/>' +
-      '<path d="M' + (cx - r * 0.22) + " " + (cy - r * 0.06) + "h" + r * 0.12 + "M" + (cx + r * 0.1) + " " + (cy - r * 0.06) + "h" + r * 0.12 + '" stroke="' + c + '" stroke-width="' + (r * 0.09).toFixed(2) + '" stroke-linecap="round"/>' +
-      '<path d="M' + (cx - r * 0.12) + " " + (cy + r * 0.14) + "h" + r * 0.24 + "l-" + r * 0.12 + " " + r * 0.14 + 'z" fill="' + c + '"/>'
+      o +
+      '<circle cx="' + (cx - r * 0.42) + '" cy="' + (cy - r * 0.46) + '" r="' + (r * 0.16).toFixed(1) + '" fill="' + f + '"/>' +
+      '<circle cx="' + (cx + r * 0.42) + '" cy="' + (cy - r * 0.46) + '" r="' + (r * 0.16).toFixed(1) + '" fill="' + f + '"/>' +
+      '<ellipse cx="' + cx + '" cy="' + (cy + r * 0.08) + '" rx="' + (r * 0.5).toFixed(1) + '" ry="' + (r * 0.56).toFixed(1) + '" fill="' + f + '"/>' +
+      '<circle cx="' + (cx - e) + '" cy="' + (cy - r * 0.06) + '" r="' + (r * 0.07).toFixed(2) + '" fill="' + c + '"/><circle cx="' + (cx + e) + '" cy="' + (cy - r * 0.06) + '" r="' + (r * 0.07).toFixed(2) + '" fill="' + c + '"/>' +
+      '<path d="M' + (cx - r * 0.13) + " " + (cy + r * 0.16) + "h" + (r * 0.26).toFixed(2) + "l-" + (r * 0.13).toFixed(2) + " " + (r * 0.14).toFixed(2) + 'z" fill="' + c + '"/>' +
+      '<path d="M' + cx + " " + (cy + r * 0.3) + "v" + (r * 0.1).toFixed(2) + "M" + (cx - r * 0.2) + " " + (cy + r * 0.46) + "q" + (r * 0.2).toFixed(2) + " -" + (r * 0.1).toFixed(2) + " " + (r * 0.4).toFixed(2) + ' 0" stroke="' + c + '" stroke-width="' + (r * 0.07).toFixed(2) + '" fill="none" stroke-linecap="round"/>'
     );
   }
   var GLYPH = {
@@ -11577,7 +11580,7 @@ var RA = {
 
   /* ---------- i cataloghi ---------- */
   function lvN(x) {
-    return { Novizio: 1, Esperto: 2, Maestro: 3, Arciprete: 4, Ierofante: 4, Dono: 0 }[x] || 0;
+    return { Novizio: 1, Esperto: 2, Maestro: 3, Arciprete: 4, Ierofante: 4, Dono: 9 }[x] || 0;
   }
   var CAT = {
     incantesimi: {
@@ -11780,7 +11783,7 @@ var RA = {
       q(".lg-bn-subs", w).innerHTML =
         "<small>Sostanze in bisaccia</small><p>" +
         SUB.map(function (x) {
-          return '<span class="lg-sub s-' + slug(x) + (S[x] ? " is-have" : "") + '"><b>' + S[x] + "</b>" + esc(x) + "</span>";
+          return '<span class="lg-subst s-' + slug(x) + (S[x] ? " is-have" : "") + '"><b>' + S[x] + "</b>" + esc(x) + "</span>";
         }).join("") +
         "</p>";
       var ready = [],
