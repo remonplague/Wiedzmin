@@ -12373,6 +12373,14 @@ var RA = {
     witcher: "M12 3a9 9 0 1 0 .01 0M12 6.5v11M9.2 9h5.6M12 17.5l-1.2-1.5h2.4z",
     search: "M10.5 4a6.5 6.5 0 1 0 .01 0M15.5 15.5L20 20",
     mask: "M4 6c3 1.5 13 1.5 16 0 0 7-3 12-8 12S4 13 4 6zM8 10.5c1-.8 2-.8 3 0M13 10.5c1-.8 2-.8 3 0M10 14.5c1.2.8 2.8.8 4 0",
+    eye: "M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 .01 0",
+    sunrise: "M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0M12 3v6M9.5 5.5L12 3l2.5 2.5M4.5 12.5l1.6 1M19.5 12.5l-1.6 1",
+    sunset: "M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0M12 3v6M9.5 6.5L12 9l2.5-2.5M4.5 12.5l1.6 1M19.5 12.5l-1.6 1",
+    cloud: "M7 18h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18z",
+    moon: "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+    drop: "M12 3c3 4.5 5 7.3 5 10a5 5 0 0 1-10 0c0-2.7 2-5.5 5-10z",
+    tracks: "M6.5 3.5c1.4 0 1.9 1.8 1.5 3.4S5.9 8.6 5.5 7 5.1 3.5 6.5 3.5zM4 9.5l1.5.6M7.8 9.4l1.2-.9M15.5 11.5c1.4 0 1.9 1.8 1.5 3.4s-2.1 1.7-2.5.1-.4-3.5 1-3.5zM13 17.5l1.5.6M16.8 17.4l1.2-.9",
+    skull: "M12 3a7 7 0 0 0-7 7c0 2.6 1.3 4.3 3 5.3V19h8v-3.7c1.7-1 3-2.7 3-5.3a7 7 0 0 0-7-7zM9.5 10.5h.01M14.5 10.5h.01M10.5 19v-2M13.5 19v-2",
   };
   function ico(k, cls) {
     return '<svg class="lg-ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICO[k] || ICO.shield) + '"/></svg>';
@@ -12492,139 +12500,173 @@ var RA = {
     var s = SAYS[Math.floor(Math.random() * SAYS.length)];
     box.innerHTML = "<q>" + esc(s[0]) + "</q><cite>" + esc(s[1]) + "</cite>";
   }
-  /* il pannello della citta': vive nel riquadro in fondo (uno solo per tutto il forum) e si sposta
-     accanto al contenuto. data-pages dice dove: home (la homepage), forum (le sezioni), topic (le discussioni). */
-  function sideYear(a) {
-    var fy = q("[data-wz-year]"),
-      y = (fy && +fy.getAttribute("data-wz-year")) || new Date().getFullYear() - 700;
-    qa("[data-lgy]", a).forEach(function (e) {
-      e.textContent = "anno " + y;
-    });
+
+  /* ---------- l'almanacco di Cintra: l'ora, l'alba, il tramonto, la minaccia dei mostri ---------- */
+  var LAT = 54.35,
+    LNG = 18.65;
+  function sunMin(dt, rise) {
+    var rad = Math.PI / 180,
+      start = new Date(dt.getFullYear(), 0, 0),
+      doy = Math.floor((dt - start) / 864e5),
+      g = ((2 * Math.PI) / 365) * (doy - 1),
+      eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)),
+      de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g),
+      c = Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(de)) - Math.tan(LAT * rad) * Math.tan(de),
+      ha = Math.acos(Math.max(-1, Math.min(1, c))) / rad,
+      utc = 720 - 4 * LNG - eq + (rise ? -4 : 4) * ha;
+    return new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), 0, Math.round(utc)));
   }
-  /* gli ultimi messaggi: in homepage li prepara il motore, altrove si mostrano dall'ultima visita alla homepage */
-  function hubKeep() {
-    var hub = q(".lg-portal .wg-hub, #lg-side .wg-hub[data-wg]");
-    if (!hub || !q(".wg-recent-item", hub)) return;
-    var f = q('[data-pane="forum"] .wg-recent-list', hub),
-      g = q('[data-pane="gdr"] .wg-recent-list', hub);
-    store("wz:lg-recent", { t: Date.now(), f: f ? f.innerHTML : "", g: g ? g.innerHTML : "" });
+  function hhmm(t) {
+    return ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
   }
-  function hubShow(a) {
-    var hub = q(".wg-hub", a);
-    if (!hub || hub.getAttribute("data-wg") || hub.getAttribute("data-lg")) return;
-    var c = store("wz:lg-recent");
-    hub.setAttribute("data-lg", "1");
-    if (!c || (!c.f && !c.g)) {
-      hub.innerHTML = '<p class="wg-recent-empty">Gli ultimi messaggi si leggono in <a href="/">piazza</a>.</p>';
-      return;
+  function dayPart(now, r, s) {
+    var h = now.getHours() + now.getMinutes() / 60,
+      rh = r.getHours() + r.getMinutes() / 60,
+      sh = s.getHours() + s.getMinutes() / 60;
+    if (h < 3) return "l'ora dei lupi";
+    if (h < rh - 0.5) return "prima dell'alba";
+    if (h < rh + 1) return "l'alba";
+    if (h < 11.5) return "mattina";
+    if (h < 13.5) return "mezzogiorno";
+    if (h < sh - 0.75) return "pomeriggio";
+    if (h < sh + 0.75) return "il vespro";
+    if (h < 22) return "sera";
+    return "notte fonda";
+  }
+  function almanac(p) {
+    var box = q("[data-wz-alm]", p);
+    if (!box) return;
+    function tick() {
+      var now = new Date(),
+        r = sunMin(now, true),
+        s = sunMin(now, false);
+      qa('[data-alm="clock"]', box).forEach(function (e) {
+        e.textContent = hhmm(now);
+      });
+      qa('[data-alm="part"]', box).forEach(function (e) {
+        e.textContent = "ora di Cintra · " + dayPart(now, r, s);
+      });
+      qa('[data-alm="rise"]', box).forEach(function (e) {
+        e.textContent = hhmm(r);
+      });
+      qa('[data-alm="set"]', box).forEach(function (e) {
+        e.textContent = hhmm(s);
+      });
+      var night = now < r || now > s;
+      d.documentElement.classList.toggle("lg-night", night);
     }
-    hub.innerHTML =
-      '<div class="wg-hub-tabs" role="tablist"><button type="button" role="tab" data-lgh="f" class="on">' + ico("quill") + "<span>Forum</span></button>" +
-      '<button type="button" role="tab" data-lgh="g">' + ico("swords") + "<span>GDR</span></button></div>" +
-      '<div class="wg-hub-pane on" data-lgp="f"><div class="wg-recent-list">' + (c.f || '<p class="wg-recent-empty">Nessuna attivit&agrave; da mostrare.</p>') + "</div></div>" +
-      '<div class="wg-hub-pane" data-lgp="g"><div class="wg-recent-list">' + (c.g || '<p class="wg-recent-empty">Nessuna attivit&agrave; da mostrare.</p>') + "</div></div>";
-    hub.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-lgh]");
-      if (!b) return;
-      var k = b.getAttribute("data-lgh");
-      qa("[data-lgh]", hub).forEach(function (x) {
-        x.classList.toggle("on", x === b);
-      });
-      qa("[data-lgp]", hub).forEach(function (x) {
-        x.classList.toggle("on", x.getAttribute("data-lgp") === k);
-      });
+    tick();
+    setInterval(tick, 30000);
+    qa("[data-lgi]", box).forEach(function (e) {
+      if (!q(".lg-ico", e)) e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
     });
+    var th = q('[data-alm="threat"]', box);
+    if (th && (D.beasts || []).length) {
+      var dt = new Date(),
+        n = Math.floor((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000) % D.beasts.length),
+        b = D.beasts[n],
+        lv = { Bassa: 1, Media: 2, Alta: 3, Mortale: 4 }[b.th] || 1,
+        word = ["", "Bassa", "Media", "Alta", "Mortale"][lv],
+        note = ["", "Le strade sono tranquille, per quanto possono esserlo.", "Qualcosa si muove fuori dalle mura. Si viaggia in compagnia.", "I contratti si moltiplicano. Chi ha l'argento, lo affili.", "Le campane del porto suonano a stormo."][lv];
+      th.innerHTML =
+        '<p class="lg-alm-tk">Minaccia dei mostri</p><div class="lg-alm-tr"><span class="lg-alm-dm">' +
+        [1, 2, 3, 4].map(function (k) {
+          return '<i class="' + (k <= lv ? "is-on" : "") + '"></i>';
+        }).join("") +
+        "</span><div><b>" + word + "</b><small>" + esc(note) + "</small></div></div>";
+    }
   }
-  /* il pannello prende vita una volta sola: numeri, arrivi, icone, ricerca, anno */
-  function sideInit(a) {
-    sideYear(a);
-    if (a.getAttribute("data-lgc")) return;
-    a.setAttribute("data-lgc", "1");
-    cast2().then(function (l) {
-      counts(l);
-      arrivals(l);
-    });
-    qa("[data-lgi]", a).forEach(function (e) {
-      e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
-    });
-    qa("[data-lg-search]", a).forEach(function (bt) {
-      bt.addEventListener("click", function () {
-        var t = q(".wg-fn-trigger");
-        if (t) t.click();
+  /* ---------- i sensi del witcher: il cursore rivela le tracce nel quadro ---------- */
+  var CLUES = [
+    [17, 74, "tracks", "Impronte palmate che salgono dal molo: affogatori, almeno tre."],
+    [36, 62, "claws", "Tre graffi sul legno della banchina, troppo larghi per un lupo."],
+    [55, 84, "drop", "Sangue scuro e freddo. Non &egrave; umano."],
+    [28, 34, "eye", "Una luce bassa sull&rsquo;acqua, dove non c&rsquo;&egrave; nessuna barca."],
+  ];
+  function senses(p) {
+    var h = q(".lg-p-hero", p),
+      pic = h && q(".lg-p-pic", h);
+    if (!pic || q(".lg-sense", pic)) return;
+    var layer = d.createElement("div");
+    layer.className = "lg-sense";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = CLUES.map(function (c, i) {
+      return '<span class="lg-clue" data-i="' + i + '" style="left:' + c[0] + "%;top:" + c[1] + '%">' + ico(c[2]) + "<em>" + c[3] + "</em></span>";
+    }).join("");
+    pic.appendChild(layer);
+    var wel = q(".lg-p-wel", h);
+    if (wel)
+      wel.insertAdjacentHTML(
+        "beforeend",
+        '<button type="button" class="lg-sense-btn" aria-pressed="false">' + ico("eye") + '<span><b>Sensi da witcher</b><small>passa il cursore sul quadro e cerca le tracce</small></span><i class="lg-sense-n">0 / ' + CLUES.length + "</i></button>" +
+          '<p class="lg-sense-msg" hidden>Tutte le tracce trovate. C&rsquo;&egrave; un contratto che fa per te: <a href="/?f=65123542">Affogatori sotto le banchine &rarr;</a></p>',
+      );
+    var btn = q(".lg-sense-btn", h),
+      cnt = q(".lg-sense-n", h),
+      msg = q(".lg-sense-msg", h),
+      found = {},
+      md = null;
+    function hum() {
+      md = md || q(".lg-hero-medal", h);
+      if (!md || RM) return;
+      md.classList.remove("is-hum");
+      void md.offsetWidth;
+      md.classList.add("is-hum");
+    }
+    function mark(i) {
+      if (found[i]) return;
+      found[i] = 1;
+      var el = q('.lg-clue[data-i="' + i + '"]', layer);
+      if (el) el.classList.add("is-found");
+      hum();
+      var n = Object.keys(found).length;
+      if (cnt) cnt.textContent = n + " / " + CLUES.length;
+      if (n === CLUES.length && msg) msg.hidden = false;
+    }
+    function look(x, y) {
+      var r = pic.getBoundingClientRect(),
+        lx = x - r.left,
+        ly = y - r.top;
+      h.style.setProperty("--mx", lx + "px");
+      h.style.setProperty("--my", ly + "px");
+      CLUES.forEach(function (c, i) {
+        var dx = (c[0] / 100) * r.width - lx,
+          dy = (c[1] / 100) * r.height - ly;
+        if (dx * dx + dy * dy < 55 * 55) mark(i);
       });
+    }
+    pic.addEventListener("pointermove", function (e) {
+      h.classList.add("is-sense");
+      look(e.clientX, e.clientY);
     });
-  }
-  /* fuori dalla homepage il pannello si prende dalla homepage stessa (riquadro visibile solo ai membri),
-     e si tiene per mezz'ora: cosi' agli ospiti non arriva niente */
-  function sideHtml() {
-    var c = store("wz:lg-side");
-    if (c && c.h && Date.now() - c.t < 18e5) return Promise.resolve(c.h);
-    if (!window.fetch || !window.DOMParser) return Promise.resolve("");
-    return fetch("/", { credentials: "same-origin" })
-      .then(function (r) {
-        return r.arrayBuffer();
-      })
-      .then(function (buf) {
-        var txt;
-        try {
-          txt = new TextDecoder(d.characterSet || "windows-1252").decode(buf);
-        } catch (e) {
-          txt = new TextDecoder("utf-8").decode(buf);
+    pic.addEventListener("pointerleave", function () {
+      if (!h.classList.contains("is-lit")) h.classList.remove("is-sense");
+    });
+    if (btn)
+      btn.addEventListener("click", function () {
+        var on = !h.classList.contains("is-lit");
+        h.classList.toggle("is-lit", on);
+        h.classList.toggle("is-sense", on);
+        btn.setAttribute("aria-pressed", String(on));
+        if (on) {
+          hum();
+          CLUES.forEach(function (c, i) {
+            setTimeout(function () {
+              mark(i);
+            }, 500 + i * 450);
+          });
         }
-        var el = new DOMParser().parseFromString(txt, "text/html").getElementById("lg-side"),
-          h = el ? el.outerHTML : "";
-        store("wz:lg-side", { t: Date.now(), h: h });
-        return h;
-      })
-      .catch(function () {
-        return (c && c.h) || "";
       });
   }
-  function sidePages(a) {
-    return String(a.getAttribute("data-pages") || "home forum").toLowerCase().split(/[\s,]+/);
+  /* ---------- la nebbia e le braci dietro la pagina ---------- */
+  function atmo() {
+    if (q(".lg-atmo") || !B) return;
+    var a = d.createElement("div");
+    a.className = "lg-atmo";
+    a.setAttribute("aria-hidden", "true");
+    a.innerHTML = '<i class="lg-fog is-1"></i><i class="lg-fog is-2"></i><i class="lg-vig"></i>';
+    B.insertBefore(a, B.firstChild);
   }
-  function side() {
-    if (B.id === "board") {
-      var a = q("#lg-side");
-      if (!a) return;
-      if (!a.getAttribute("data-lgc")) store("wz:lg-side", null);
-      sideInit(a);
-      if (sidePages(a).indexOf("home") < 0) a.remove();
-      else a.hidden = false;
-      return;
-    }
-    if ((B.id !== "forum" && B.id !== "topic") || d.documentElement.getAttribute("data-lgs")) return;
-    if (!(window.WG && window.WG.ready) || !q(".container")) return;
-    d.documentElement.setAttribute("data-lgs", "1");
-    sideHtml().then(function (html) {
-      if (!html || q(".lg-p-main.is-inner")) return;
-      var box = d.createElement("div");
-      box.innerHTML = html;
-      var a = box.firstElementChild;
-      if (!a || a.id !== "lg-side" || sidePages(a).indexOf(B.id) < 0) return;
-      var start = q(".container>.wg-sec-head") || q(".container>ul.nav") || q(".container>.nav");
-      if (!start) return;
-      var main = d.createElement("div"),
-        col = d.createElement("div");
-      main.className = "lg-p-main is-inner";
-      col.className = "lg-p-col";
-      start.parentNode.insertBefore(main, start.nextSibling);
-      var n = main.nextSibling;
-      while (n) {
-        var nx = n.nextSibling;
-        if (n.nodeType === 1 && (n.id === "c_up" || /(^|\s)(al-partners|stats)(\s|$)/.test(n.className || ""))) break;
-        col.appendChild(n);
-        n = nx;
-      }
-      main.appendChild(col);
-      main.appendChild(a);
-      a.hidden = false;
-      d.documentElement.classList.add("lg-has-side");
-      sideInit(a);
-      hubShow(a);
-    });
-  }
-  window.WZ_SIDE = side;
   function portal() {
     var p = q(".lg-portal");
     if (!p) return;
@@ -12651,6 +12693,17 @@ var RA = {
       if (h && window.WZ_ARMS) e.innerHTML = window.WZ_ARMS(h, +e.getAttribute("data-size") || 96);
     });
     says();
+    cast2().then(function (l) {
+      counts(l);
+      arrivals(l);
+    });
+    var img = q(".lg-p-pic[data-img]", p);
+    if (img && /^https?:\/\//.test(img.getAttribute("data-img"))) q(".lg-p-hero", p).style.setProperty("--hero-img", 'url("' + img.getAttribute("data-img").replace(/"/g, "") + '")');
+    almanac(p);
+    senses(p);
+    qa(".lg-p-chron li[data-sign]", p).forEach(function (li) {
+      if (!q(".lg-chr-dot", li)) li.insertAdjacentHTML("afterbegin", '<i class="lg-chr-dot" aria-hidden="true">' + sign(li.getAttribute("data-sign")) + "</i>");
+    });
   }
 
   /* =====================================================================
@@ -12672,13 +12725,10 @@ var RA = {
   }
   function run() {
     try {
+      atmo();
+    } catch (e) {}
+    try {
       portal();
-    } catch (e) {}
-    try {
-      side();
-    } catch (e) {}
-    try {
-      hubKeep();
     } catch (e) {}
     try {
       emblems();
