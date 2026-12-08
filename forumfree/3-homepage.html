@@ -1,15 +1,18 @@
-<!-- LILAC & GOOSEBERRIES - HOMEPAGE "IL PORTALE": il quadro di Cintra con il benvenuto e tre scorciatoie, una fascia di icone,
-     le sezioni su pergamena a sinistra e il pannello della citta' a destra (dal riquadro in fondo), in fondo la mappa, una frase e l'invito a scrivere la scheda.
-     Le sezioni del forum vengono spostate qui dentro dallo script (riquadro data-wz-board).
-     Il pannello di destra (chi vive a Cintra, arrivi, messaggi, contratti, Sette Case, creatura) sta nel riquadro
-     IN FONDO, perche' e' lo stesso in homepage e nelle sezioni: contratti e influenza delle Case si cambiano li'.
+<!-- LILAC & GOOSEBERRIES - HOMEPAGE "IL PORTALE"
+     In ordine: il quadro di Cintra (con i sensi del witcher: il cursore rivela le tracce) e l'almanacco, tre scorciatoie,
+     la fascia di icone, la cronaca di Cintra, la citta' oggi (Gazzetta, ultimi messaggi, chi vive a Cintra e gli ultimi arrivi),
+     le sezioni su pergamena, la bacheca dei contratti con la creatura del giorno, le Sette Case, e in fondo mappa, frase e invito.
+     Le sezioni del forum vengono spostate qui dentro dallo script (riquadro data-wz-board); la barra a destra le scorre.
+     Il quadro: per cambiare immagine, mettere l'indirizzo in data-img (solo immagini che si ha il diritto di usare).
+     La Gazzetta: si cambiano i blocchi "lg-news". I contratti: i blocchi "lg-notice" (luogo, titolo, testo, compenso).
+     L'influenza delle Case: data-inf="Corona,Piazze,Oro" da 0 a 10, nei blocchi "lg-inf".
      data-wz-year: vuoto = anno reale meno 700 (il 2026 e' il 1326). Per forzarlo: data-wz-year="1326".
      Stile in wz.css, script in wz.js (GitHub: remonplague/Wiedzmin). La homepage precedente e' in versioni/v2. -->
 <div class="wz-home lg-home lg-portal" data-wz-cal="1" data-wz-year="">
 
 <section class="lg-p-top" aria-label="Lilac &amp; Gooseberries">
 <div class="lg-p-hero">
-<div class="lg-p-pic"></div>
+<div class="lg-p-pic" data-img=""></div>
 <div class="lg-p-wel">
 <p class="lg-p-k">The Witcher &middot; GDR play by forum</p>
 <h1>Benvenuti</h1>
@@ -19,12 +22,27 @@
 <p class="lg-p-go"><a href="/?f=65123483">Scrivi la scheda</a><a href="/?f=65123484">Prenota un volto</a></p>
 </div>
 </div>
+<aside class="lg-alm" data-wz-alm="1" aria-label="Almanacco di Cintra">
+<p class="lg-p-kick">Almanacco della Rocca</p>
+<h3><span data-cal="y">anno 1326</span></h3>
+<p class="lg-alm-se" data-cal="season">&nbsp;</p>
+<div class="lg-alm-clock"><b data-alm="clock">--:--</b><span><i data-cal="wd">&nbsp;</i> <i data-cal="d">&middot;</i> <i data-cal="m">&nbsp;</i><small data-alm="part">ora di Cintra</small></span></div>
+<ul class="lg-alm-l">
+<li data-lgi="sunrise"><span>Alba</span><b data-alm="rise">--:--</b></li>
+<li data-lgi="sunset"><span>Tramonto</span><b data-alm="set">--:--</b></li>
+<li class="is-moon"><i class="lg-alm-moon" data-cal="moon"></i><span>Luna</span><b data-cal="moon-n">la luna</b></li>
+<li data-lgi="cloud"><span>Cielo</span><b><i class="wz-wx-t">--&deg;</i><small class="wz-wx-d">si guarda il cielo&hellip;</small></b></li>
+<li data-lgi="candle"><span>Festa</span><b><i data-cal="feast-n">&nbsp;</i><small data-cal="feast">&nbsp;</small></b></li>
+</ul>
+<div class="lg-alm-th" data-alm="threat"></div>
+</aside>
+</section>
+
 <nav class="lg-p-cards" aria-label="Per cominciare">
 <a href="/?t=81309212" data-lgi="book"><span><b>Guida per i nuovi arrivati</b><small>Il Tomo in quindici capitoli: regole, citt&agrave;, scheda.</small></span></a>
-<a href="/?f=65102892" data-lgi="calendar"><span><b>Il calendario di Cintra</b><small><i data-cal="wd">&nbsp;</i> <i data-cal="d">&middot;</i> <i data-cal="m">&nbsp;</i>, <i data-cal="y">anno 1326</i>. Prossima festa: <i data-cal="feast-n">&nbsp;</i>, <i data-cal="feast">&nbsp;</i>.</small></span></a>
+<a href="/?f=65102892" data-lgi="calendar"><span><b>Feste e giocate</b><small>Eventi della Corona, giocate aperte e avvisi dello staff.</small></span></a>
 <a href="/?f=65123485" data-lgi="swords"><span><b>Cerca compagni di gioco</b><small>Richieste e legami: parenti, rivali, vecchi debiti.</small></span></a>
 </nav>
-</section>
 
 <nav class="lg-p-strip" aria-label="Scorciatoie">
 <a href="/?t=81309212" data-lgi="compass"><span>Primi passi</span></a>
@@ -40,9 +58,55 @@
 <a href="/?f=65102892" data-lgi="mail"><span>Bacheca</span></a>
 </nav>
 
-<div class="lg-p-main">
-<div class="lg-p-board" data-wz-board="1"></div>
+<section class="lg-p-chron lg-p-sec" aria-label="La cronaca di Cintra">
+<header class="lg-p-sh"><p class="lg-p-kick">Dagli annali della Rocca</p><h2>La cronaca di Cintra</h2></header>
+<ol>
+<li data-sign="aard"><b>I &middot; 1296</b><strong>La Notte dei Leoni</strong><span>La citt&agrave; si solleva e caccia la guarnigione imperiale prima dell&rsquo;alba.</span></li>
+<li data-sign="igni"><b>II &middot; 1303</b><strong>La Pace delle Due Rive</strong><span>Dopo sei anni di guerra Nilfgaard rinuncia a ogni terra oltre l&rsquo;Amell.</span></li>
+<li data-sign="yrden"><b>III &middot; 1305</b><strong>La Carta del Leone</strong><span>Nascono il Consiglio delle Sette Case e l&rsquo;Assemblea delle Piazze.</span></li>
+<li data-sign="quen"><b>IV &middot; 1311</b><strong>Novigrad brucia</strong><span>Banche e gilde scappano a sud: Cintra diventa la pi&ugrave; ricca dei regni.</span></li>
+<li data-sign="axii" class="is-now"><b>V &middot; 1325</b><strong>Le luci sulla Valle</strong><span>Sopra la Valle dell&rsquo;Abbondanza scendono luci che nessuno sa spiegare.</span></li>
+</ol>
+</section>
+
+<section class="lg-p-city lg-p-sec" aria-label="La citt&agrave; oggi">
+<div class="lg-p-box lg-p-gz">
+<header class="lg-p-sh is-box"><p class="lg-p-kick">Dalla Rocca</p><h2>La Gazzetta</h2></header>
+<a class="lg-news" href="/?f=65102892"><small>Dalla Rocca</small><b>Si aprono le porte di Lilac &amp; Gooseberries</b><span>Il Tomo &egrave; completo, le schede si scrivono da subito. Il primo bando della Corona cerca nobili, mercanti, studenti della Torre, allievi di Kaer Le&ograve;n e gente del porto.</span></a>
+<a class="lg-news" href="/?f=65123483"><small>Dalla Porta del Mare</small><b>Si cercano volti nuovi</b><span>Prenota il volto, poi scrivi la scheda: il costruttore nel Tomo fa i conti al posto tuo.</span></a>
+<a class="lg-news" href="/?f=65123485"><small>Dal Colle</small><b>Le Sette Case cercano parenti</b><span>Figli cadetti, bastardi riconosciuti, vassalli e servitori: in Richieste e legami.</span></a>
 </div>
+<div class="lg-p-box lg-p-hub al-latest">
+<header class="lg-p-sh is-box"><p class="lg-p-kick">Il forum e le giocate</p><h2>Ultime attivit&agrave;</h2></header>
+<div class="wg-hub"></div>
+</div>
+<div class="lg-p-stack">
+<section class="lg-p-box"><header class="lg-p-sh is-box is-sm"><p class="lg-p-kick">Il censimento</p><h3>Chi vive a Cintra</h3></header><ul class="lg-p-count" data-wz-count="1"><li class="is-none">Si contano le anime&hellip;</li></ul></section>
+<section class="lg-p-box"><header class="lg-p-sh is-box is-sm"><p class="lg-p-kick">Appena giunti</p><h3>Ultimi arrivi</h3></header><ul class="lg-p-new" data-wz-new="1"><li class="is-none">Si sfoglia il registro&hellip;</li></ul></section>
+</div>
+</section>
+
+<div class="lg-p-board" data-wz-board="1"></div>
+
+<section class="lg-p-hunt lg-p-sec" id="contratti" aria-label="Contratti della Corona">
+<header class="lg-p-sh"><p class="lg-p-kick">La Porta del Mare</p><h2>Contratti della Corona</h2><p>I mostri non hanno firmato la pace. Gli avvisi si inchiodano alla Porta del Mare: chi ha una spada d&rsquo;argento, o abbastanza fegato, sa dove trovarli.</p></header>
+<div class="lg-p-hunt-g">
+<div class="lg-notices">
+<a class="lg-notice" href="/?f=65123542"><i class="lg-ct-nail" aria-hidden="true"></i><small>Contratto &middot; il Molo Nero</small><b>Affogatori sotto le banchine</b><span>Tre scaricatori spariti in una settimana. La gilda dei barcaioli paga, la Guardia guarda altrove.</span><em>150 corone</em></a>
+<a class="lg-notice" href="/?f=65123545"><i class="lg-ct-nail" aria-hidden="true"></i><small>Contratto &middot; il Bosco di Gwyn</small><b>Corna tra gli alberi</b><span>I boscaioli di Merla non tornano. Chi li ha cercati giura di aver visto un cranio di cervo che lo guardava.</span><em>400 corone</em></a>
+<a class="lg-notice" href="/?f=65123545"><i class="lg-ct-nail" aria-hidden="true"></i><small>Avviso &middot; Villa Uvaspina</small><b>Luci sul Cerchio di Pietre</b><span>Chi sa spiegare le luci sopra la Valle si presenti alla Casa Dunbrae. Si chiede discrezione.</span><em>da concordare</em></a>
+</div>
+<aside class="lg-beast lg-p-box" data-wz-beast="1"></aside>
+</div>
+</section>
+
+<section class="lg-p-hs lg-p-sec" aria-label="Le Sette Case">
+<header class="lg-p-sh"><p class="lg-p-kick">La Sala dei Leoni</p><h2>Le Sette Case</h2><p>Favore della Corona, amore delle Piazze e oro in cassa, aggiornati a ogni luna dallo staff.</p></header>
+<div class="lg-inf" hidden>
+<i data-house="leonmar" data-inf="9,7,6"></i><i data-house="morvenna" data-inf="7,8,3"></i><i data-house="dunbrae" data-inf="6,6,8"></i><i data-house="corvaith" data-inf="8,3,6"></i><i data-house="ardael" data-inf="7,6,5"></i><i data-house="varn" data-inf="4,5,4"></i><i data-house="ostrade" data-inf="6,4,10"></i>
+</div>
+<div class="lg-hs-list" data-wz-houses="1"></div>
+</section>
 
 <section class="lg-p-foot" aria-label="Il Continente">
 <div class="lg-p-f1"><span class="lg-p-map"><svg viewBox="0 0 132 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 64c9-3 12-14 22-17s14 6 24 3 12-16 24-15 16 9 24 7" stroke-width="1.2"/><path d="M4 72c10-2 18 0 27-3s15-9 25-8" stroke-width=".9" stroke-dasharray="2 3"/><path d="M22 40l3-6 3 6zM21 40h8M48 30l2-4 2 4zM60 52l2-4 2 4zM14 30c4-1 6 1 8 0" stroke-width=".9"/><path d="M30 56l4-3 4 3v5h-8zM34 53v-3" stroke-width="1"/><circle cx="100" cy="58" r="19" stroke-width="1"/><circle cx="100" cy="58" r="14" stroke-width=".6" stroke-dasharray="1 2.4"/><path d="M100 33l3.5 21.5L100 58l-3.5-3.5zM100 83l-3.5-21.5L100 58l3.5 3.5zM75 58l21.5-3.5L100 58l-3.5 3.5zM125 58l-21.5 3.5L100 58l3.5-3.5z" stroke-width=".9"/><path d="M100 27v-3M98.5 22.5h3" stroke-width=".9"/></g></svg></span><div>
