@@ -5286,16 +5286,14 @@ html body .wg-topbar .wg-fn-kbd{color:#d9dce1!important; background:rgba(217,220
  --st-orn:#8e959d; --st-silver:#c6cbd1; --st-silver-l:#e7eaed; --st-text:#d3d7db; --st-dim:#99a0a7; --st-faint:#6d747b;
  --st-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .16  0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); --st-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
  --f-cap:'Cinzel', 'Cormorant Garamond', Georgia, serif;
- --row-bg:#1b1e22; --row-bg2:#202429; --row-line:#363c43; --row-line2:#262a30; --row-ink:#e3e6e9; --row-soft:#c2c7cc; --row-dim:#959ca3;
- --row-eng-blend:screen; --row-eng-filter:grayscale(1) contrast(1.25) brightness(.7); --row-eng-op:.32; --row-paper:none;
+ --row-bg:#e2d6be; --row-bg2:#ebe1cc; --row-line:#8f7f62; --row-line2:#c2b08b; --row-ink:#29231d; --row-soft:#40372e; --row-dim:#6e6151;
+ --row-eng-blend:multiply; --row-eng-filter:grayscale(1) contrast(1.6) brightness(1.18); --row-eng-op:.34; --row-paper:var(--st-paper);
  /* notte: ardesia e acciaio */
  --page:#0e1012; --frame:#14161a; --panel:#1a1d21; --panel2:#202328; --panel3:#282c32; --tile:#2f343a; --head:#171a1d;
  --line:#292e34; --line2:#373d44; --line3:#58606a;
  --text:#d9dce0; --text-strong:#f3f5f7; --soft:#cbd0d5; --muted:#a1a7ae; --dim:#8b9299; --faint:#6b727a;
 }
 html.wg-light{
- --row-bg:#e5dac4; --row-bg2:#ede4d1; --row-line:#9f8f72; --row-line2:#c6b592; --row-ink:#29231d; --row-soft:#40372e; --row-dim:#6e6151;
- --row-eng-blend:multiply; --row-eng-filter:grayscale(1) contrast(1.6) brightness(1.18); --row-eng-op:.34; --row-paper:var(--st-paper);
  /* giorno: la pagina resta d'ardesia, la colonna e' pergamena */
  --page:#101215; --frame:#ebe2d1; --panel:#f4eee2; --panel2:#ede5d5; --panel3:#e3d8c4; --tile:#d9ccb4; --head:#f1eadd;
  --line:#ddd1bb; --line2:#cdbd9f; --line3:#a8977a;
@@ -5339,7 +5337,6 @@ html body .board .big_list>li.wg-card.lg-row .wg-last-when{display:none!importan
 html body .board .big_list>li.wg-card.lg-row .wg-last-who, html body .board .big_list>li.wg-card.lg-row .wg-last-who a{white-space:nowrap; color:var(--row-dim)!important; font:inherit!important}
 html body .board .big_list>li.wg-card.lg-row .wg-last-who::before{content:'di '; text-transform:none; font:italic 400 12px 'EB Garamond', serif}
 html body .board .big_list>li.wg-card.lg-row .wg-count{margin-left:auto!important; white-space:nowrap; color:var(--row-dim)!important; font:inherit!important; padding:0!important; background:none!important; border:0!important}
-html body .board .big_list>li.wg-card.lg-row.empty .wg-card-bar::before{content:'Nessun messaggio, per ora'; font:italic 400 13px 'EB Garamond', serif; letter-spacing:0; text-transform:none}
 /* le testate delle categorie: una riga incisa */
 html body .board>li.skin_tbl{background:none!important; border:0!important; box-shadow:none!important; padding:0!important; margin:0 0 18px!important; border-radius:0!important}
 html body .board>li.skin_tbl::before, html body .board>li.skin_tbl::after{content:none!important}
@@ -5535,3 +5532,20 @@ html.lg-is-portal .lg-p-board li.skin_tbl td.mback_center .mtitle::after{color:#
  .lg-p-cards, .lg-p-side{grid-template-columns:1fr}
  .lg-p-strip{flex-wrap:nowrap}
 }
+
+/* ---------- ritocchi del portale ---------- */
+html body .board .big_list>li.wg-card.lg-row .wg-last-empty{font:italic 400 13.5px/1.2 'EB Garamond', Georgia, serif!important; letter-spacing:0!important; text-transform:none!important; color:var(--row-dim)!important; flex:1 1 auto}
+html body .board .big_list>li.wg-card.lg-row:last-child:nth-child(odd){grid-column:1 / -1}
+html body .board .big_list>li.wg-card.lg-row:last-child:nth-child(odd) .wg-card-desc{max-width:70ch}
+html body .board .big_list>li.wg-card.lg-row:last-child:nth-child(odd)::before{width:42%!important}
+html body .board>li.skin_tbl .big_list{margin:0!important}
+html body .lg-p-board .board>li.skin_tbl, html body .lg-p-board .board>li.skin_tbl.av-cat{padding:0!important}
+html body .board li.skin_tbl td.mback_center{flex-direction:row!important; justify-content:flex-start!important}
+html body .board li.skin_tbl .lg-cat-sign{margin:0!important; order:0}
+html.lg-is-portal .al-rail{display:none!important}
+.lg-p-count li.is-none, .lg-p-new li.is-none{display:block!important}
+.lg-p-hub .wg-hub-tabs button.on{background:rgba(198,203,209,.07)!important}
+.lg-p-strip a{flex:1 1 0; min-width:0; justify-content:flex-start; gap:7px; padding:11px 9px; white-space:normal; font-size:9px; line-height:1.25; letter-spacing:.1em}
+.lg-p-strip .lg-ico{width:19px; height:19px}
+html body::before, html.wg-light body::before{background:radial-gradient(ellipse 70% 45% at 50% -5%, rgba(160,175,195,.10), transparent 70%)!important}
+html.wg-light body::after{opacity:.6}

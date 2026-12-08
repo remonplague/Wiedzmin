@@ -10481,7 +10481,7 @@ var AM = [
 ];
 /* le Sette Case: chiave, nome, campo, carica, motto, sede, carica nel regno, capo, persone, alleati, rivali, testo */
 var HO = [
-  ["leonmar", "Leonmar", "#4f3570", "#d9dbe2", "lions", "Dal mare, il ruggito", "La Rocca di Cintra", "La Corona",
+  ["leonmar", "Leonmar", "#1f2c40", "#d9dbe2", "lions", "Dal mare, il ruggito", "La Rocca di Cintra", "La Corona",
     "La regina Elowen I, ventisei anni",
     "Il duca Cassian Leonmar, zio della regina ed ex Lord Protettore; la principessa Ysmay, sorella minore, quindici anni e già troppo popolare",
     "Morvenna, Ardael", "Varn",
@@ -10501,7 +10501,7 @@ var HO = [
     "Dama Liesel Corvaith, che dirige gli archivi e non dimentica una data; Aldric Corvaith, giudice della Corte Alta; e molti nipoti di cui nessuno conosce il mestiere",
     "Leonmar, finché conviene", "Dunbrae, Varn",
     "Tengono i sigilli, i tribunali e gli archivi. Ufficialmente custodiscono la legge; ufficiosamente sanno tutto di tutti. Il loro corvo nero sta su campo d'argento, e a Cintra si dice che ogni corvo sul tetto lavori per loro."],
-  ["ardael", "Ardael", "#1c1a20", "#c2a9df", "lilac", "Fiorisce due volte", "I Giardini di Ardael, ai margini dei Tigli", "La Diplomazia e le Arti",
+  ["ardael", "Ardael", "#1c1a20", "#d9dbe2", "lilac", "Fiorisce due volte", "I Giardini di Ardael, ai margini dei Tigli", "La Diplomazia e le Arti",
     "Dama Isolde aep Ardael, mezzelfa, centoquaranta anni",
     "Caerwyn Ardael, ambasciatore a Dol Blathanna; Sefa Ardael, magistra della Torre Lilla e sua patrona segreta",
     "Leonmar, Dunbrae, la Torre Lilla", "Varn",
@@ -12497,9 +12497,9 @@ var RA = {
     var slot = q("[data-wz-board]", p),
       b = q(".container > ul.board") || q("ul.board");
     if (slot && b && !slot.contains(b)) slot.appendChild(b);
-    if (p.getAttribute("data-on")) return;
-    p.setAttribute("data-on", "1");
     d.documentElement.classList.add("lg-is-portal");
+    if (p.getAttribute("data-lgp")) return;
+    p.setAttribute("data-lgp", "1");
     qa("[data-lgi]", p).forEach(function (e) {
       e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
     });
