@@ -12535,56 +12535,94 @@ var RA = {
       });
     });
   }
-  function side() {
-    var a = q("#lg-side");
-    if (!a) return;
-    var where = B.id === "board" ? "home" : B.id,
-      pages = String(a.getAttribute("data-pages") || "home forum").toLowerCase().split(/[\s,]+/);
+  /* il pannello prende vita una volta sola: numeri, arrivi, icone, ricerca, anno */
+  function sideInit(a) {
     sideYear(a);
-    if (pages.indexOf(where) < 0) return;
-    if (!a.getAttribute("data-lgc")) {
-      a.setAttribute("data-lgc", "1");
-      cast2().then(function (l) {
-        counts(l);
-        arrivals(l);
+    if (a.getAttribute("data-lgc")) return;
+    a.setAttribute("data-lgc", "1");
+    cast2().then(function (l) {
+      counts(l);
+      arrivals(l);
+    });
+    qa("[data-lgi]", a).forEach(function (e) {
+      e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
+    });
+    qa("[data-lg-search]", a).forEach(function (bt) {
+      bt.addEventListener("click", function () {
+        var t = q(".wg-fn-trigger");
+        if (t) t.click();
       });
-      qa("[data-lgi]", a).forEach(function (e) {
-        e.insertAdjacentHTML("afterbegin", ico(e.getAttribute("data-lgi")));
+    });
+  }
+  /* fuori dalla homepage il pannello si prende dalla homepage stessa (riquadro visibile solo ai membri),
+     e si tiene per mezz'ora: cosi' agli ospiti non arriva niente */
+  function sideHtml() {
+    var c = store("wz:lg-side");
+    if (c && c.h && Date.now() - c.t < 18e5) return Promise.resolve(c.h);
+    if (!window.fetch || !window.DOMParser) return Promise.resolve("");
+    return fetch("/", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        var txt;
+        try {
+          txt = new TextDecoder(d.characterSet || "windows-1252").decode(buf);
+        } catch (e) {
+          txt = new TextDecoder("utf-8").decode(buf);
+        }
+        var el = new DOMParser().parseFromString(txt, "text/html").getElementById("lg-side"),
+          h = el ? el.outerHTML : "";
+        store("wz:lg-side", { t: Date.now(), h: h });
+        return h;
+      })
+      .catch(function () {
+        return (c && c.h) || "";
       });
-      qa("[data-lg-search]", a).forEach(function (bt) {
-        bt.addEventListener("click", function () {
-          var t = q(".wg-fn-trigger");
-          if (t) t.click();
-        });
-      });
-    }
-    if (where === "home") {
-      var m = q(".lg-portal .lg-p-main");
-      if (m && a.parentNode !== m) m.appendChild(a);
-      if (m) a.hidden = false;
+  }
+  function sidePages(a) {
+    return String(a.getAttribute("data-pages") || "home forum").toLowerCase().split(/[\s,]+/);
+  }
+  function side() {
+    if (B.id === "board") {
+      var a = q("#lg-side");
+      if (!a) return;
+      if (!a.getAttribute("data-lgc")) store("wz:lg-side", null);
+      sideInit(a);
+      if (sidePages(a).indexOf("home") < 0) a.remove();
+      else a.hidden = false;
       return;
     }
-    if (a.parentNode && a.parentNode.classList && a.parentNode.classList.contains("lg-p-main")) return;
-    if (!(window.WG && window.WG.ready)) return;
-    var start = q(".container>.wg-sec-head") || q(".container>.wg-tp-head") || q(".container>ul.nav") || q(".container>.nav");
-    if (!start) return;
-    var main = d.createElement("div"),
-      col = d.createElement("div");
-    main.className = "lg-p-main is-inner";
-    col.className = "lg-p-col";
-    start.parentNode.insertBefore(main, start.nextSibling);
-    var n = main.nextSibling;
-    while (n) {
-      var nx = n.nextSibling;
-      if (n.nodeType === 1 && (n.id === "c_up" || /(^|\s)(al-partners|stats)(\s|$)/.test(n.className || ""))) break;
-      col.appendChild(n);
-      n = nx;
-    }
-    main.appendChild(col);
-    main.appendChild(a);
-    a.hidden = false;
-    d.documentElement.classList.add("lg-has-side");
-    hubShow(a);
+    if ((B.id !== "forum" && B.id !== "topic") || d.documentElement.getAttribute("data-lgs")) return;
+    if (!(window.WG && window.WG.ready) || !q(".container")) return;
+    d.documentElement.setAttribute("data-lgs", "1");
+    sideHtml().then(function (html) {
+      if (!html || q(".lg-p-main.is-inner")) return;
+      var box = d.createElement("div");
+      box.innerHTML = html;
+      var a = box.firstElementChild;
+      if (!a || a.id !== "lg-side" || sidePages(a).indexOf(B.id) < 0) return;
+      var start = q(".container>.wg-sec-head") || q(".container>ul.nav") || q(".container>.nav");
+      if (!start) return;
+      var main = d.createElement("div"),
+        col = d.createElement("div");
+      main.className = "lg-p-main is-inner";
+      col.className = "lg-p-col";
+      start.parentNode.insertBefore(main, start.nextSibling);
+      var n = main.nextSibling;
+      while (n) {
+        var nx = n.nextSibling;
+        if (n.nodeType === 1 && (n.id === "c_up" || /(^|\s)(al-partners|stats)(\s|$)/.test(n.className || ""))) break;
+        col.appendChild(n);
+        n = nx;
+      }
+      main.appendChild(col);
+      main.appendChild(a);
+      a.hidden = false;
+      d.documentElement.classList.add("lg-has-side");
+      sideInit(a);
+      hubShow(a);
+    });
   }
   window.WZ_SIDE = side;
   function portal() {
