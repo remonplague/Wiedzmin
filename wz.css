@@ -5248,3 +5248,16 @@ html:not(.wg-light) .lg-kk .lg-sign, .lg-band .lg-kk .lg-sign, html:not(.wg-ligh
 .lg-news small{color:#d9a2a2!important}
 .lg-tm-hero{border:14px solid transparent; border-image:var(--lg-frame) 1}
 .lg-tm-hero .lg-claw{fill:#f1f2f4!important; opacity:.12!important}
+
+:root{--lg-damask-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='96' viewBox='0 0 72 96'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M36 8c5 9 12 12 12 21 0 7-6 12-12 12s-12-5-12-12c0-9 7-12 12-21z'/%3E%3Cpath d='M36 41v22M26 54c4-3 7-3 10 0 3-3 6-3 10 0M30 63h12'/%3E%3Cpath d='M0 56c5 9 12 12 12 21 0 7-6 12-12 12M72 56c-5 9-12 12-12 21 0 7 6 12 12 12'/%3E%3Ccircle cx='36' cy='29' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+/* le bande scure della homepage: la stessa parete del quadro, piu' in ombra */
+html body section.lg-band{background:var(--lg-damask-l) 0 0/72px 96px, radial-gradient(ellipse 70% 60% at 50% 0, rgba(126,36,43,.38), transparent 75%), #1b1112!important}
+/* la linguetta del diario resta nera anche di giorno; i tasti nella barra restano d'argento */
+html.wg-light body .al-side-tab, html body .al-side-tab{background:#171615!important}
+html body .wg-topbar .wg-fn-kbd{color:#d9dce1!important; background:rgba(217,220,225,.08)!important; border-color:rgba(217,220,225,.28)!important}
+/* le fotografie diventano quadri: una velatura bruna toglie i cieli viola e uniforma la galleria */
+.lg-tm-strip a::after{content:''; position:absolute; inset:0; z-index:-1; background:#6b5038; mix-blend-mode:color; opacity:.32; pointer-events:none}
+.lg-tm-strip a span{color:#e9ebef!important}
+.lg-tm-strip a{box-shadow:inset 0 0 0 6px var(--lg-black), inset 0 0 0 7px rgba(217,220,225,.55)!important}
+.lg-tm-hero{background-blend-mode:normal}
+.lg-tm-hero::before{box-shadow:inset 0 0 0 2000px rgba(107,80,56,.14)}
