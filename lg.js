@@ -1366,11 +1366,9 @@
     for (var i = 0; i < (max || 4); i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>';
     return '<span class="um-dots" aria-label="' + n + " su " + (max || 4) + '">' + s + "</span>";
   }
+  /* ogni riga scritta nella scheda è un paragrafo */
   function paras(lines) {
-    var out = [], cur = [];
-    (lines || []).forEach(function (l) { if (!l) { if (cur.length) out.push(cur.join(" ")); cur = []; } else cur.push(l); });
-    if (cur.length) out.push(cur.join(" "));
-    return out.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    return (lines || []).filter(function (l) { return l && l.trim(); }).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
   }
   function charCol(c) { var p = patriaOf(c); return p ? p.c : "var(--or)"; }
   function oval(c, cls) {

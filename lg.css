@@ -1378,3 +1378,8 @@ html.um-on.um-game div.buttons a[href*="CODE=00"]::after{content:"Apri una gioca
 html.um-on div.buttons a[href*="CODE=02"]::after{content:"Rispondi"}
 html.um-on div.buttons a[href*="CODE=01"]::after, html.um-on div.buttons a[href*="CODE=10"]::after{content:"Sondaggio"}
 html.um-on div.buttons a:not([href*="CODE=00"]):not([href*="CODE=02"]):not([href*="CODE=01"]):not([href*="CODE=10"])::after{content:attr(title)}
+
+/* i nomi lunghi non si spezzano a metà parola */
+.um-gp-t h2, html.um-on .um-gp-t h2{font-size:clamp(34px,3.9vw,60px)!important;line-height:.95!important;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important}
+.um-th h1, html.um-on .um-pros h1, .um-tl-t b, .um-pa-n a{overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important}
+.um-gp-tp p{margin:0 0 12px}
