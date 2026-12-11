@@ -1135,11 +1135,11 @@ html.um-on select{padding-top:0!important;padding-bottom:0!important;line-height
 /* Come Oltre la Foschia e le Cronache: non nero pieno ma ardesia, con una trama di colonne leggere.
    Un rosso sangue per ciò che è vivo, il lillà solo per la magia, l'uva spina solo per le erbe. */
 html.um-ossidiana{
-  --bg:#121316; --bg2:#16171a; --pan:#18191d; --pan2:#1c1d22; --pan3:#23242a;
-  --ln:#25272c; --ln2:#2f3137; --ln3:#52555d;
-  --tx:#d6d2cb; --tx2:#a29d95; --mu:#76737a; --hd:#f3efe9; --or:#d4555a; --or2:#e98184; --or3:#7a2328; --ink:#170809;
+  --bg:#0b0b0b; --bg2:#0e0e0e; --pan:#111111; --pan2:#161616; --pan3:#1d1d1d;
+  --ln:#1f1f1f; --ln2:#272727; --ln3:#3d3d3d;
+  --tx:#e3dfd8; --tx2:#a39e96; --mu:#6b665e; --hd:#f6f2ea; --or:#d4555a; --or2:#e98184; --or3:#7a2328; --ink:#170809;
   --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#fff;
-  --glass:rgba(18,19,22,.95); --shade:0 26px 60px rgba(0,0,0,.5); --img-f:grayscale(1) contrast(1.08) brightness(.82);
+  --glass:rgba(11,11,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.08) brightness(.84);
   --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --pq:rgba(255,255,255,.02);
   --lilla:#b9a2dc; --uva:#a9c46a;
 }
@@ -1152,8 +1152,8 @@ html.um-candele{
 }
 html[data-ora=alba]{--ora:#f2a497} html[data-ora=giorno]{--ora:#f0cd70} html[data-ora=vespro]{--ora:#e9925e} html[data-ora=notte]{--ora:#9cb6e6}
 html.um-candele[data-ora=vespro]{--ora:#b35a2a}
-html.um-ossidiana, html.um-ossidiana body{background:var(--bg) repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 132px)!important}
-html.um-ossidiana body::before{background:radial-gradient(90% 60% at 50% 0%,rgba(140,150,170,.07),transparent 60%),radial-gradient(120% 80% at 50% 100%,transparent 50%,rgba(0,0,0,.35))!important}
+html.um-ossidiana, html.um-ossidiana body{background:var(--bg)!important}
+html.um-ossidiana body::before{background:none!important}
 html.um-on ::selection{background:var(--or);color:#fff}
 
 /* l'emblema: medaglione, spade incrociate e un grappolo di uva spina */
@@ -1170,9 +1170,9 @@ html.um-on ::selection{background:var(--or);color:#fff}
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 10 5 5 10 0 5z' fill='%23d4555a'/%3E%3C/svg%3E") 100% 100%/10px 10px no-repeat!important}
 
 /* ---------- l'ingresso ---------- */
-html.um-candele .um-hero{--or:#d4555a;--or3:#7a2328;--sh:4px 4px 0 #7a2328;background:#141518}
+html.um-candele .um-hero{--or:#d4555a;--or3:#7a2328;--sh:4px 4px 0 #7a2328;background:#0b0b0b}
 .um-hero{background:var(--bg)}
-.um-hero h1{font-size:clamp(50px,6.6vw,112px)!important;white-space:normal!important;max-width:760px}
+.um-hero h1{font-size:clamp(44px,5.4vw,96px)!important;white-space:nowrap!important;word-break:keep-all}
 .um-hero h1 small{font-size:.5em!important;margin-bottom:6px!important}
 .um-hero-img{filter:grayscale(1) contrast(1.1) brightness(.92)}
 
@@ -1367,3 +1367,14 @@ html.um-candele .um-f3 > *::before{filter:none}
 /* il Tomo: la sezione mostra il libro, non le vecchie discussioni */
 html.um-p-book .container > .forum, html.um-p-book .container > div > .forum, html.um-p-book .forum{display:none!important}
 .um-bk-ci .um-dg{margin-left:auto}
+
+/* i pulsanti di ForumFree (nuova discussione, rispondi): testo al posto delle icone */
+html.um-on div.buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:10px 0!important}
+html.um-on div.buttons a{display:inline-flex!important;align-items:center;gap:8px;min-height:38px;padding:0 16px!important;border:1px solid var(--or)!important;background:var(--or)!important;color:#fff!important;font:700 10.5px/1 var(--f-ui)!important;letter-spacing:.12em;text-transform:uppercase;text-decoration:none!important}
+html.um-on div.buttons a:hover{background:var(--or2)!important;border-color:var(--or2)!important}
+html.um-on div.buttons a img{display:none!important}
+html.um-on div.buttons a[href*="CODE=00"]::after{content:"Apri una discussione"}
+html.um-on.um-game div.buttons a[href*="CODE=00"]::after{content:"Apri una giocata"}
+html.um-on div.buttons a[href*="CODE=02"]::after{content:"Rispondi"}
+html.um-on div.buttons a[href*="CODE=01"]::after, html.um-on div.buttons a[href*="CODE=10"]::after{content:"Sondaggio"}
+html.um-on div.buttons a:not([href*="CODE=00"]):not([href*="CODE=02"]):not([href*="CODE=01"]):not([href*="CODE=10"])::after{content:attr(title)}

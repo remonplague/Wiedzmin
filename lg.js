@@ -77,8 +77,8 @@
   /* foto: Unsplash (licenza Unsplash), in bianco e nero dal CSS */
   function ufoto(id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=70"; }
   var CITY = {
-    hero: ufoto("1668605105253-ed4a17efbfbc", 2000), cintra: ufoto("1598105014233-04a936265c46", 1400),
-    schedario: ufoto("1685478237597-4b55e1105baf", 1000), strada: ufoto("1634244034783-b776d7a7b89b", 1200)
+    hero: ufoto("1544039161-b0c20826c6f6", 2000), cintra: ufoto("1598105014233-04a936265c46", 1400),
+    schedario: ufoto("1685478237597-4b55e1105baf", 1000), strada: ufoto("1579551049826-7c13b6bc241c", 1200)
   };
 
   /* ---------- i regni: ogni sezione di gioco e' un luogo del Continente ---------- */
@@ -118,7 +118,7 @@
       oggi: "A Kaer Morhen restano pochi witcher e un vecchio maestro, Vesemir. Tornano d'inverno, quando i sentieri chiudono e nessuno li cerca.",
       teme: "I troll di roccia, i grifoni, gli elfi delle montagne e il freddo.",
       luoghi: "Ard Carraigh, Ban Ard, le Montagne Azzurre, Kaer Morhen" },
-    { k: "kaermorhen", fx: "snow", lv: 2, mo: ["Troll di roccia", "Grifone", "Lupo"], n: "Kaer Morhen", b: "Kaer Morhen", g: "kaedwen", col: "#b7c3cc", img: ufoto("1762499398176-266edf759077", 1200),
+    { k: "kaermorhen", fx: "snow", lv: 2, mo: ["Troll di roccia", "Grifone", "Lupo"], n: "Kaer Morhen", b: "Kaer Morhen", g: "kaedwen", col: "#b7c3cc", img: ufoto("1715435967746-ecd128f73d29", 1200),
       chi: "Vesemir, l'ultimo maestro della Scuola del Lupo",
       cap: "Una rocca in rovina nelle Montagne Azzurre",
       terra: "La vecchia fortezza dei witcher del Lupo, in una valle che non compare sulle mappe: mura crollate, una sala grande con il fuoco acceso, il laboratorio e la Strada, il percorso dove si addestravano i ragazzi.",
@@ -153,7 +153,7 @@
       oggi: "Mahakam commercia con gli umani e se ne fida poco. I giovani nani scendono a valle a cercare fortuna, i vecchi scuotono la testa.",
       teme: "I crolli, le creature delle gallerie profonde e i prestiti non restituiti.",
       luoghi: "il Monte Carbon, le gallerie delle gilde, il passo di Mahakam" },
-    { k: "brokilon", fx: "lights", lv: 3, mo: ["Leshen", "Demonio", "Nekker"], n: "Dol Blathanna e Brokilon", b: "Brokilon", g: "antichi", col: "#7fae6a", img: ufoto("1508246325515-244d9d3a2b08", 1200),
+    { k: "brokilon", fx: "lights", lv: 3, mo: ["Leshen", "Demonio", "Nekker"], n: "Dol Blathanna e Brokilon", b: "Brokilon", g: "antichi", col: "#7fae6a", img: ufoto("1446104838475-bc6508184f08", 1200),
       chi: "Eithné, la Signora di Brokilon, sulle driadi; gli elfi ricordano quando la Valle dei Fiori era loro",
       cap: "Duén Canell, il cuore della foresta",
       terra: "La foresta delle driadi, dove chi entra senza invito non esce, e la Valle dei Fiori, l'antica terra degli elfi, oggi dei re umani.",
@@ -167,7 +167,7 @@
       oggi: "Il Capitolo si dice neutrale. Ogni re del Nord ha un mago di corte, e ogni mago di corte ha i suoi piani.",
       teme: "I re che non si fidano più dei maghi, e i maghi che non si fidano di nessuno.",
       luoghi: "Aretuza, Garstang, Tor Lara, Gors Velen" },
-    { k: "nilfgaard", fx: "dust", lv: 1, mo: ["Bruxa", "Basilisco"], n: "L'Impero di Nilfgaard", b: "Nilfgaard", g: "nilfgaard", col: "#d6b54e", img: ufoto("1600324832899-4031cd16c99c", 1200),
+    { k: "nilfgaard", fx: "dust", lv: 1, mo: ["Bruxa", "Basilisco"], n: "L'Impero di Nilfgaard", b: "Nilfgaard", g: "nilfgaard", col: "#d6b54e", img: ufoto("1668605105253-ed4a17efbfbc", 1200),
       chi: "L'imperatore Emhyr var Emreis, che il Sud chiama il Fiammeggiante",
       cap: "La Città d'Oro, oltre l'Amell",
       terra: "L'impero del Sole: strade dritte, legioni ordinate, una burocrazia che non dimentica nulla e un sole d'oro su campo nero su ogni stendardo.",
@@ -181,7 +181,7 @@
       oggi: "Metà di questi regni paga già un tributo al Sole, l'altra metà finge di non saperlo. In Toussaint si fanno tornei, e si beve.",
       teme: "Le bruxe, le viverne, le tasse imperiali e i cavalieri annoiati.",
       luoghi: "Beauclair, Ebbing, Metinna, Nazair, Mag Turga" },
-    { k: "sentiero", fx: "mist", meteo: 1, lv: 3, mo: ["Nekker", "Troll di roccia", "Ghoul", "Lupo mannaro"], n: "Il Sentiero", b: "Il Sentiero", g: "strade", col: "#a7a194", img: ufoto("1634244034783-b776d7a7b89b", 1200),
+    { k: "sentiero", fx: "mist", meteo: 1, lv: 3, mo: ["Nekker", "Troll di roccia", "Ghoul", "Lupo mannaro"], n: "Il Sentiero", b: "Il Sentiero", g: "strade", col: "#a7a194", img: ufoto("1579551049826-7c13b6bc241c", 1200),
       chi: "Nessuno. È per questo che è pericoloso",
       cap: "Le locande dei crocevia",
       terra: "Le strade del Continente, le locande, i guadi, i crocevia con l'albero degli impiccati: tutto quello che sta tra un luogo e l'altro, dove aspettano i mostri e i contratti.",
@@ -195,7 +195,7 @@
       oggi: "Dalle navi di Ofir arrivano spezie, sete e storie che nessuno può controllare.",
       teme: "I draghi, dicono. E le febbri del deserto.",
       luoghi: "Zerrikania, Ofir, Haakland, il deserto di Korath" },
-    { k: "tempi", fx: "mist", lv: 1, mo: ["Qualunque cosa la memoria ricordi"], n: "Altri tempi", b: "Flashback", g: "tempo", col: "#a9a3b8", img: ufoto("1722182877533-7378b60bf1e8", 1200),
+    { k: "tempi", fx: "mist", lv: 1, mo: ["Qualunque cosa la memoria ricordi"], n: "Altri tempi", b: "Flashback", g: "tempo", col: "#a9a3b8", img: ufoto("1541675154750-0444c7d51e8e", 1200),
       chi: "Nessuno: qui si gioca il passato",
       cap: "Prima del 1262",
       terra: "Le giocate che raccontano il passato dei personaggi: l'infanzia, l'addestramento, i vecchi amori e le storie brevi che le ballate raccontano male.",
@@ -797,10 +797,10 @@
 
   /* ---------- i sensi da witcher: tracce nascoste nell'immagine della prima pagina ---------- */
   var TRACCE = [
-    [24, 76, "tracks", "Impronte nel fango, a quattro dita: un ghoul, forse due."],
-    [47, 58, "claws", "Tre graffi sulla corteccia, troppo larghi per un lupo."],
-    [70, 82, "drop", "Sangue scuro e freddo. Non è umano."],
-    [62, 30, "eye", "Una luce bassa tra le rovine, dove non dovrebbe esserci nessuno."]
+    [56, 84, "tracks", "Impronte nel fango, a quattro dita: un ghoul, forse due."],
+    [80, 46, "claws", "Tre graffi sulla corteccia, troppo larghi per un lupo."],
+    [69, 70, "drop", "Sangue scuro e freddo. Non è umano."],
+    [50, 34, "eye", "Una luce bassa tra gli alberi, dove non dovrebbe esserci nessuno."]
   ];
   function sensi(hero) {
     var pic = $(".um-hero-img", hero), box = $(".um-hero-t", hero);
@@ -995,7 +995,7 @@
     function card(k, i) {
       var s = SEC[k], o = F[s.id];
       return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '" style="--img:url(\'' + s.img + '\')"><em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " discussioni · " + o.replies + " risposte</em></a>" +
-        '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(o.desc || s.s) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
+        '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(s.s || o.desc) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
     }
     /* un luogo di gioco: immagine, tempo, pericolo, mostri e l'ultima giocata */
     function tile(k, i, cls) {
@@ -1003,7 +1003,7 @@
       return '<article class="um-tl um-tl-r ' + (cls || "") + (o.fresh ? " um-fresh" : "") + '" data-fx="' + fx + '" style="--img:url(\'' + s.img + '\')' + (s.col ? ";--c:" + s.col : "") + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
         '<em class="um-no">' + ("0" + i).slice(-2) + "</em>" + (r ? pericolo(r.lv, true) : '<em class="um-ct">' + o.topics + " giocate</em>") +
         '<span class="um-tl-t"><small class="um-k">' + esc(r ? r.b : "") + (fx ? " · " + esc(FXN[fx]) : "") + " · " + o.topics + " " + (o.topics === 1 ? "giocata" : "giocate") + "</small><b>" + esc(s.n) + "</b>" +
-        "<i>" + esc(o.desc || s.s) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "Si aggirano: " + esc(r.mo.join(", ")) + "</span>" : "") + "</span></a>" +
+        "<i>" + esc(s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "Si aggirano: " + esc(r.mo.join(", ")) + "</span>" : "") + "</span></a>" +
         '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
     }
     /* capitolo I: la Locanda */
@@ -1477,11 +1477,18 @@
     var pc = p.psMax ? Math.max(0, Math.min(100, Math.round(p.ps / p.psMax * 100))) : 0;
     return '<span class="um-hp' + (pc <= 25 ? " um-hp-low" : "") + '" title="Punti Salute ' + p.ps + "/" + p.psMax + '"><i style="width:' + pc + '%"></i></span>';
   }
-  var TAG = /\[(tiro|danni|ps|res|ferita|cura|orologio|fortuna|pg)\b([^\]\n]{0,120})\]/gi;
+  var TAG = /\[(tiro|tira|danni|ps|res|ferita|cura|orologio|fortuna|pg)\b([^\]\n]{0,120})\]/gi;
   function applyTag(kind, args, ctx) {
     var p = ctx.p, c = p.c, tk = String(args || "").replace(/ /g, " ").trim(), m;
     kind = kind.toLowerCase();
     if (kind === "pg") return "";
+    /* il vecchio codice [tira 1d10+12 cd 14 Nome] e [tira 3d6+2] */
+    if (kind === "tira") {
+      var mt = tk.match(/^(\d+)\s*d\s*(\d+)\s*([+-]\s*\d+)?\s*(.*)$/i);
+      if (mt && !(+mt[1] === 1 && +mt[2] === 10)) return applyTag("danni", mt[1] + "d" + mt[2] + (mt[3] ? mt[3].replace(/\s/g, "") : ""), ctx);
+      var rest = mt ? mt[4] : tk, mc = rest.match(/\bcd\s*(\d+)/i), nm = rest.replace(/\bcd\s*\d+/i, "").trim();
+      return applyTag("tiro", (mt && mt[3] ? mt[3].replace(/\s/g, "") + " " : "") + (mc ? "CD " + mc[1] + " " : "") + (findAbil(nm) ? "" : "") + "", { p: { c: null }, g: ctx.g, rnd: ctx.rnd, post: ctx.post, label: nm });
+    }
     if (kind === "tiro") {
       var cd = null, mod = 0, words = [];
       tk.split(/\s+/).filter(Boolean).forEach(function (t) {
@@ -1510,7 +1517,7 @@
       else res = ["mix", "Totale " + total, "Senza CD: decide chi narra, o il tiro contrario."];
       if (r.kind === "crit") res = [res[0] === "ko" ? "mix" : "crit", res[1] + " · il dado esplode", res[2]];
       if (r.kind === "fumble") res = ["ko", res[1] + " · fallimento critico", res[2] + " L'1 ha tolto " + (1 - r.tot) + "."];
-      return rollHTML(ab ? ab.n : st ? st[2] : name || "Tiro", meta.join(" · ") + (cd != null ? " · CD " + cd : ""), dice, res, "");
+      return rollHTML(ab ? ab.n : st ? st[2] : name || ctx.label || "Tiro", meta.join(" · ") + (cd != null ? " · CD " + cd : ""), dice, res, "");
     }
     if (kind === "danni") {
       m = tk.match(/(\d+)\s*d\s*(\d+)\s*([+-]\s*\d+)?/i);
@@ -1560,7 +1567,7 @@
       return;
     }
     var walker = d.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), nodes = [];
-    while (walker.nextNode()) if (/\[(tiro|danni|ps|res|ferita|cura|orologio|fortuna|pg)\b/i.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    while (walker.nextNode()) if (/\[(tiro|tira|danni|ps|res|ferita|cura|orologio|fortuna|pg)\b/i.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
     nodes.forEach(function (node) {
       var html = esc(node.nodeValue).replace(TAG, function (all, k, a) { return applyTag(k, a.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'), ctx); });
       var span = el("span", "um-w", html);
