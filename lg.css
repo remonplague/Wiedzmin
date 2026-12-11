@@ -1383,3 +1383,6 @@ html.um-on div.buttons a:not([href*="CODE=00"]):not([href*="CODE=02"]):not([href
 .um-gp-t h2, html.um-on .um-gp-t h2{font-size:clamp(34px,3.9vw,60px)!important;line-height:.95!important;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important}
 .um-th h1, html.um-on .um-pros h1, .um-tl-t b, .um-pa-n a{overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none!important}
 .um-gp-tp p{margin:0 0 12px}
+
+/* le frecce "torna su" di ForumFree: la barra a sinistra ha già la sua */
+html.um-on a.UP, html.um-on #f_up, html.um-on #c_up{display:none!important}
