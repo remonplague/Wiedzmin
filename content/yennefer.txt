@@ -1,0 +1,44 @@
+Nome: Yennefer di Vengerberg
+Titolo: Maga
+Età: quasi novant'anni; ne dimostra trenta, quando vuole
+Razza: Umano, con un quarto di sangue elfico
+Patria: Vengerberg, in Aedirn
+Professione: Mago
+Ritratto: https://64.media.tumblr.com/631c95b51868cb77255786ff29b0d82b/tumblr_pbr5lpWFnA1wftoggo5_250.pnj
+Citazione: Lillà e uva spina. Ricordatelo, se proprio devi ricordare qualcosa.
+Giocatore: Skylark
+
+Statistiche: INT 10, RIF 8, DES 6, FIS 7, VEL 5, EMP 6, MAN 8, VOL 10, FOR 7
+PS: 40
+RES: 40
+Vigore: 25
+Recupero: 8
+Grinta: 8
+Corsa: 15
+Balzo: 3
+Ingombro: 70
+
+Abilità: Accortezza 6, Istruzione 9, Etichetta 8, Cavalcare 7, Eludere 8, Armi in Asta 4, Nascondersi 8, Tempra 5, Carisma 5, Eleganza 8, Persuasione 7, Seduzione 10, Sensibilità 10, Coraggio 10, Intessere Fatture 10, Lanciare Incantesimi 10, Officiare Rituali 10, Resistere a Coercizioni 10, Resistere alla Magia 10
+Abilità esclusive: Arte del Mago 10, Intrigo 10, Malelingue 8, Risorse 9, Ingegneria Inversa 6, Distillazione 7, Mutare 8, Sintonia 10, Immutabile 8, Magia Ampliata 8
+Magie: Dissipazione, Fascino, Teletrasporto, Telepatia, Tuono di Alzur, Terremoto di Stammelford, Portale, Comando Mentale, Barriera Magica, Telecomunicazione, il Prurito Perenne (fattura)
+Equipaggiamento: bastone con cristallo, stiletto, farsetto protettivo halfling, brache a doppia trama, la stella d'ossidiana su un nastro di velluto, borsello per rituali, quintessenza (10), polvere infusa (6), gessetti (8), attrezzatura alchemica, profumo di lillà e uva spina (3), fluido sterilizzante (5), erbe anestetiche (5), occorrente per scrivere, specchietto, diario, cavallo sellato
+Corone: 2000
+
+Aspetto:
+Capelli neri, ricci e lucidi, che le scendono sulle spalle; occhi viola, di un viola che non si dimentica. Si veste di nero e di bianco, sempre e soltanto, con una stella d'ossidiana appesa a un nastro di velluto sul collo.
+È bellissima, e lo è per scelta: ad Aretuza la bellezza è stata una delle lezioni. Dove passa resta un profumo di lillà e di uva spina.
+
+Carattere:
+Orgogliosa, brillante, tagliente. Ha un'opinione su tutto e di solito ha ragione, il che non la rende più simpatica. Non chiede scusa, non chiede aiuto, non chiede il permesso.
+Sotto c'è una donna che ha avuto un'infanzia crudele e non l'ha dimenticata, e che desidera l'unica cosa che la magia le ha tolto: un figlio. Con Geralt è dolcissima per un giorno e insopportabile per un mese.
+
+Storia:
+Nata a Vengerberg da una famiglia che non la voleva, con un quarto di sangue elfico e un corpo che la gente prendeva in giro. Il suo dono era enorme e senza controllo: la presero ad Aretuza, e Tissaia de Vries ne fece una maga. L'accademia le raddrizzò la schiena e le cambiò il viso; il prezzo fu che non avrebbe mai avuto figli.
+Ha servito corti e re, poi ha deciso di servire soltanto se stessa. A Rinde ha cercato di catturare un djinn per i suoi scopi, e ha trovato un witcher che con il suo ultimo desiderio ha legato la sua vita alla propria. Da allora si cercano, si trovano e si lasciano.
+Nel 1262 viaggia per il Nord, segue le voci di un drago d'oro e cerca, ancora una volta, un rimedio a quello che Aretuza le ha preso.
+
+Legami:
+Geralt di Rivia: il witcher. Non sa se lo ama per scelta o per colpa di un desiderio, e non sopporta di non saperlo.
+Tissaia de Vries: la rettrice di Aretuza, la sua maestra. Rispetto, debiti e vecchie ferite.
+Dandelion: il bardo. Lo trova insopportabile, e glielo dice.
+Il Capitolo della magia: la tiene d'occhio. Lei lo sa.

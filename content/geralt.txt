@@ -1,0 +1,46 @@
+Nome: Geralt di Rivia
+Titolo: il Lupo Bianco
+Età: quasi un secolo; ne dimostra quaranta
+Razza: Witcher
+Patria: Rivia, o così dice lui
+Professione: Witcher
+Scuola: del Lupo
+Ritratto: https://64.media.tumblr.com/ade969e844dc5d2a7783bee8e870bd1b/tumblr_pbogrtZcYQ1wftoggo3_250.pnj
+Citazione: Il prezzo si pattuisce prima. Il mostro si uccide dopo.
+Giocatore: Skylark
+
+Statistiche: INT 6, RIF 14, DES 10, FIS 8, VEL 9, EMP 3, MAN 5, VOL 8, FOR 3
+PS: 55
+RES: 40
+Vigore: 7
+Recupero: 8
+Grinta: 8
+Corsa: 27
+Balzo: 5
+Ingombro: 80
+
+Abilità: Accortezza 9, Deduzione 8, Sopravvivenza 9, Cavalcare 4, Eludere 10, Lame Corte 9, Mischia 7, Rissa 6, Scherma 11, Atletica 10, Balestre 6, Nascondersi 8, Prestanza 6, Tempra 10, Alchimia 5, Intimidire 9, Lanciare Incantesimi 8, Resistere a Coercizioni 8, Resistere alla Magia 6
+Abilità esclusive: Arte del Witcher 10, Meditazione 10, Fonte Magica 10, Eliotropo 6, Stomaco di Ferro 8, Frenesia 8, Trasmutazione 6, Parare Frecce 10, Colpo Repentino 8, Turbine 8
+Magie: Segno Aard, Segno Igni, Segno Yrden, Segno Quen, Segno Axii, Trappola Magica, Scudo Attivo, Spazzata Aard, Fiammata, Marionetta
+Equipaggiamento: spada d'acciaio, spada d'argento, medaglione della Scuola del Lupo, balestra a mano, coltelli da lancio (5), bombe (3), pozioni Rondine (3), un decotto di viverna, attrezzatura alchemica, borsello da cintura, Rutilia (cavallo sellato)
+Corone: 150
+
+Aspetto:
+Alto, asciutto, fatto di muscoli e di cicatrici. I capelli sono bianchi come la neve da quando aveva meno di vent'anni, legati dietro la nuca con un laccio di cuoio; gli occhi sono quelli di un gatto, gialli, con la pupilla che si stringe al sole e si allarga al buio.
+Veste di nero e di cuoio consumato, porta due spade sulla schiena e il medaglione del Lupo sul petto. Il medaglione vibra quando c'è magia nell'aria: lui lo sente prima ancora di capire perché.
+
+Carattere:
+Parla poco e, quando parla, è asciutto fino alla scortesia. Dice di non avere sentimenti, che le mutazioni glieli hanno tolti: non è vero, e chi lo conosce lo sa. Ha un codice tutto suo, che non spiega a nessuno, e lo segue anche quando gli costa.
+Non sopporta i re, i maghi che giocano con la vita degli altri e chi lo chiama mutante; sopporta a fatica Dandelion. Vuole restare fuori dalla politica, ed è sempre in mezzo a qualcosa.
+
+Storia:
+Non ha conosciuto i suoi genitori. Lo portarono a Kaer Morhen da bambino, dove sopravvisse alla Prova delle Erbe e a mutazioni che uccisero quasi tutti gli altri ragazzi; da quelle prove uscì con i capelli bianchi. Si è dato da solo il nome "di Rivia", per sembrare più affidabile ai clienti.
+Da allora va per il Sentiero. A Vizima ha spezzato la maledizione della figlia di re Foltest; a Blaviken ha ucciso Renfri e la sua banda e si è guadagnato un soprannome che non lo lascia più. A Cintra, al banchetto di fidanzamento della principessa Pavetta, ha chiesto la Legge della Sorpresa, e la sorpresa era una bambina. A Rinde ha incontrato Yennefer di Vengerberg, e l'ultimo desiderio di un djinn li ha legati.
+Nel 1262 è di nuovo in strada, a nord, con Dandelion che gli trotterella dietro e una maga che non riesce né a tenere né a lasciare.
+
+Legami:
+Yennefer di Vengerberg: la ama, e non sa se lei lo ami per scelta o per colpa di un desiderio.
+Dandelion: il bardo che lo segue ovunque e lo canta ancora meglio di com'è.
+Vesemir: il vecchio maestro di Kaer Morhen, l'unico che lo chiama ancora ragazzo.
+Cirilla di Cintra: la bambina della Legge della Sorpresa. Il destino continua a rimettergliela davanti.
+La regina Calanthe: gli deve un favore, e non glielo perdona.
