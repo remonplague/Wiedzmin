@@ -99,7 +99,7 @@ def angoli():
 def main():
     commit = sys.argv[1] if len(sys.argv) > 1 else "VERSIONE"
     sez = json.load(open(J("tools", "sezioni.json"), encoding="utf-8"))
-    order = ["01-head.js", "00-data.js", "02-config.js", "10-frame.js", "15-fx.js", "20-home.js", "30-forum.js", "40-sheet.js", "50-topic.js", "60-libro.js", "90-start.js"]
+    order = ["01-head.js", "00-data.js", "02-config.js", "10-frame.js", "15-fx.js", "20-home.js", "30-forum.js", "40-sheet.js", "50-topic.js", "60-libro.js", "70-pagine.js", "90-start.js"]
     out = sys.argv[2] if len(sys.argv) > 2 else ROOT
     js = "".join(open(os.path.join(SRC, f), encoding="utf-8").read() for f in order)
     js = js.replace("__SEZIONI__", json.dumps(sez, ensure_ascii=False)).replace("__LIBRO__", json.dumps(libro(), ensure_ascii=False))
