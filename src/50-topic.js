@@ -203,6 +203,25 @@
       tc.parentNode.insertBefore(el("div", "um-pf", '<span class="um-pf-n">N° <b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc.nextSibling);
     }
   }
+  /* il capolettera miniato: la prima lettera del racconto (dopo eventuali caporali o virgolette) */
+  function illuminate(td) {
+    if (!td || $(".um-ini", td)) return;
+    var w = d.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), n, own = td.closest("table");
+    while ((n = w.nextNode())) {
+      var par = n.parentNode;
+      if (!par || par.closest("table") !== own || par.closest(".um-roll,.um-chip,.um-oro,.um-w,code,pre,.quote,.code,blockquote,small,sub,sup")) continue;
+      var v = n.nodeValue, m = v.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/);
+      if (!m) { if (/[^\s«»“”"'‘’(—–\-.…]/.test(v)) return; continue; }
+      if (/[^\s«“"'‘(—–\-…]/.test(v.slice(0, m.index))) return;
+      var mid = n.splitText(m.index);
+      mid.splitText(1);
+      var sp = d.createElement("span");
+      sp.className = "um-ini";
+      sp.textContent = mid.nodeValue;
+      mid.parentNode.replaceChild(sp, mid);
+      return;
+    }
+  }
   /* le battute tra «caporali» o “virgolette” in chiaro, come nei romanzi */
   function voices(td) {
     if (!td) return;
@@ -260,12 +279,14 @@
     var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
-    var s = secOf(sec), r = s ? s.regno : null, fx = r ? fxOf(r, new Date()) : "";
+    var s = secOf(sec), r = s ? s.regno : null, fx = r ? fxOf(r, new Date()) : "", par = s && PARENT[s.k] ? SEC[PARENT[s.k]] : null;
     var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CONTINENTE.img) + '\')"></div>' +
-      '<div class="um-th-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
-      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + (r ? pericolo(r.lv, true) : "") + "</div>");
+      '<div class="um-th-in"><div class="um-th-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (par ? '<i>◆</i><a href="' + fHref(par.k) + '">' + esc(par.n) + "</a>" : "") + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
+      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + (r ? pericolo(r.lv, true) : "") + "</div></div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
-    t.insertBefore(hd, t.firstChild);
+    /* a tutta larghezza, fuori dalla colonna */
+    var cont = $(".container");
+    if (cont && cont.parentNode) cont.parentNode.insertBefore(hd, cont); else t.insertBefore(hd, t.firstChild);
     if (fx) fxOn(hd, fx, 0.5);
   }
   function addCopy(root) {
@@ -323,7 +344,7 @@
         return Promise.all(everyone.map(function (p) { return charOf(p, reg).then(function (c) { p.c = c; }); })).then(function () {
           older.forEach(function (p) { runPost(p, g, false); });
           var place = SEC0 ? SEC0.n : "";
-          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place); });
+          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); illuminate(p.td); gameCard(p, st + i + 1, place); });
           everyone.forEach(function (p) { if (p.p) INFO.per[p.p.key] = (INFO.per[p.p.key] || 0) + 1; });
           INFO.count = everyone.length;
           INFO.first = everyone.length && st === 0 ? short(everyone[0].when) : older.length ? short(older[0].when) : "";

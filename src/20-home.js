@@ -88,7 +88,7 @@
   function hhmm(d) { return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
 
   function chapter(n, t, sub, stats) {
-    return '<header class="um-ch"><span class="um-ch-n" aria-hidden="true">' + n + '</span><div class="um-ch-t"><h2>' + esc(t) + "</h2>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
+    return '<header class="um-ch"><span class="um-ch-n">' + (typeof n === "number" ? rune(n - 1) : n) + '</span><div class="um-ch-t"><h2>' + esc(t) + "</h2>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
       (stats ? '<span class="um-ch-s">' + stats + "</span>" : "") + '<i class="um-ch-d"><b></b><b></b><b></b></i></header>';
   }
   function statLine(ids, F) {
@@ -131,101 +131,107 @@
       '<a class="um-btn" href="' + fHref("attesa") + '">Scrivi la scheda</a></div></div>' +
       '<a class="um-scorri" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
 
-    /* la striscia */
+    /* la striscia a tutta larghezza, una riga sola (come in Oltre la Foschia, a Solaria e nelle Cronache) */
     var news = C.news.slice(0, 2), voci = C.voci.slice(), seed = seeded(String(now.toDateString()));
     for (var i = voci.length - 1; i > 0; i--) { var j = Math.floor(seed() * (i + 1)); var tmp = voci[i]; voci[i] = voci[j]; voci[j] = tmp; }
     var online = ST.online.length;
-    var strip = '<section class="um-strip">' +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> La stagione</p><b class="um-big">' + esc(st.n) + '</b><p class="um-it">' + esc(st.t) + "</p></div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> La prossima festa</p><b class="um-mid">' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : esc(festa.n)) + '</b><span class="um-tag">' + giorni(dd) + "</span></div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> L\'ora</p><b class="um-big" data-um-now>' + hhmm(now) + '</b><p class="um-it">' + esc(ora.n.charAt(0).toUpperCase() + ora.n.slice(1)) + ". " + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "°, " + moon.n.toLowerCase() + ".</p></div>" +
-      '<div class="um-sc-c um-sc-n"><p class="um-k"><b>■</b> Nel Continente ora</p>' +
-      '<div class="um-sc-g"><span><b>' + online + "</b>" + (online === 1 ? "viandante" : "viandanti") + "</span><span><b>" + esc(numOf(ST, /utent|iscritt/i)) + "</b>iscritti</span><span><b>" + esc(numOf(ST, /discuss/i)) + "</b>discussioni</span><span><b>" + esc(numOf(ST, /messag/i)) + "</b>messaggi</span></div>" +
-      (online ? '<p class="um-sc-o">' + ST.online.slice(0, 6).map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : "") + "</div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> Si dice</p>' + (voci.length ? '<blockquote class="um-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno parla.</p>') + "</div>" +
-      "</section>";
-
-    /* la bacheca e le ultime giocate */
     var latest = Object.keys(F).map(function (k) { return F[k]; }).filter(function (o) { return o.last; }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); });
-    var game = latest.filter(function (o) { return isGame(o.id); }).slice(0, 4), off = latest.filter(function (o) { return !isGame(o.id); }).slice(0, 4);
+    var game = latest.filter(function (o) { return isGame(o.id); }).slice(0, 4);
     function lrow(o, i) { var s = secOf(o.id); return '<li><em>' + ("0" + (i + 1)).slice(-2) + '</em><span><a href="' + esc(o.last.href) + '">' + esc(o.last.t) + "</a><small>" + esc(o.last.who || "") + " · " + esc(s ? s.n : o.n) + " · " + esc(short(o.last.when)) + "</small></span></li>"; }
-    var news2 = '<section class="um-news2"><div><p class="um-k"><b>■</b> Dalla bacheca</p>' +
-      (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date) + "</time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></div></article>"; }).join("") : '<p class="um-it">Nessun bando, per ora.</p>') + "</div>" +
-      '<div><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? "<ol>" + game.map(lrow).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora.</p>') + "</div>" +
-      '<div><p class="um-k"><b>■</b> Fuori dal gioco</p>' + (off.length ? "<ol>" + off.map(lrow).join("") + "</ol>" : '<p class="um-it">Silenzio, per ora.</p>') + "</div></section>";
+    /* il medaglione: vibra di più quanti più luoghi si sono mossi in settimana */
+    var week = latest.filter(function (o) { return isGame(o.id) && now - parseWhen(o.last.when) < 7 * 864e5; }).length;
+    var lvl = week === 0 ? 0 : week < 3 ? 1 : week < 6 ? 2 : 3;
+    var MED = [["Fermo", "Il medaglione tace: il Continente, per ora, dorme."], ["Un fremito", "Qualcosa si muove, lontano. Meglio tenere la spada a portata."], ["Vibra", "C'è magia nell'aria: le strade sono vive."], ["Impazzito", "Il medaglione non si ferma più: il Continente brulica di storie."]];
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    var dash = '<section class="um-dash" aria-label="Il Continente adesso"><div class="um-dash-in">' +
+      '<div class="um-d-med um-med-' + lvl + '"><p class="um-k"><b>■</b> Il medaglione</p><div class="um-d-row"><span class="um-d-medal">' + emblem("um-d-emb") + '</span><span class="um-d-v"><b class="um-d-n">' + week + '</b><small>' + (week === 1 ? "luogo vivo" : "luoghi vivi") + " questa settimana</small></span></div>" +
+        '<p class="um-d-st"><b>' + MED[lvl][0] + "</b>" + MED[lvl][1] + "</p></div>" +
+      '<div><p class="um-k"><b>■</b> Il Continente</p><b class="um-d-big">' + esc(st.n) + '</b><p class="um-d-y"><em>' + anno + "</em> " + MESI[now.getMonth()] + '</p><p class="um-d-t">' + esc(st.t) + "</p>" +
+        '<p class="um-d-tag"><span>Prossima festa:</span> ' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : "<b>" + esc(festa.n) + "</b>") + " · " + giorni(dd) + "</p>" +
+        '<p class="um-d-wx">' + icon(sky.ic) + '<span><b data-um-now>' + hhmm(now) + "</b> · " + esc(ora.n) + ". " + esc(sky.n) + ", " + sky.t + "°, " + esc(moon.n.toLowerCase()) + ".</span></p></div>" +
+      '<div><p class="um-k"><b>■</b> Dalla bacheca</p>' +
+        (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date) + "</time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></div></article>"; }).join("") : '<p class="um-it">Nessun bando, per ora.</p>') +
+        '<p class="um-d-chips"><a href="' + fHref("bacheca") + '">Presentati in bacheca</a><a href="' + fHref("tomo") + '" data-um-book="">Il Tomo</a></p></div>' +
+      '<div><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? '<ol class="um-d-list">' + game.map(lrow).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora. La prima la scrivi tu.</p>') + "</div>" +
+      '<div><p class="um-k"><b>■</b> Nel Continente adesso</p><p class="um-d-cnt"><b data-um-pg>…</b><span>personaggi<br>in cammino</span></p><p class="um-d-cnt"><b data-um-terre>…</b><span>terre abitate<br>su ' + PATRIE.length + "</span></p>" +
+        '<p class="um-d-on"><span><i class="um-live"></i>Online</span>' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join("") : "<em>nessuno in strada</em>") + "</p></div>" +
+      '<div><p class="um-k"><b>■</b> Si dice in locanda</p>' + (voci.length ? '<blockquote class="um-d-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno parla.</p>') + "</div>" +
+      "</div></section>";
 
     var vis = CATS.map(function (c) { return c.ids.filter(has); });
-    var n = 0, ROM = ["I", "II", "III", "IV", "V", "VI", "VII"], out = "", ix = 0;
+    var n = 0, out = "", ix = 0;
     function card(k, i) {
       var s = SEC[k], o = F[s.id];
       return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '" style="--img:url(\'' + s.img + '\')"><em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " discussioni · " + o.replies + " risposte</em></a>" +
         '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(s.s || o.desc) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
     }
-    /* un luogo di gioco: immagine, tempo, pericolo, mostri e l'ultima giocata */
+    /* un luogo di gioco: immagine, tempo, pericolo, mostri, i luoghi dentro e l'ultima giocata */
     function tile(k, i, cls) {
       var s = SEC[k], o = F[s.id], r = s.regno, fx = fxOf(r, now);
+      var subs = (SUBS[k] || []).filter(function (x) { return SEC[x] && SEC[x].id; });
       return '<article class="um-tl um-tl-r ' + (cls || "") + (o.fresh ? " um-fresh" : "") + '" data-fx="' + fx + '" style="--img:url(\'' + s.img + '\')' + (s.col ? ";--c:" + s.col : "") + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
         '<em class="um-no">' + ("0" + i).slice(-2) + "</em>" + (r ? pericolo(r.lv, true) : '<em class="um-ct">' + o.topics + " giocate</em>") +
         '<span class="um-tl-t"><small class="um-k">' + esc(r ? r.b : "") + (fx ? " · " + esc(FXN[fx]) : "") + " · " + o.topics + " " + (o.topics === 1 ? "giocata" : "giocate") + "</small><b>" + esc(s.n) + "</b>" +
-        "<i>" + esc(s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "Si aggirano: " + esc(r.mo.join(", ")) + "</span>" : "") + "</span></a>" +
+        "<i>" + esc(s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "<span>Si aggirano: " + esc(r.mo.join(", ")) + "</span></span>" : "") +
+        (subs.length ? '<span class="um-tl-subs">' + subs.map(function (x) { return '<span data-um-href="' + fHref(x) + '">' + icon("arrow") + esc(SEC[x].n) + "</span>"; }).join("") + "</span>" : "") + "</span></a>" +
         '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
     }
-    /* capitolo I: la Locanda */
+    /* capitolo I: la Locanda (Bacheca, il Tomo, Alleanze) */
     if (vis[0].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(n, CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
         '<div class="um-cards um-cards-' + Math.min(4, vis[0].length) + '">' + vis[0].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
     }
-    /* capitolo II: lo Schedario */
+    /* capitolo II: lo Schedario, tutto in una schermata */
     if (vis[1].length) {
       var lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
+      out += '<section class="um-cap um-cap-fit" id="um-s' + (++n) + '">' + chapter(n, CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
         '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '" style="--img:url(\'' + CITY.schedario + '\')"><span class="um-stamp">Archivio<br>di Oxenfurt</span><b>Lo Schedario</b><small>Schede, volti e legami</small></a>' +
         "<p>Ogni nome che entra nel Continente passa da qui: lo staff lo legge, lo approva e lo mette in archivio.</p>" +
         '<ol class="um-sch-list">' + vis[1].map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
-        '<p class="um-k um-sch-how"><b>■</b> Come si entra in gioco</p><ol class="um-steps"><li><b>I</b><span>Leggi il Tomo<small>il mondo nel ' + anno + ', le regole, il sistema</small></span></li><li><b>II</b><span>Prenota un volto<small>nei Prestavolti</small></span></li><li><b>III</b><span>Scrivi la scheda<small>lo staff la legge e la approva</small></span></li></ol></div>' +
-        '<div class="um-sch-r"><p class="um-k"><b>■</b> Il registro</p><h3>Chi cammina nel Continente</h3><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
-        "<b>" + (lo ? lo.topics : 0) + "</b> personaggi approvati / <b>…</b> terre / <b>" + WAIT + "</b> in revisione</p>" +
-        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("") + "</div>" +
-        '<div class="um-cg">' + PATRIE.slice(0, 12).map(function (p) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '"><b>' + esc(p.n.charAt(0)) + "</b>" + icon("pin") + "<span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
-        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le schede ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + "</a></p></div></div></section>";
+        '<ol class="um-steps"><li>' + rune(0, "um-rune-s") + '<span>Leggi il Tomo<small>il mondo nel ' + anno + "</small></span></li><li>" + rune(1, "um-rune-s") + "<span>Prenota un volto<small>nei Prestavolti</small></span></li><li>" + rune(2, "um-rune-s") + "<span>Scrivi la scheda<small>lo staff la approva</small></span></li></ol></div>" +
+        '<div class="um-sch-r"><div class="um-sch-hd"><div><p class="um-k"><b>■</b> Il registro</p><h3>Chi cammina nel Continente</h3></div><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
+        "<b>" + (lo ? lo.topics : 0) + "</b> personaggi approvati / <b>…</b> terre / <b>" + WAIT + "</b> in revisione</p></div>" +
+        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3, 4].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("") + "</div>" +
+        '<div class="um-sch-h"><p class="um-k"><b>■</b> Le terre d\'origine</p><span>' + PATRIE.length + ' terre</span></div><div class="um-cg">' + PATRIE.map(function (p) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '" title="' + esc(p.n) + '"><b>' + esc(p.n.charAt(0)) + "</b><span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
+        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le schede ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + '</a><a href="' + fHref("legami") + '">Cerca un legame ' + icon("right") + "</a></p></div></div></section>";
     }
-    /* capitoli III, IV e V: i luoghi di gioco a mosaico. Nel Nord il riquadro grande va dove si è giocato per ultimo */
+    /* capitoli III e IV: i luoghi di gioco a mosaico, ciascuno in una schermata. Il riquadro grande va dove si è giocato per ultimo */
     function lastT(k) { var o = F[SEC[k].id]; return o && o.last ? +parseWhen(o.last.when) : 0; }
-    [2, 3, 4].forEach(function (c) {
+    [2, 3].forEach(function (c) {
       if (!vis[c].length) return;
       var ids = vis[c].slice(), big = "";
-      if (ids.length === 7) {
+      if (ids.length === 9) {
         big = ids.slice().sort(function (a, b) { return lastT(b) - lastT(a); })[0];
         if (!lastT(big)) big = ids[0];
         ids = [big].concat(ids.filter(function (k) { return k !== big; }));
       }
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[c].n, CATS[c].sub, statLine(vis[c], F)) +
-        '<div class="um-mos um-mos-' + Math.min(7, ids.length) + '">' + ids.map(function (k) { return tile(k, ++ix, k === big ? "um-tl-big" : ""); }).join("") + "</div></section>";
+      out += '<section class="um-cap um-cap-fit" id="um-s' + (++n) + '">' + chapter(n, CATS[c].n, CATS[c].sub, statLine(vis[c], F)) +
+        '<div class="um-mos um-mos-' + ids.length + '">' + ids.map(function (k) { return tile(k, ++ix, k === big ? "um-tl-big" : ""); }).join("") + "</div></section>";
     });
-    /* capitolo VI: fuori dal gioco */
-    if (vis[5].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[5].n, CATS[5].sub, statLine(vis[5], F)) +
-        '<div class="um-cards um-cards-' + Math.min(4, vis[5].length) + '">' + vis[5].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
+    /* capitolo V: fuori dal gioco */
+    if (vis[4].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(n, CATS[4].n, CATS[4].sub, statLine(vis[4], F)) +
+        '<div class="um-cards um-cards-' + Math.min(4, vis[4].length) + '">' + vis[4].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
     }
-    if (!vis[2].length && !vis[3].length && !vis[4].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>Il Continente si sta preparando. Le strade si apriranno presto.</p></section>';
+    if (!vis[2].length && !vis[3].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>Il Continente si sta preparando. Le strade si apriranno presto.</p></section>';
 
-    /* le tre tavole */
-    var lvAll = REGNI.map(function (r) { return r.lv; }), lvMax = Math.max.apply(null, lvAll), alert = Math.min(3, Math.round(lvAll.reduce(function (a, b) { return a + b; }, 0) / lvAll.length) + (moon.piena ? 1 : 0) - 1);
+    /* le tre tavole in fondo, allineate alle colonne qui sopra */
+    var lvAll = REGNI.map(function (r) { return r.lv; }), alert = Math.min(3, Math.round(lvAll.reduce(function (a, b) { return a + b; }, 0) / lvAll.length) + (moon.piena ? 1 : 0) - 1);
     var voce = voci[1] || voci[0];
     var foot3 = '<section class="um-f3" aria-label="Il Continente in breve">' +
       '<div class="um-f3a"><span class="um-f3-map">' + MAPPA + "</span><div>" +
-      '<p class="um-f3-st"><b data-um-pg>…</b> personaggi nel Continente · ' + esc(moon.n.toLowerCase()) + "</p>" +
+      '<p class="um-f3-st"><b data-um-pg>…</b> personaggi nel Continente</p>' +
       '<p class="um-f3-on">' + (online ? ST.online.slice(0, 4).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(" · ") : "Nessuno in strada, per ora.") + "</p>" +
-      '<div class="um-f3-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "°</b><span>" + esc(sky.n) + "</span></div><small>" + esc(st.n) + "<i>" + esc(ora.n.split(",")[0]) + "</i></small></div>" +
+      '<div class="um-f3-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "°</b><span>" + esc(sky.n) + "</span></div><small>" + esc(st.n) + "<i>" + esc(moon.n.toLowerCase()) + "</i></small></div>" +
       '<p class="um-f3-road um-road-' + alert + '"><i></i><span>' + STRADE[Math.max(0, alert)] + "</span></p></div></div>" +
       '<div class="um-f3b"><span class="um-f3-sprig">' + LILLA + '</span><div class="um-f3-say">' + (voce ? "<q>" + voce.html + "</q>" + (voce.da ? "<cite>— " + esc(voce.da) + "</cite>" : "") : "<q>Lillà e uva spina. Ci sono profumi che non si dimenticano.</q><cite>— detto di locanda</cite>") + "</div></div>" +
       '<a class="um-f3c" href="' + fHref("attesa") + '">' + emblem("um-f3-emb") + '<span class="um-f3-dest"><b>Scegli il tuo destino.</b><b>Scrivi la tua leggenda.</b><span class="um-f3-sword">' + SPADA + "</span></span></a></section>";
 
-    home.innerHTML = hero + '<div class="um-col">' + strip + news2 + out + foot3 + "</div>";
+    home.innerHTML = hero + dash + '<div class="um-col">' + out + foot3 + "</div>";
     var cont = $(".container");
     cont.insertBefore(home, cont.firstChild);
     var tag = $(".container > div.tag");
-    if (tag) { var slot = el("section", "um-cap um-tagslot", chapter("✦", "Il fuoco", "la chiacchiera accanto al camino", "")); slot.appendChild(tag); $(".um-col", home).appendChild(slot); }
+    if (tag) { var slot = el("section", "um-cap um-tagslot", chapter(6, "Il fuoco", "la chiacchiera accanto al camino", "")); slot.appendChild(tag); $(".um-col", home).appendChild(slot); }
 
     /* gli effetti: i sensi da witcher sull'ingresso, il tempo sui luoghi */
     try { sensi($(".um-hero", home)); } catch (e) {}
@@ -238,7 +244,8 @@
       var t = d.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
       e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
     });
-    dots(home);
+    railDots(home);
+    home.addEventListener("click", function (e) { var sb = e.target.closest("[data-um-href]"); if (!sb) return; e.preventDefault(); e.stopPropagation(); location.href = sb.getAttribute("data-um-href"); });
     /* quante schede aspettano: la sottosezione si legge a parte */
     if (S.attesa && $("[data-um-reg]", home)) getDoc("/?f=" + S.attesa).then(function (doc) {
       var w = topicRows(doc).length, stt = $("[data-um-reg]", home), li = $('.um-sch-list a[href$="f=' + S.attesa + '"] span', home);
@@ -248,14 +255,15 @@
     /* il registro: volti e terre, dalle schede approvate */
     registry().then(function (reg) {
       var la = $('.um-sch-list a[href$="f=' + S.libro + '"] span', home); if (la && reg.list.length) la.textContent = reg.list.length;
-      var pg = $("[data-um-pg]", home); if (pg) pg.textContent = reg.list.length;
+      $$("[data-um-pg]", home).forEach(function (pg) { pg.textContent = reg.list.length; });
       if (!$("[data-um-wall]", home)) return null;
       var cnt = {};
       reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), p = PATRIE.filter(function (k) { return k.re.test(t); })[0]; if (p) cnt[p.k] = (cnt[p.k] || 0) + 1; });
-      var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home);
+      var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home), tr = $("[data-um-terre]", home);
+      if (tr) tr.textContent = abit;
       if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "personaggio approvato" : "personaggi approvati") + " / <b>" + abit + "</b> " + (abit === 1 ? "terra" : "terre") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
       $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
-      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
+      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 5);
       var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");
       return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
         var wall = $("[data-um-wall]", home), html = cs.map(function (c) {
@@ -263,13 +271,13 @@
           return '<a class="um-face" href="/?t=' + c.tid + '" style="--c:' + charCol(c) + '"><i>' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "<em>" + esc(patriaOf(c) ? patriaOf(c).n.charAt(0) : "✦") + "</em></i><b>" + esc(c.nome) + "</b><small>" + esc(c.titolo || profName(c)) + "</small></a>";
         }).join("");
         var k = cs.filter(Boolean).length;
-        wall.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("");
+        wall.innerHTML = html + [0, 1, 2, 3, 4].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("");
       });
     }).catch(function () {});
   }
 
   /* i puntini a destra: un salto per ogni capitolo */
-  function dots(home) {
+  function railDots(home) {
     var parts = $$("section[id^=um-s]", home);
     if (parts.length < 2) return;
     var r = el("nav", "", parts.map(function (p) { var h = $("h2, h1", p); return '<a href="#' + p.id + '" title="' + esc(h ? h.textContent.replace(/\s+/g, " ").trim() : "") + '"></a>'; }).join(""));

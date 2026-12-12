@@ -54,7 +54,7 @@
       '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Schede approvate">' + icon("scroll") + "</a>" +
       '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi la scheda">' + icon("quill") + "</a>" +
       '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="Prestavolti: prenota un volto">' + icon("mask") + "</a><span class=\"um-lr-sep\"></span>" +
-      '<a class="um-lr-i' + here("bacheca") + '" href="' + fHref("bacheca") + '" title="Bacheca: bandi ed eventi">' + icon("bell") + "</a>" +
+      '<a class="um-lr-i' + here("bacheca") + '" href="' + fHref("bacheca") + '" title="Bacheca: bandi, eventi e presentazioni">' + icon("board") + "</a>" +
       '<a class="um-lr-i' + here("sentiero") + '" href="' + fHref("sentiero") + '" title="Il Sentiero: strade e contratti">' + icon("swords") + "</a>" +
       '<a class="um-lr-i' + here("chiacchiere") + '" href="' + fHref("chiacchiere") + '" title="Chiacchiere, fuori dal gioco">' + icon("chat") + "</a>" +
       '<span class="um-lr-fill"></span><button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
@@ -69,7 +69,7 @@
     });
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
       if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
-      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
+      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "scroll" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
       if (!k) return;
       a.title = t.replace(/\d+/g, "").trim();
       a.classList.add("um-ffi");
@@ -106,24 +106,22 @@
     c.id = "um-carnet";
     c.setAttribute("role", "dialog");
     c.setAttribute("aria-label", "La Mappa");
+    function cnLi(s, sub) { return '<li' + (sub ? ' class="um-cn-sub"' : "") + '><a href="' + fHref(s.k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + icon(sub ? "arrow" : s.ic) + "<span>" + esc(s.n) + "</span></a></li>"; }
     var groups = CATS.map(function (g, i) {
-      return '<section class="um-cn-g"><h3><span>' + ROMAN[i + 1] + "</span>" + esc(g.n) + "<small>" + esc(g.sub) + "</small></h3><ul>" +
-        g.ids.map(function (k) {
-          var s = SEC[k];
-          return '<li><a href="' + fHref(k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + icon(s.ic) + "<span>" + esc(s.n) + "</span></a></li>";
-        }).join("") + "</ul></section>";
+      return '<section class="um-cn-g"><h3>' + rune(i, "um-rune-m") + "<span><b>" + esc(g.n) + "</b><small>" + esc(g.sub) + "</small></span></h3><ul>" +
+        g.ids.map(function (k) { return cnLi(SEC[k], false) + (SUBS[k] || []).map(function (x) { return cnLi(SEC[x], true); }).join(""); }).join("") + "</ul></section>";
     }).join("");
     c.innerHTML = '<div class="um-cn-card"><button type="button" class="um-x" data-um-close title="Chiudi">' + icon("x") + "</button>" +
-      '<header class="um-cn-h">' + emblem() + '<p class="um-k">ogni strada porta da qualche parte</p><h2>La Mappa</h2></header>' +
+      '<div class="um-cn-top"><header class="um-cn-h">' + emblem() + '<div><p class="um-k">ogni strada porta da qualche parte</p><h2>La Mappa</h2></div></header>' +
       '<form class="um-cn-s" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">' + icon("search") +
-      '<input type="search" name="q" placeholder="Cerca un luogo, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: cerca nei messaggi</kbd></form>' +
+      '<input type="search" name="q" placeholder="Cerca un luogo, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: nei messaggi</kbd></form></div>' +
       '<div class="um-cn-r" hidden></div>' +
       '<div class="um-cn-l">' + groups + "</div>" +
       '<footer class="um-cn-f"><a href="/">' + icon("home") + "La prima pagina</a>" +
       '<a href="' + fHref("tomo") + '" data-um-book="">' + icon("book") + "Il Tomo</a>" +
       '<a href="/?act=Members">' + icon("users") + "Gli iscritti</a>" +
-      '<a href="/?act=Online">' + icon("eye") + "Chi c'è</a>" +
-      (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("feather") + "Messaggi</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
+      '<a href="/?act=Online">' + icon("eye") + "Chi è in strada</a>" +
+      (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("mail") + "La corrispondenza</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
       '<button type="button" class="um-theme"></button></footer></div>';
     d.body.appendChild(c);
     /* la ricerca nella Mappa: luoghi, personaggi e capitoli, mentre scrivi */

@@ -5,7 +5,9 @@
     var s = secOf(id), r = s ? s.regno : null, cat = s ? CATOF[s.k] : null;
     var img = s ? s.img : CONTINENTE.img, col = s && s.col ? s.col : "";
     title = title || (s ? s.n : "");
-    var crumbs = '<p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
+    var par = s && PARENT[s.k] ? SEC[PARENT[s.k]] : null;
+    var crumbs = '<p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + (par ? '<i>◆</i><a href="' + fHref(par.k) + '">' + esc(par.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
+    var subs = s ? (SUBS[s.k] || []).filter(function (x) { return SEC[x] && SEC[x].id; }) : [];
     var info = "", now = new Date(), fx = r ? fxOf(r, now) : "";
     if (r && !small) {
       info = '<section class="um-info" style="--c:' + col + '"><header><b>■ ' + esc(r.n) + '</b><span class="um-k">' + esc(cat ? cat.n : "") + "</span>" + pericolo(r.lv) + "</header>" +
@@ -17,9 +19,10 @@
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (r ? " um-pros-regno" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + (fx ? ' data-fx="' + fx + '"' : "") + ">" +
       '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
-      '<div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
+      '<div class="um-pros-in"><div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
       ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") +
-      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + " ◆ pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p>" : "") + "</div></section>" + info;
+      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + " ◆ pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p>" : "") +
+      (subs.length ? '<p class="um-pros-sub"><span>Qui dentro</span>' + subs.map(function (x) { return '<a href="' + fHref(x) + '">' + icon("arrow") + esc(SEC[x].n) + "</a>"; }).join("") + "</p>" : "") + "</div></div></section>" + info;
   }
   function forumPage() {
     var fo = $(".forum");
@@ -32,6 +35,8 @@
     var t = $(".mback_center h1, .mtitle h1, .mback .mtitle", fo) || $("h1");
     var title = s ? s.n : t ? t.textContent.trim() : d.title;
     var wrap = el("div", "", proscenio(f, title, "", false)), hero = wrap.firstChild, ref = nav ? nav.nextSibling : cont.firstChild;
+    /* la testata va a tutta larghezza, fuori dalla colonna (come nelle Cronache) */
+    cont.parentNode.insertBefore(hero, cont);
     while (wrap.firstChild) cont.insertBefore(wrap.firstChild, ref);
     if (nav) nav.classList.add("um-nav-ff");
     var fx = hero.getAttribute("data-fx");
@@ -41,13 +46,36 @@
       if (aa) aa.setAttribute("data-n", ROMAN[i + 1] || String(i + 1));
       if (!$(".bb h3 a", li)) li.classList.add("um-li-empty");
     });
+    subPlaces(f, title);
+    $$("ol.big_list > li.um-li-empty", fo).forEach(function (li) {
+      if (!li.textContent.trim()) li.insertAdjacentHTML("beforeend", '<p class="um-empty">' + (isGame(f) ? "Nessuna giocata, per ora. La prima la apri tu." : "Nessuna discussione, per ora.") + "</p>");
+    });
     if (f === S.tomo) {
       var bk = el("div", "um-book-inline", "");
-      cont.insertBefore(bk, hero.nextSibling);
+      cont.insertBefore(bk, cont.firstChild);
       renderBook(bk, location.hash.replace(/^#c-/, ""));
       H.classList.add("um-p-book");
     }
     if (f === S.libro) landFilter(fo);
+  }
+  /* i luoghi dentro un regno (le sottosezioni di ForumFree) come riquadri con la foto */
+  function subPlaces(f, title) {
+    var board = $(".container > ul.board");
+    if (!board) return;
+    var lis = $$("ul.big_list > li[id^=f]", board);
+    if (!lis.length) return;
+    var cards = lis.map(function (li) {
+      var id = li.id.slice(1), s = secOf(id), a = $(".bb h3 a", li) || $("a[href*='f=']", li);
+      var n = s ? s.n : a ? a.textContent.trim() : "", desc = s ? s.s : (($(".bb .desc", li) || {}).textContent || "").trim();
+      var t = num(($(".topics em", li) || {}).textContent), r = num(($(".replies em", li) || {}).textContent);
+      var w = $(".zz .where a", li), when = (($(".zz .when", li) || {}).textContent || "").trim();
+      var img = s ? s.img : CONTINENTE.img, col = s && s.col ? s.col : "";
+      return '<a class="um-sub" href="/?f=' + id + '" style="--img:url(\'' + img + '\')' + (col ? ";--c:" + col : "") + '"><span class="um-sub-i"></span><span class="um-sub-t"><small>' + (isGame(id) ? (t === 1 ? "1 giocata" : t + " giocate") : (t === 1 ? "1 discussione" : t + " discussioni")) + " · " + r + " " + (r === 1 ? "risposta" : "risposte") + "</small><b>" + esc(n) + "</b>" + (desc ? "<i>" + esc(desc) + "</i>" : "") +
+        (w ? '<em>Ultimo: ' + esc(w.textContent.trim()) + (when ? " · " + esc(when.replace(/,?\s*\d{1,2}:\d{2}$/, "")) : "") + "</em>" : "") + "</span>" + icon("right") + "</a>";
+    }).join("");
+    var sec = el("section", "um-subs", '<header class="um-subs-h"><span class="um-k"><b>■</b> Qui dentro</span><h3>' + (lis.length === 1 ? "Un luogo" : lis.length + " luoghi") + " dentro " + esc(title) + '</h3></header><div class="um-subs-g um-subs-' + Math.min(4, lis.length) + '">' + cards + "</div>");
+    board.parentNode.insertBefore(sec, board);
+    board.style.display = "none";
   }
   /* nelle schede approvate: sfoglia per terra d'origine */
   function landFilter(fo) {
