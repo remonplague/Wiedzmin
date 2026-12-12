@@ -1205,6 +1205,10 @@
       if (aa) aa.setAttribute("data-n", ROMAN[i + 1] || String(i + 1));
       if (!$(".bb h3 a", li)) li.classList.add("um-li-empty");
     });
+    subPlaces(f, title);
+    $$("ol.big_list > li.um-li-empty", fo).forEach(function (li) {
+      if (!li.textContent.trim()) li.insertAdjacentHTML("beforeend", '<p class="um-empty">' + (isGame(f) ? "Nessuna giocata, per ora. La prima la apri tu." : "Nessuna discussione, per ora.") + "</p>");
+    });
     if (f === S.tomo) {
       var bk = el("div", "um-book-inline", "");
       cont.insertBefore(bk, cont.firstChild);
@@ -1212,6 +1216,25 @@
       H.classList.add("um-p-book");
     }
     if (f === S.libro) landFilter(fo);
+  }
+  /* i luoghi dentro un regno (le sottosezioni di ForumFree) come riquadri con la foto */
+  function subPlaces(f, title) {
+    var board = $(".container > ul.board");
+    if (!board) return;
+    var lis = $$("ul.big_list > li[id^=f]", board);
+    if (!lis.length) return;
+    var cards = lis.map(function (li) {
+      var id = li.id.slice(1), s = secOf(id), a = $(".bb h3 a", li) || $("a[href*='f=']", li);
+      var n = s ? s.n : a ? a.textContent.trim() : "", desc = s ? s.s : (($(".bb .desc", li) || {}).textContent || "").trim();
+      var t = num(($(".topics em", li) || {}).textContent), r = num(($(".replies em", li) || {}).textContent);
+      var w = $(".zz .where a", li), when = (($(".zz .when", li) || {}).textContent || "").trim();
+      var img = s ? s.img : CONTINENTE.img, col = s && s.col ? s.col : "";
+      return '<a class="um-sub" href="/?f=' + id + '" style="--img:url(\'' + img + '\')' + (col ? ";--c:" + col : "") + '"><span class="um-sub-i"></span><span class="um-sub-t"><small>' + (isGame(id) ? (t === 1 ? "1 giocata" : t + " giocate") : (t === 1 ? "1 discussione" : t + " discussioni")) + " · " + r + " " + (r === 1 ? "risposta" : "risposte") + "</small><b>" + esc(n) + "</b>" + (desc ? "<i>" + esc(desc) + "</i>" : "") +
+        (w ? '<em>Ultimo: ' + esc(w.textContent.trim()) + (when ? " · " + esc(when.replace(/,?\s*\d{1,2}:\d{2}$/, "")) : "") + "</em>" : "") + "</span>" + icon("right") + "</a>";
+    }).join("");
+    var sec = el("section", "um-subs", '<header class="um-subs-h"><span class="um-k"><b>■</b> Qui dentro</span><h3>' + (lis.length === 1 ? "Un luogo" : lis.length + " luoghi") + " dentro " + esc(title) + '</h3></header><div class="um-subs-g um-subs-' + Math.min(4, lis.length) + '">' + cards + "</div>");
+    board.parentNode.insertBefore(sec, board);
+    board.style.display = "none";
   }
   /* nelle schede approvate: sfoglia per terra d'origine */
   function landFilter(fo) {
@@ -1999,7 +2022,7 @@
     var sub = info ? info[1] : "";
     var f = param("f"), s = f ? secOf(f) : null;
     if (k === "post" && s) { title = /CODE=0?2/i.test(location.search) ? "Rispondi" : "Scrivi"; sub = s.n; }
-    if (k === "profile") { var nk = $(".profile .nick"); if (nk) title = nk.textContent.trim(); sub = "il profilo"; }
+    if (k === "profile") { var nk = $(".profile .nick"); title = "Il profilo"; sub = nk ? "di " + nk.textContent.trim() + ", viandante del Continente" : sub; }
     var img = s ? s.img : CONTINENTE.img;
     var band = el("section", "um-pros um-pros-s um-pros-page", '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
       '<div class="um-pros-in"><div class="um-pros-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(info ? info[0] : title) + "</b></p>" +
@@ -2025,7 +2048,7 @@
     var av = $(".left .avatar img", pr), mpA = $(".profile-mp dd a", pr), postsA = $("a.member_posts", pr);
     var u = me(), editA = u && String(u.id) === String(mid) ? $('a[href*="act=UserCP"][href*="CODE=01"], a[href*="CODE=01"]') : null;
     var SKIP = /profile-(title|www|location|interests|credits)/;
-    var FI = { group: "shield", gender: "user", lang: "text", posts: "chat", joined: "calendar", lastaction: "clock", favs: "heart", lastforum: "eye", search: "scroll", mp: "mail", email: "mail", contacts: "users" };
+    var FI = { group: "shield", gender: "user", lang: "text", posts: "quill", joined: "calendar", lastaction: "clock", favs: "heart", lastforum: "eye", search: "scroll", mp: "mail", email: "mail", contacts: "users" };
     function btn(a, ic, t) { return a ? '<a class="um-prof-btn" href="' + esc(a.getAttribute("href")) + '">' + icon(ic) + "<span>" + t + "</span></a>" : ""; }
     function facts(list) {
       var box = el("div", "um-prof-facts", "");
@@ -2050,7 +2073,7 @@
     var root = el("section", "um-prof",
       '<header class="um-prof-hero"><span class="um-prof-wm" aria-hidden="true">' + rune(5) + '</span><div class="um-prof-who"><span class="um-prof-chip">Profilo</span><h2 class="um-prof-name">' + esc(nick) + "</h2>" +
       '<p class="um-prof-sub"><span' + (on ? ' class="is-on"' : "") + "><i></i>" + (on ? "Online" : "Non in strada") + "</span>" + (grp ? "<span><b>" + esc(grp) + "</b></span>" : "") + (joined ? "<span>Iscritto dal " + esc(joined) + "</span>" : "") + "</p></div>" +
-      '<nav class="um-prof-acts">' + btn(mpA, "mail", "Messaggio") + btn(postsA, "chat", "Messaggi") + btn(editA, "edit", "Modifica") + "</nav></header>" +
+      '<nav class="um-prof-acts">' + btn(mpA, "mail", "Messaggio") + btn(postsA, "quill", "Messaggi") + btn(editA, "edit", "Modifica") + "</nav></header>" +
       '<div class="um-prof-body"><aside class="um-prof-side"><figure class="um-prof-pic">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</figure>" +
       '<div class="um-prof-plate"><i>' + emblem() + "</i><b>" + esc(grp || "Viandante") + "</b><small>Gruppo</small></div></aside>" +
       '<div class="um-prof-main"><div class="um-prof-char is-none"><span><small>Personaggio</small><b>Nessuna scheda approvata</b></span></div><nav class="um-prof-tabs">' +

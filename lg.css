@@ -1701,9 +1701,9 @@ a.um-prof-char:hover{border-color:var(--c,var(--or))}
 
 /* ---------- gli iscritti come schede ---------- */
 html.um-on .members ol.big_list.um-mem{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0!important;padding:16px!important;list-style:none}
-html.um-on .um-mem > li{position:relative;display:grid!important;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;float:none!important;width:auto!important;margin:0!important;padding:16px!important;border:1px solid var(--ln2)!important;border-top:2px solid var(--c,var(--ln3))!important;background:var(--pan2)!important;text-align:left!important}
-html.um-on .um-mem > li > div{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important}
-html.um-on .um-mem .aa{grid-row:span 3}
+html.um-on .members ol.big_list.um-mem > li{position:relative;display:grid!important;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;float:none!important;width:auto!important;margin:0!important;padding:16px!important;border:1px solid var(--ln2)!important;border-top:2px solid var(--c,var(--ln3))!important;background:var(--pan2)!important;text-align:left!important}
+html.um-on .members ol.big_list.um-mem > li > div{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important}
+html.um-on .members ol.big_list.um-mem > li > .aa{grid-row:span 3;grid-column:1}
 html.um-on .um-mem .aa img{display:block;width:64px!important;height:64px!important;object-fit:cover;border-radius:50%;border:1px solid var(--ln3)}
 html.um-on .um-mem .bb h3, html.um-on .um-mem .bb h3 a{margin:0!important;font:900 18px/1.1 var(--f-ti)!important;text-transform:uppercase;color:var(--hd)!important}
 html.um-on .um-mem .bb > div{font:700 9px/1.4 var(--f-ui)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--or)!important}
@@ -1721,7 +1721,9 @@ html.um-on .um-mem .zz a:hover{border-color:var(--or)!important;color:var(--or)!
 .um-mem-ch small{font:700 8px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--or))}
 .um-mem-ch b{font:900 14px/1.1 var(--f-ti);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .um-mem-ch em{font:600 8.5px/1 var(--f-ui);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
-html.um-on .um-mem .bb{grid-column:2;min-width:0}
+html.um-on .members ol.big_list.um-mem > li > .bb{grid-column:2;min-width:0}
+html.um-on .members ol.big_list.um-mem > li > .xx, html.um-on .members ol.big_list.um-mem > li > .yy{grid-column:2}
+html.um-on .members ol.big_list.um-mem > li > .zz{grid-column:1 / -1;display:flex!important}
 
 /* ---------- nelle giocate: il testo su una pagina con profondità, il capolettera miniato, le battute ---------- */
 html.um-on li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right{position:relative;background:
@@ -1752,3 +1754,37 @@ html.um-candele li.post td.um-narr .um-say{color:color-mix(in srgb,var(--c,var(-
 .um-mos-9 .um-tl:not(.um-tl-big) .um-tl-mo{font-size:8.5px}
 .um-mos-9 .um-tl-f, .um-mos-6 .um-tl-f{min-height:30px!important;padding:6px 14px!important}
 .um-mos-9 .um-tl-f .um-cd-lt, .um-mos-6 .um-tl-f .um-cd-lt{font-size:10px}
+
+/* ---------- i luoghi dentro un regno (sottosezioni) ---------- */
+.um-subs{margin:0 0 30px}
+.um-subs-h{display:flex;align-items:baseline;gap:16px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ln2)}
+.um-subs-h .um-k{display:flex;align-items:center;gap:8px;font:700 9.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.um-subs-h .um-k b{font-size:9px}
+.um-subs-h h3{font:900 clamp(22px,2vw,30px)/1 var(--f-ti);text-transform:uppercase;color:var(--hd);text-shadow:var(--sh-s)}
+.um-subs-g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.um-subs-1{grid-template-columns:1fr}
+.um-subs-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.um-subs-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.um-sub{position:relative;display:flex;align-items:flex-end;gap:14px;min-height:190px;padding:20px 22px;border:1px solid var(--ln2);border-top:2px solid color-mix(in srgb,var(--c,var(--or)) 70%,transparent);background:var(--pan);overflow:hidden;color:#f4eee5!important;isolation:isolate}
+.um-sub-i{position:absolute;inset:0;z-index:-2;background:var(--img) center 40%/cover;filter:var(--img-f);transition:transform 1.2s var(--ease)}
+.um-sub::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,8,.94) 8%,rgba(8,8,8,.35) 60%,rgba(8,8,8,.15))}
+.um-sub:hover .um-sub-i{transform:scale(1.04)}
+.um-sub-t{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.um-sub-t small{font:700 9px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
+.um-sub-t b{font:900 clamp(24px,2.2vw,34px)/1 var(--f-ti);text-transform:uppercase;text-shadow:var(--sh)}
+.um-sub-t i{max-width:620px;font:italic 400 15px/1.45 var(--f-tx);color:#ddd6cc}
+.um-sub-t em{font:600 9px/1.3 var(--f-ui);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#a7a097}
+.um-sub > .um-i{flex:none;width:20px;height:20px;color:var(--c,var(--or));transition:transform .3s var(--ease)}
+.um-sub:hover > .um-i{transform:translateX(4px)}
+@media (max-width:900px){ .um-subs-g{grid-template-columns:1fr!important} }
+.um-empty{margin:0;padding:34px 20px;text-align:center;font:italic 400 16px/1.5 var(--f-tx);color:var(--tx2)}
+
+/* ---------- ritocchi ---------- */
+.um-dash article{grid-template-columns:62px minmax(0,1fr)!important}
+.um-dash time{font-size:9.5px!important;overflow-wrap:normal;word-break:keep-all}
+.um-cd-img[style*="1635971957909"]{background-position:50% 28%!important}
+html.um-on .um-cn-s kbd{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--mu)!important}
+.um-pop-card, .um-cn-card{scrollbar-width:thin;scrollbar-color:var(--ln3) transparent}
+.um-prof-wm{left:auto;right:-6px;top:-34px;opacity:.07;z-index:0}
+.um-prof-wm .um-rune{height:190px}
+.um-prof-fact{align-content:center}
