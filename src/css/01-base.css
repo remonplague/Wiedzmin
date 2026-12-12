@@ -8,7 +8,7 @@
 html.um-on{
   --f-ti:"Playfair Display",Georgia,serif; --f-tx:"Source Serif 4","Source Serif Pro",Georgia,serif; --f-ui:"IBM Plex Mono",ui-monospace,Menlo,monospace; --f-sa:"Source Sans 3","Segoe UI",Arial,sans-serif;
   --f-sc:"Playfair Display",Georgia,serif;
-  --col:1100px; --bar:52px; --rail:56px; --ease:cubic-bezier(.2,.8,.2,1);
+  --col:1200px; --bar:52px; --rail:56px; --ease:cubic-bezier(.2,.8,.2,1);
   __ANGOLI__
 }
 html.um-ossidiana{
