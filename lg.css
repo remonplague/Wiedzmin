@@ -1727,12 +1727,12 @@ html.um-on .members ol.big_list.um-mem > li > .zz{grid-column:1 / -1;display:fle
 
 /* ---------- nelle giocate: il testo su una pagina con profondità, il capolettera miniato, le battute ---------- */
 html.um-on li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right{position:relative;background:
-  radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c,var(--or)) 8%,transparent),transparent 64%),
-  radial-gradient(90% 70% at 100% 100%,rgba(0,0,0,.35),transparent 70%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 10px),
-  var(--pan)!important;
-  box-shadow:inset 0 0 0 1px var(--ln),inset 0 0 0 8px var(--pan),inset 0 0 0 9px color-mix(in srgb,var(--c,var(--or)) 24%,var(--ln2)),inset 0 0 120px rgba(0,0,0,.4)!important}
+  radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.028),transparent 64%),
+  radial-gradient(90% 70% at 100% 100%,rgba(0,0,0,.55),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 10px),
+  #090909!important;
+  box-shadow:inset 0 0 0 1px var(--ln),inset 0 0 0 8px #090909,inset 0 0 0 9px var(--ln2),inset 0 0 140px rgba(0,0,0,.65)!important}
 html.um-on li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right::before{content:"";position:absolute;inset:14px;pointer-events:none;background:var(--k-tl) 0 0/26px no-repeat,var(--k-tr) 100% 0/26px no-repeat,var(--k-bl) 0 100%/26px no-repeat,var(--k-br) 100% 100%/26px no-repeat;opacity:.28;filter:invert(1)}
 html.um-candele li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right{background:
   radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c,var(--or)) 8%,transparent),transparent 64%),
@@ -1740,7 +1740,7 @@ html.um-candele li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right{
   var(--pan)!important;box-shadow:inset 0 0 0 1px var(--ln),inset 0 0 0 8px var(--pan),inset 0 0 0 9px color-mix(in srgb,var(--c,var(--or)) 30%,var(--ln2)),inset 0 0 90px rgba(120,90,50,.18)!important}
 html.um-candele li.post.um-post:has(td.um-narr) > table > tbody > tr > td.right::before{filter:none}
 html.um-on li.post td.um-narr::first-letter{float:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;font:inherit!important;color:inherit!important}
-.um-ini{float:left;display:block;min-width:.92em;margin:6px 16px 2px 0;padding:8px 12px 10px;text-align:center;font:500 4.6em/.8 "Grenze Gotisch",var(--f-ti);font-style:normal;color:var(--c,var(--or));background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c,var(--or)) 20%,transparent),transparent 72%),var(--bg2);border:1px solid color-mix(in srgb,var(--c,var(--or)) 60%,transparent);box-shadow:inset 0 0 0 3px var(--bg2),inset 0 0 0 4px color-mix(in srgb,var(--c,var(--or)) 32%,transparent);text-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.um-ini{float:left;display:block;min-width:.92em;margin:6px 16px 2px 0;padding:8px 12px 10px;text-align:center;font:500 4.6em/.8 "Grenze Gotisch",var(--f-ti);font-style:normal;color:var(--or);background:#050505;border:1px solid var(--ln3);box-shadow:inset 0 0 0 3px #050505,inset 0 0 0 4px color-mix(in srgb,var(--or) 40%,transparent);text-shadow:2px 2px 0 rgba(0,0,0,.6)}
 html.um-candele .um-ini{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c,var(--or)) 16%,transparent),transparent 72%),#f3eee6;text-shadow:none}
 html.um-on li.post td.um-narr .um-say{font-style:normal!important;font-weight:700!important;color:color-mix(in srgb,var(--c,var(--or)) 62%,var(--hd))!important}
 html.um-candele li.post td.um-narr .um-say{color:color-mix(in srgb,var(--c,var(--or)) 70%,#1c1711)!important}
