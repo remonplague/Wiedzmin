@@ -395,15 +395,15 @@
     bacheca: ufoto("1566232137428-27dd00f5c6bd", 600), tomo: ufoto("1697029749544-ffa7f15f9dd0", 600), presentazioni: ufoto("1661794391230-cc39400496bc", 600),
     alleanze: ufoto("1764878239410-269d76d96b3b", 600), attesa: ufoto("1754905947355-53b3e9192031", 600), libro: ufoto("1685478236879-54b404c05b74", 600),
     ritratti: ufoto("1446553009413-64b9505cacb0", 600), legami: ufoto("1788032008128-23291ef60c78", 600), schedario: ufoto("1685478237597-4b55e1105baf", 600),
-    chiacchiere: ufoto("1779551247281-dbfdfb8fe967", 600), giochi: ufoto("1620975621514-37af497accd8", 600), concluse: ufoto("1722182877533-7378b60bf1e8", 600)
+    chiacchiere: ufoto("1635971957909-e3d17895d796", 600), giochi: ufoto("1561323587-7464f7689886", 600), concluse: ufoto("1491841651911-c44c30c34548", 600)
   };
 
   /* ogni sezione: chiave, nome, riga breve, icona */
   var SEC = {}, BYID = {};
   [
-    ["bacheca", "Bacheca", "Bandi dello staff, eventi, assenze.", "bell"],
+    ["bacheca", "Bacheca", "Bandi dello staff, eventi, assenze e presentazioni: chi arriva dice qui il proprio nome.", "board"],
     ["tomo", "Il Tomo", "Il manuale: il mondo nel 1262, le regole, il sistema.", "book"],
-    ["presentazioni", "Presentazioni", "Chi arriva al fuoco dice il proprio nome.", "candle"],
+    ["presentazioni", "Presentazioni", "Chi arriva al fuoco dice il proprio nome: ora si fa in Bacheca.", "candle"],
     ["alleanze", "Alleanze", "Forum amici, partner e banner.", "seal"],
     ["schedario", "Lo Schedario", "Schede, volti e legami.", "scroll"],
     ["attesa", "Schede in revisione", "Le schede da leggere e approvare.", "quill"],
@@ -436,16 +436,23 @@
     if (S[r[0]]) BYID[S[r[0]]] = SEC[r[0]];
   });
   var CATS = [
-    { k: "locanda", n: "La Locanda", sub: "per chi arriva", ids: ["bacheca", "tomo", "presentazioni", "alleanze"] },
+    { k: "locanda", n: "La Locanda", sub: "per chi arriva", ids: ["bacheca", "tomo", "alleanze"] },
     { k: "schedario", n: "Lo Schedario", sub: "nomi, volti e legami", ids: ["attesa", "libro", "ritratti", "legami"] },
-    { k: "nord", n: "I Regni del Nord", sub: "dal Pontar al mare gelato", ids: ["redania", "temeria", "kaedwen", "kaermorhen", "aedirn", "kovir", "skellige"] },
-    { k: "sud", n: "Il Sud", sub: "lo Yaruga, Cintra e l'Impero", ids: ["cintra", "fiume", "nilfgaard", "marche"] },
-    { k: "oltre", n: "Oltre i regni", sub: "terre antiche, magia, la strada e il passato", ids: ["mahakam", "brokilon", "thanedd", "sentiero", "mappe", "tempi"] },
+    { k: "nord", n: "I Regni Settentrionali", sub: "dal mare di Skellige alle forge di Mahakam", ids: ["redania", "temeria", "kaedwen", "aedirn", "cintra", "kovir", "skellige", "fiume", "mahakam"] },
+    { k: "oltre", n: "Oltre i Regni", sub: "l'Impero, le foreste antiche, la strada e il passato", ids: ["nilfgaard", "marche", "brokilon", "sentiero", "mappe", "tempi"] },
     { k: "fuori", n: "Fuori dal gioco", sub: "accanto al fuoco", ids: ["chiacchiere", "giochi", "concluse"] }
   ];
+  /* le sottosezioni dei regni: un luogo dentro un altro (su ForumFree sono sottosezioni vere) */
+  var PARENT = { thanedd: "temeria", kaermorhen: "kaedwen" };
+  var SUBS = {};
+  Object.keys(PARENT).forEach(function (k) { (SUBS[PARENT[k]] = SUBS[PARENT[k]] || []).push(k); });
   var CATOF = {};
   CATS.forEach(function (c) { c.ids.forEach(function (k) { CATOF[k] = c; }); });
   CATOF.schedario = CATS[1];
+  CATOF.presentazioni = CATS[0];
+  Object.keys(PARENT).forEach(function (k) { CATOF[k] = CATOF[PARENT[k]]; });
+  /* i forum alleati: { nome, link, banner } (i riquadri vuoti dicono "Il tuo banner qui") */
+  var PARTNERS = [];
   var GAMEK = {};
   REGNI.forEach(function (r) { GAMEK[r.k] = 1; });
   function secOf(id) { return BYID[id] || null; }
@@ -454,23 +461,23 @@
 
   /* ---------- icone (disegnate per il forum, tratto sottile) ---------- */
   var IC = {
-    map: '<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13L15 19.5 9 17l-5.5 2.5Z"/><path d="M9 4v13M15 6.5v13"/>',
-    home: '<path d="M4 20.5V10l2-1.2V5h2.5v2.2h2V5h3v2.2h2V5H18v3.8l2 1.2v10.5Z"/><path d="M10 20.5v-4.2a2 2 0 0 1 4 0v4.2M3 20.5h18"/>',
-    book: '<path d="M4.5 4.5h10.5a3 3 0 0 1 3 3v12.5H7.5a3 3 0 0 1-3-3Z"/><path d="M4.5 17a3 3 0 0 1 3-3h10.5M9 8h5.5M9 10.8h4"/>',
+    map: '<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13L15 19.5 9 17l-5.5 2.5Z"/><path d="M9 4v13M15 6.5v13"/><path d="m16.6 9.4 2 2m0-2-2 2"/><path d="M5.6 15.5c1-1.4 2-1.8 3.4-1.4" stroke-dasharray="1.2 1.6"/>',
+    home: '<path d="M5.5 21V9.5h1.8V6.5h2.1v2h1.6v-2h2v2h1.6v-2h2.1v3h1.8V21"/><path d="M3.5 21h17M10.3 21v-3.4a1.7 1.7 0 0 1 3.4 0V21M12 6.5V2.6l3.6 1.3L12 5.2M8.4 13h1.2M14.4 13h1.2"/>',
+    book: '<path d="M5 4.5h11.5a2 2 0 0 1 2 2v13.5H7a2 2 0 0 1-2-2Z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M18.5 8h1.8v3.4h-1.8"/><path d="m11.7 6.4 1.9 2.9-1.9 2.9-1.9-2.9Z"/>',
     seal: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><path d="M12 9.3v5.4M9.3 12h5.4"/>',
-    mask: '<path d="M2.8 9.2c0-2.2 1.6-3 3.6-3 2.4 0 3.8 1 5.6 2.4 1.8-1.4 3.2-2.4 5.6-2.4 2 0 3.6.8 3.6 3 0 4.4-2.4 6.4-5 6.4-2.2 0-3.4-1.6-4.2-3.4-.8 1.8-2 3.4-4.2 3.4-2.6 0-5-2-5-6.4Z"/><circle cx="7.6" cy="10.6" r="1.4"/><circle cx="16.4" cy="10.6" r="1.4"/>',
-    quill: '<path d="M20 3.5C11 5 7 9.5 5.5 17L4 20.5"/><path d="M20 3.5c-1 5.4-4.2 9.4-12.6 10.4M8.6 11.6l3.4.2"/>',
-    scroll: '<path d="M7 3.5h11a2 2 0 0 1 2 2v11.5M7 3.5a2 2 0 0 0-2 2v12.5a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V17h-9.5v1.5A2.5 2.5 0 0 1 8 21M7 3.5a2 2 0 0 1 2 2V7H5"/><path d="M11.5 9.5h5M11.5 12.5h5"/>',
+    mask: '<ellipse cx="12" cy="12" rx="6.6" ry="8.6"/><ellipse cx="12" cy="12" rx="8.6" ry="10.4" stroke-dasharray="1.4 2.2"/><circle cx="12" cy="9.6" r="2.4"/><path d="M8.2 17.2c.8-2 2.2-3 3.8-3s3 1 3.8 3"/>',
+    quill: '<path d="M20.5 3C13.5 4 9.8 8.2 8.4 14.4"/><path d="M20.5 3c-.8 4.6-3.5 7.8-10 8.8M10.6 9.4l3 .2M8.4 14.4l-.6 1.8"/><path d="M3.5 16.5h8l-1.2 4.5H4.7Z"/><path d="M5 16.5c0-1.2.9-1.8 2.5-1.8s2.5.6 2.5 1.8"/>',
+    scroll: '<path d="M7 3.5h11a2 2 0 0 1 2 2v11.5M7 3.5a2 2 0 0 0-2 2v12.5a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V17h-9.5v1.5A2.5 2.5 0 0 1 8 21M7 3.5a2 2 0 0 1 2 2V7H5"/><path d="M11.5 8.5h5M11.5 11.2h3"/><circle cx="16" cy="13.6" r="1.7"/>',
     crown: '<path d="M3.5 17.5 5 8l4.5 4.8L12 5.5l2.5 7.3L19 8l1.5 9.5Z"/><path d="M3.5 20.5h17"/>',
     candle: '<path d="M9.5 10h5v11h-5Z"/><path d="M12 2.8c1.6 1.6 2 3.6 0 5.4-2-1.8-1.6-3.8 0-5.4Z"/>',
-    key: '<circle cx="8" cy="8" r="4.2"/><path d="m11 11 9.5 9.5M17.4 17.4l2-2M14.8 14.8l2-2"/>',
+    key: '<circle cx="7.4" cy="7.6" r="3.9"/><circle cx="7.4" cy="7.6" r="1.4"/><path d="m10.2 10.4 10 10M16.6 16.8l2-2M14.2 14.4l1.7-1.7M18.9 19.1l1.5-1.5"/>',
     eye: '<path d="M2 12c2.6-4.4 6-6.6 10-6.6S19.4 7.6 22 12c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M12 9v6"/>',
     heart: '<path d="M12 20.2C5 15.2 3 12 3 8.8 3 6.4 4.8 4.8 7 4.8c2 0 3.6 1.2 5 3.2 1.4-2 3-3.2 5-3.2 2.2 0 4 1.6 4 4 0 3.2-2 6.4-9 11.4Z"/>',
     users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.4-3.4 2.6-5.2 6-5.2s5.6 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.4c2.8.2 4.6 1.8 5.2 4.6"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
-    bell: '<path d="M6 16.5V11c0-3.6 2.4-6 6-6s6 2.4 6 6v5.5l1.8 1.8H4.2Z"/><path d="M10 20.5c.8 1 3.2 1 4 0"/>',
+    bell: '<path d="M12 2.8v1.7M6.5 17v-5.5a5.5 5.5 0 0 1 11 0V17l1.6 2H4.9Z"/><path d="M10.4 21.2h3.2M9 9.5c.6-1.2 1.6-1.9 3-2"/>',
     sword: '<path d="M5 19 18.5 5.5M15 4h5v5M3.5 16.5l4 4M3 21l2-2"/>',
-    swords: '<path d="M4 4l10.5 10.5M4 4h3.2L18 14.8M4 4v3.2L14.8 18M20 4 9.5 14.5M20 4h-3.2M20 4v3.2M15.5 16.5l3 3M8.5 16.5l-3 3M14.5 14.5l2.5 2.5-2 2M9.5 14.5 7 17l2 2"/>',
+    swords: '<path d="M4 4l11 11M12.6 17.4l4.8-4.8M15 15l3.4 3.4M20 4 9 15M6.6 12.6l4.8 4.8M9 15l-3.4 3.4M4 4h2.6M4 4v2.6M20 4h-2.6M20 4v2.6"/><circle cx="19.2" cy="19.2" r="1.2"/><circle cx="4.8" cy="19.2" r="1.2"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6Z"/><path d="M12 3v18M4.2 11.5h15.6"/>',
     tower: '<path d="M7 21V8.5L5.5 7V3.5h2.2V5h2V3.5h4.6V5h2V3.5h2.2V7L17 8.5V21Z"/><path d="M4 21h16M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21M11 11h2"/>',
     mountain: '<path d="M2.5 20 9 8.5l3.6 6 2.9-4.3L21.5 20Z"/><path d="m7.4 11.4 1.6 1.4 1.6-1.2"/>',
@@ -483,7 +490,7 @@
     flag: '<path d="M5.5 21V3.5M5.5 4.5H18l-2.8 4 2.8 4H5.5"/>',
     road: '<path d="M8.5 3 4 21M15.5 3 20 21M12 4.5v2.5M12 10v3M12 16.5V20"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
-    chat: '<path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    chat: '<path d="M6 7.8h9.2V20H6Z"/><path d="M15.2 10.4h2.4a2 2 0 0 1 2 2v2.8a2 2 0 0 1-2 2h-2.4"/><path d="M5.4 7.8c-.2-1.9 1.2-3.1 2.8-2.7.8-1.5 3-1.7 4.2-.5 1.6-.4 3 .6 2.9 2.4"/><path d="M8.8 11v6M12.4 11v6"/>',
     dice: '<path d="M12 2.8 20.5 8v8L12 21.2 3.5 16V8Z"/><path d="M3.5 8 12 12.6 20.5 8M12 12.6v8.6"/><path d="M9.6 6.4h4.8"/>',
     flask: '<path d="M9.5 3.5h5M10.5 3.5v5L5.2 18a2 2 0 0 0 1.8 2.9h10A2 2 0 0 0 18.8 18l-5.3-9.5v-5"/><path d="M7.5 14h9"/>',
     skull: '<path d="M12 3.5c-4.4 0-7.5 3-7.5 7.3 0 2.5 1.2 4.2 3 5.2V19h9v-3c1.8-1 3-2.7 3-5.2 0-4.3-3.1-7.3-7.5-7.3Z"/><circle cx="9.2" cy="11" r="1.6"/><circle cx="14.8" cy="11" r="1.6"/><path d="M10.5 19v-2M13.5 19v-2"/>',
@@ -509,13 +516,33 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4.5H4.5V16H8"/>',
-    mail: '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/><circle cx="12" cy="14.6" r="2.1"/><path d="M11.2 16.4l-.8 2.1M12.8 16.4l.8 2.1"/>',
     feather: '<path d="M20 4c-6 0-11 5-12 12l-3 4M8 16c4 0 8-2 10-6"/>',
     bag: '<path d="M5 9.5h14l-1.2 11H6.2Z"/><path d="M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5M5 13h14"/>',
     tracks: '<ellipse cx="8" cy="15.5" rx="2.6" ry="3.2"/><circle cx="5" cy="10.5" r="1.1"/><circle cx="7.4" cy="9.2" r="1.1"/><circle cx="9.9" cy="9.6" r="1.1"/><ellipse cx="16.5" cy="8" rx="2.3" ry="2.8"/><circle cx="14" cy="3.8" r="1"/><circle cx="16.2" cy="2.8" r=".95"/><circle cx="18.4" cy="3.4" r=".95"/>',
     drop: '<path d="M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.4 2.8"/>',
+    board: '<path d="M4.5 21V6.5M19.5 21V6.5M2.8 7.2 12 3l9.2 4.2"/><path d="M6.4 9h11.2v7.8H6.4Z"/><path d="M8 10.6h3.4v4.2H8ZM12.8 10.6h3.2v2.8h-3.2Z"/><path d="M9.7 10.6v-.8M14.4 10.6v-.8"/>',
+    user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.5c.6-3.9 3.4-6 7.4-6s6.8 2.1 7.4 6"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.4 6.6 4 4"/>',
+    img: '<rect x="3.5" y="4.5" width="17" height="15" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m20.5 16-5-5-9 8.5"/>',
+    gear: '<circle cx="12" cy="12" r="3.1"/><circle cx="12" cy="12" r="6.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M5.4 18.6l2.1-2.1M16.5 7.5l2.1-2.1"/>',
+    out: '<path d="M14.5 4H19v16h-4.5"/><path d="M10 16.5 14.5 12 10 7.5M14.5 12H3.5"/>',
+    folder: '<path d="M3.5 6.5h6l2 2h9v11h-17Z"/>',
+    lock: '<rect x="5" y="11" width="14" height="9.5" rx="1"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 14.5V17"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 10.5v6M14 10.5v6"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5M12 3.5C9.4 5.9 8.2 8.7 8.2 12s1.2 6.1 3.8 8.5"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    text: '<path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/>',
+    lantern: '<path d="M9 4h6M12 2.5V4M8 7h8l1 2v8l-1 2H8l-1-2V9Z"/><path d="M8 7l1-3h6l1 3M7 9h10M7 17h10M12 11c1.4 1.3 1.4 3.2 0 4.2-1.4-1-1.4-2.9 0-4.2Z"/>',
     medal: '<circle cx="12" cy="14" r="6.5"/><path d="M9 3.5h6M12 3.5v4M9.5 12l2.5 4 2.5-4"/>'
   };
+  /* le rune al posto dei numeri romani: fehu, uruz, thurisaz, ansuz, raidho, kaunan, gebo */
+  var RUNE = ["M14 6V58M14 21 32 8M14 36 32 23", "M12 58V6L32 23V58", "M14 6V58M14 19 30 32 14 45", "M14 6V58M14 8 32 21M14 23 32 36", "M12 58V6L30 18 12 30 32 58", "M32 8 12 32 32 56", "M8 8 36 56M36 8 8 56"];
+  var RUNEN = ["fehu", "uruz", "thurisaz", "ansuz", "raidho", "kaunan", "gebo"];
+  function rune(i, cls) {
+    var p = RUNE[i % RUNE.length];
+    return '<svg class="um-rune' + (cls ? " " + cls : "") + '" viewBox="0 0 44 64" role="img" aria-label="' + RUNEN[i % RUNE.length] + '"><path class="um-rune-o" d="' + p + '"/><path class="um-rune-i" d="' + p + '"/></svg>';
+  }
   function icon(k, cls) { return '<svg class="um-i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || "") + "</svg>"; }
   /* l'emblema del forum: un medaglione con due spade incrociate, l'acciaio e l'argento, e un rametto di lillà */
   function emblem(cls) {
@@ -582,7 +609,7 @@
       '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Schede approvate">' + icon("scroll") + "</a>" +
       '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi la scheda">' + icon("quill") + "</a>" +
       '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="Prestavolti: prenota un volto">' + icon("mask") + "</a><span class=\"um-lr-sep\"></span>" +
-      '<a class="um-lr-i' + here("bacheca") + '" href="' + fHref("bacheca") + '" title="Bacheca: bandi ed eventi">' + icon("bell") + "</a>" +
+      '<a class="um-lr-i' + here("bacheca") + '" href="' + fHref("bacheca") + '" title="Bacheca: bandi, eventi e presentazioni">' + icon("board") + "</a>" +
       '<a class="um-lr-i' + here("sentiero") + '" href="' + fHref("sentiero") + '" title="Il Sentiero: strade e contratti">' + icon("swords") + "</a>" +
       '<a class="um-lr-i' + here("chiacchiere") + '" href="' + fHref("chiacchiere") + '" title="Chiacchiere, fuori dal gioco">' + icon("chat") + "</a>" +
       '<span class="um-lr-fill"></span><button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
@@ -597,7 +624,7 @@
     });
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
       if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
-      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
+      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "scroll" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
       if (!k) return;
       a.title = t.replace(/\d+/g, "").trim();
       a.classList.add("um-ffi");
@@ -634,24 +661,22 @@
     c.id = "um-carnet";
     c.setAttribute("role", "dialog");
     c.setAttribute("aria-label", "La Mappa");
+    function cnLi(s, sub) { return '<li' + (sub ? ' class="um-cn-sub"' : "") + '><a href="' + fHref(s.k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + icon(sub ? "arrow" : s.ic) + "<span>" + esc(s.n) + "</span></a></li>"; }
     var groups = CATS.map(function (g, i) {
-      return '<section class="um-cn-g"><h3><span>' + ROMAN[i + 1] + "</span>" + esc(g.n) + "<small>" + esc(g.sub) + "</small></h3><ul>" +
-        g.ids.map(function (k) {
-          var s = SEC[k];
-          return '<li><a href="' + fHref(k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + icon(s.ic) + "<span>" + esc(s.n) + "</span></a></li>";
-        }).join("") + "</ul></section>";
+      return '<section class="um-cn-g"><h3>' + rune(i, "um-rune-m") + "<span><b>" + esc(g.n) + "</b><small>" + esc(g.sub) + "</small></span></h3><ul>" +
+        g.ids.map(function (k) { return cnLi(SEC[k], false) + (SUBS[k] || []).map(function (x) { return cnLi(SEC[x], true); }).join(""); }).join("") + "</ul></section>";
     }).join("");
     c.innerHTML = '<div class="um-cn-card"><button type="button" class="um-x" data-um-close title="Chiudi">' + icon("x") + "</button>" +
-      '<header class="um-cn-h">' + emblem() + '<p class="um-k">ogni strada porta da qualche parte</p><h2>La Mappa</h2></header>' +
+      '<div class="um-cn-top"><header class="um-cn-h">' + emblem() + '<div><p class="um-k">ogni strada porta da qualche parte</p><h2>La Mappa</h2></div></header>' +
       '<form class="um-cn-s" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">' + icon("search") +
-      '<input type="search" name="q" placeholder="Cerca un luogo, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: cerca nei messaggi</kbd></form>' +
+      '<input type="search" name="q" placeholder="Cerca un luogo, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: nei messaggi</kbd></form></div>' +
       '<div class="um-cn-r" hidden></div>' +
       '<div class="um-cn-l">' + groups + "</div>" +
       '<footer class="um-cn-f"><a href="/">' + icon("home") + "La prima pagina</a>" +
       '<a href="' + fHref("tomo") + '" data-um-book="">' + icon("book") + "Il Tomo</a>" +
       '<a href="/?act=Members">' + icon("users") + "Gli iscritti</a>" +
-      '<a href="/?act=Online">' + icon("eye") + "Chi c'è</a>" +
-      (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("feather") + "Messaggi</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
+      '<a href="/?act=Online">' + icon("eye") + "Chi è in strada</a>" +
+      (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("mail") + "La corrispondenza</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
       '<button type="button" class="um-theme"></button></footer></div>';
     d.body.appendChild(c);
     /* la ricerca nella Mappa: luoghi, personaggi e capitoli, mentre scrivi */
@@ -924,7 +949,7 @@
   function hhmm(d) { return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
 
   function chapter(n, t, sub, stats) {
-    return '<header class="um-ch"><span class="um-ch-n" aria-hidden="true">' + n + '</span><div class="um-ch-t"><h2>' + esc(t) + "</h2>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
+    return '<header class="um-ch"><span class="um-ch-n">' + (typeof n === "number" ? rune(n - 1) : n) + '</span><div class="um-ch-t"><h2>' + esc(t) + "</h2>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
       (stats ? '<span class="um-ch-s">' + stats + "</span>" : "") + '<i class="um-ch-d"><b></b><b></b><b></b></i></header>';
   }
   function statLine(ids, F) {
@@ -967,101 +992,107 @@
       '<a class="um-btn" href="' + fHref("attesa") + '">Scrivi la scheda</a></div></div>' +
       '<a class="um-scorri" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
 
-    /* la striscia */
+    /* la striscia a tutta larghezza, una riga sola (come in Oltre la Foschia, a Solaria e nelle Cronache) */
     var news = C.news.slice(0, 2), voci = C.voci.slice(), seed = seeded(String(now.toDateString()));
     for (var i = voci.length - 1; i > 0; i--) { var j = Math.floor(seed() * (i + 1)); var tmp = voci[i]; voci[i] = voci[j]; voci[j] = tmp; }
     var online = ST.online.length;
-    var strip = '<section class="um-strip">' +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> La stagione</p><b class="um-big">' + esc(st.n) + '</b><p class="um-it">' + esc(st.t) + "</p></div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> La prossima festa</p><b class="um-mid">' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : esc(festa.n)) + '</b><span class="um-tag">' + giorni(dd) + "</span></div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> L\'ora</p><b class="um-big" data-um-now>' + hhmm(now) + '</b><p class="um-it">' + esc(ora.n.charAt(0).toUpperCase() + ora.n.slice(1)) + ". " + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "°, " + moon.n.toLowerCase() + ".</p></div>" +
-      '<div class="um-sc-c um-sc-n"><p class="um-k"><b>■</b> Nel Continente ora</p>' +
-      '<div class="um-sc-g"><span><b>' + online + "</b>" + (online === 1 ? "viandante" : "viandanti") + "</span><span><b>" + esc(numOf(ST, /utent|iscritt/i)) + "</b>iscritti</span><span><b>" + esc(numOf(ST, /discuss/i)) + "</b>discussioni</span><span><b>" + esc(numOf(ST, /messag/i)) + "</b>messaggi</span></div>" +
-      (online ? '<p class="um-sc-o">' + ST.online.slice(0, 6).map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : "") + "</div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> Si dice</p>' + (voci.length ? '<blockquote class="um-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno parla.</p>') + "</div>" +
-      "</section>";
-
-    /* la bacheca e le ultime giocate */
     var latest = Object.keys(F).map(function (k) { return F[k]; }).filter(function (o) { return o.last; }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); });
-    var game = latest.filter(function (o) { return isGame(o.id); }).slice(0, 4), off = latest.filter(function (o) { return !isGame(o.id); }).slice(0, 4);
+    var game = latest.filter(function (o) { return isGame(o.id); }).slice(0, 4);
     function lrow(o, i) { var s = secOf(o.id); return '<li><em>' + ("0" + (i + 1)).slice(-2) + '</em><span><a href="' + esc(o.last.href) + '">' + esc(o.last.t) + "</a><small>" + esc(o.last.who || "") + " · " + esc(s ? s.n : o.n) + " · " + esc(short(o.last.when)) + "</small></span></li>"; }
-    var news2 = '<section class="um-news2"><div><p class="um-k"><b>■</b> Dalla bacheca</p>' +
-      (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date) + "</time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></div></article>"; }).join("") : '<p class="um-it">Nessun bando, per ora.</p>') + "</div>" +
-      '<div><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? "<ol>" + game.map(lrow).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora.</p>') + "</div>" +
-      '<div><p class="um-k"><b>■</b> Fuori dal gioco</p>' + (off.length ? "<ol>" + off.map(lrow).join("") + "</ol>" : '<p class="um-it">Silenzio, per ora.</p>') + "</div></section>";
+    /* il medaglione: vibra di più quanti più luoghi si sono mossi in settimana */
+    var week = latest.filter(function (o) { return isGame(o.id) && now - parseWhen(o.last.when) < 7 * 864e5; }).length;
+    var lvl = week === 0 ? 0 : week < 3 ? 1 : week < 6 ? 2 : 3;
+    var MED = [["Fermo", "Il medaglione tace: il Continente, per ora, dorme."], ["Un fremito", "Qualcosa si muove, lontano. Meglio tenere la spada a portata."], ["Vibra", "C'è magia nell'aria: le strade sono vive."], ["Impazzito", "Il medaglione non si ferma più: il Continente brulica di storie."]];
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    var dash = '<section class="um-dash" aria-label="Il Continente adesso"><div class="um-dash-in">' +
+      '<div class="um-d-med um-med-' + lvl + '"><p class="um-k"><b>■</b> Il medaglione</p><div class="um-d-row"><span class="um-d-medal">' + emblem("um-d-emb") + '</span><span class="um-d-v"><b class="um-d-n">' + week + '</b><small>' + (week === 1 ? "luogo vivo" : "luoghi vivi") + " questa settimana</small></span></div>" +
+        '<p class="um-d-st"><b>' + MED[lvl][0] + "</b>" + MED[lvl][1] + "</p></div>" +
+      '<div><p class="um-k"><b>■</b> Il Continente</p><b class="um-d-big">' + esc(st.n) + '</b><p class="um-d-y"><em>' + anno + "</em> " + MESI[now.getMonth()] + '</p><p class="um-d-t">' + esc(st.t) + "</p>" +
+        '<p class="um-d-tag"><span>Prossima festa:</span> ' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : "<b>" + esc(festa.n) + "</b>") + " · " + giorni(dd) + "</p>" +
+        '<p class="um-d-wx">' + icon(sky.ic) + '<span><b data-um-now>' + hhmm(now) + "</b> · " + esc(ora.n) + ". " + esc(sky.n) + ", " + sky.t + "°, " + esc(moon.n.toLowerCase()) + ".</span></p></div>" +
+      '<div><p class="um-k"><b>■</b> Dalla bacheca</p>' +
+        (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date) + "</time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></div></article>"; }).join("") : '<p class="um-it">Nessun bando, per ora.</p>') +
+        '<p class="um-d-chips"><a href="' + fHref("bacheca") + '">Presentati in bacheca</a><a href="' + fHref("tomo") + '" data-um-book="">Il Tomo</a></p></div>' +
+      '<div><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? '<ol class="um-d-list">' + game.map(lrow).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora. La prima la scrivi tu.</p>') + "</div>" +
+      '<div><p class="um-k"><b>■</b> Nel Continente adesso</p><p class="um-d-cnt"><b data-um-pg>…</b><span>personaggi<br>in cammino</span></p><p class="um-d-cnt"><b data-um-terre>…</b><span>terre abitate<br>su ' + PATRIE.length + "</span></p>" +
+        '<p class="um-d-on"><span><i class="um-live"></i>Online</span>' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join("") : "<em>nessuno in strada</em>") + "</p></div>" +
+      '<div><p class="um-k"><b>■</b> Si dice in locanda</p>' + (voci.length ? '<blockquote class="um-d-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno parla.</p>') + "</div>" +
+      "</div></section>";
 
     var vis = CATS.map(function (c) { return c.ids.filter(has); });
-    var n = 0, ROM = ["I", "II", "III", "IV", "V", "VI", "VII"], out = "", ix = 0;
+    var n = 0, out = "", ix = 0;
     function card(k, i) {
       var s = SEC[k], o = F[s.id];
       return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '" style="--img:url(\'' + s.img + '\')"><em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " discussioni · " + o.replies + " risposte</em></a>" +
         '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(s.s || o.desc) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
     }
-    /* un luogo di gioco: immagine, tempo, pericolo, mostri e l'ultima giocata */
+    /* un luogo di gioco: immagine, tempo, pericolo, mostri, i luoghi dentro e l'ultima giocata */
     function tile(k, i, cls) {
       var s = SEC[k], o = F[s.id], r = s.regno, fx = fxOf(r, now);
+      var subs = (SUBS[k] || []).filter(function (x) { return SEC[x] && SEC[x].id; });
       return '<article class="um-tl um-tl-r ' + (cls || "") + (o.fresh ? " um-fresh" : "") + '" data-fx="' + fx + '" style="--img:url(\'' + s.img + '\')' + (s.col ? ";--c:" + s.col : "") + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
         '<em class="um-no">' + ("0" + i).slice(-2) + "</em>" + (r ? pericolo(r.lv, true) : '<em class="um-ct">' + o.topics + " giocate</em>") +
         '<span class="um-tl-t"><small class="um-k">' + esc(r ? r.b : "") + (fx ? " · " + esc(FXN[fx]) : "") + " · " + o.topics + " " + (o.topics === 1 ? "giocata" : "giocate") + "</small><b>" + esc(s.n) + "</b>" +
-        "<i>" + esc(s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "Si aggirano: " + esc(r.mo.join(", ")) + "</span>" : "") + "</span></a>" +
+        "<i>" + esc(s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("claws") + "<span>Si aggirano: " + esc(r.mo.join(", ")) + "</span></span>" : "") +
+        (subs.length ? '<span class="um-tl-subs">' + subs.map(function (x) { return '<span data-um-href="' + fHref(x) + '">' + icon("arrow") + esc(SEC[x].n) + "</span>"; }).join("") + "</span>" : "") + "</span></a>" +
         '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
     }
-    /* capitolo I: la Locanda */
+    /* capitolo I: la Locanda (Bacheca, il Tomo, Alleanze) */
     if (vis[0].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(n, CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
         '<div class="um-cards um-cards-' + Math.min(4, vis[0].length) + '">' + vis[0].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
     }
-    /* capitolo II: lo Schedario */
+    /* capitolo II: lo Schedario, tutto in una schermata */
     if (vis[1].length) {
       var lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
+      out += '<section class="um-cap um-cap-fit" id="um-s' + (++n) + '">' + chapter(n, CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
         '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '" style="--img:url(\'' + CITY.schedario + '\')"><span class="um-stamp">Archivio<br>di Oxenfurt</span><b>Lo Schedario</b><small>Schede, volti e legami</small></a>' +
         "<p>Ogni nome che entra nel Continente passa da qui: lo staff lo legge, lo approva e lo mette in archivio.</p>" +
         '<ol class="um-sch-list">' + vis[1].map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
-        '<p class="um-k um-sch-how"><b>■</b> Come si entra in gioco</p><ol class="um-steps"><li><b>I</b><span>Leggi il Tomo<small>il mondo nel ' + anno + ', le regole, il sistema</small></span></li><li><b>II</b><span>Prenota un volto<small>nei Prestavolti</small></span></li><li><b>III</b><span>Scrivi la scheda<small>lo staff la legge e la approva</small></span></li></ol></div>' +
-        '<div class="um-sch-r"><p class="um-k"><b>■</b> Il registro</p><h3>Chi cammina nel Continente</h3><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
-        "<b>" + (lo ? lo.topics : 0) + "</b> personaggi approvati / <b>…</b> terre / <b>" + WAIT + "</b> in revisione</p>" +
-        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("") + "</div>" +
-        '<div class="um-cg">' + PATRIE.slice(0, 12).map(function (p) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '"><b>' + esc(p.n.charAt(0)) + "</b>" + icon("pin") + "<span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
-        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le schede ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + "</a></p></div></div></section>";
+        '<ol class="um-steps"><li>' + rune(0, "um-rune-s") + '<span>Leggi il Tomo<small>il mondo nel ' + anno + "</small></span></li><li>" + rune(1, "um-rune-s") + "<span>Prenota un volto<small>nei Prestavolti</small></span></li><li>" + rune(2, "um-rune-s") + "<span>Scrivi la scheda<small>lo staff la approva</small></span></li></ol></div>" +
+        '<div class="um-sch-r"><div class="um-sch-hd"><div><p class="um-k"><b>■</b> Il registro</p><h3>Chi cammina nel Continente</h3></div><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
+        "<b>" + (lo ? lo.topics : 0) + "</b> personaggi approvati / <b>…</b> terre / <b>" + WAIT + "</b> in revisione</p></div>" +
+        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3, 4].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("") + "</div>" +
+        '<div class="um-sch-h"><p class="um-k"><b>■</b> Le terre d\'origine</p><span>' + PATRIE.length + ' terre</span></div><div class="um-cg">' + PATRIE.map(function (p) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '" title="' + esc(p.n) + '"><b>' + esc(p.n.charAt(0)) + "</b><span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
+        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le schede ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + '</a><a href="' + fHref("legami") + '">Cerca un legame ' + icon("right") + "</a></p></div></div></section>";
     }
-    /* capitoli III, IV e V: i luoghi di gioco a mosaico. Nel Nord il riquadro grande va dove si è giocato per ultimo */
+    /* capitoli III e IV: i luoghi di gioco a mosaico, ciascuno in una schermata. Il riquadro grande va dove si è giocato per ultimo */
     function lastT(k) { var o = F[SEC[k].id]; return o && o.last ? +parseWhen(o.last.when) : 0; }
-    [2, 3, 4].forEach(function (c) {
+    [2, 3].forEach(function (c) {
       if (!vis[c].length) return;
       var ids = vis[c].slice(), big = "";
-      if (ids.length === 7) {
+      if (ids.length === 9) {
         big = ids.slice().sort(function (a, b) { return lastT(b) - lastT(a); })[0];
         if (!lastT(big)) big = ids[0];
         ids = [big].concat(ids.filter(function (k) { return k !== big; }));
       }
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[c].n, CATS[c].sub, statLine(vis[c], F)) +
-        '<div class="um-mos um-mos-' + Math.min(7, ids.length) + '">' + ids.map(function (k) { return tile(k, ++ix, k === big ? "um-tl-big" : ""); }).join("") + "</div></section>";
+      out += '<section class="um-cap um-cap-fit" id="um-s' + (++n) + '">' + chapter(n, CATS[c].n, CATS[c].sub, statLine(vis[c], F)) +
+        '<div class="um-mos um-mos-' + ids.length + '">' + ids.map(function (k) { return tile(k, ++ix, k === big ? "um-tl-big" : ""); }).join("") + "</div></section>";
     });
-    /* capitolo VI: fuori dal gioco */
-    if (vis[5].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[5].n, CATS[5].sub, statLine(vis[5], F)) +
-        '<div class="um-cards um-cards-' + Math.min(4, vis[5].length) + '">' + vis[5].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
+    /* capitolo V: fuori dal gioco */
+    if (vis[4].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(n, CATS[4].n, CATS[4].sub, statLine(vis[4], F)) +
+        '<div class="um-cards um-cards-' + Math.min(4, vis[4].length) + '">' + vis[4].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
     }
-    if (!vis[2].length && !vis[3].length && !vis[4].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>Il Continente si sta preparando. Le strade si apriranno presto.</p></section>';
+    if (!vis[2].length && !vis[3].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>Il Continente si sta preparando. Le strade si apriranno presto.</p></section>';
 
-    /* le tre tavole */
-    var lvAll = REGNI.map(function (r) { return r.lv; }), lvMax = Math.max.apply(null, lvAll), alert = Math.min(3, Math.round(lvAll.reduce(function (a, b) { return a + b; }, 0) / lvAll.length) + (moon.piena ? 1 : 0) - 1);
+    /* le tre tavole in fondo, allineate alle colonne qui sopra */
+    var lvAll = REGNI.map(function (r) { return r.lv; }), alert = Math.min(3, Math.round(lvAll.reduce(function (a, b) { return a + b; }, 0) / lvAll.length) + (moon.piena ? 1 : 0) - 1);
     var voce = voci[1] || voci[0];
     var foot3 = '<section class="um-f3" aria-label="Il Continente in breve">' +
       '<div class="um-f3a"><span class="um-f3-map">' + MAPPA + "</span><div>" +
-      '<p class="um-f3-st"><b data-um-pg>…</b> personaggi nel Continente · ' + esc(moon.n.toLowerCase()) + "</p>" +
+      '<p class="um-f3-st"><b data-um-pg>…</b> personaggi nel Continente</p>' +
       '<p class="um-f3-on">' + (online ? ST.online.slice(0, 4).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(" · ") : "Nessuno in strada, per ora.") + "</p>" +
-      '<div class="um-f3-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "°</b><span>" + esc(sky.n) + "</span></div><small>" + esc(st.n) + "<i>" + esc(ora.n.split(",")[0]) + "</i></small></div>" +
+      '<div class="um-f3-wx">' + icon(sky.ic) + "<div><b>" + sky.t + "°</b><span>" + esc(sky.n) + "</span></div><small>" + esc(st.n) + "<i>" + esc(moon.n.toLowerCase()) + "</i></small></div>" +
       '<p class="um-f3-road um-road-' + alert + '"><i></i><span>' + STRADE[Math.max(0, alert)] + "</span></p></div></div>" +
       '<div class="um-f3b"><span class="um-f3-sprig">' + LILLA + '</span><div class="um-f3-say">' + (voce ? "<q>" + voce.html + "</q>" + (voce.da ? "<cite>— " + esc(voce.da) + "</cite>" : "") : "<q>Lillà e uva spina. Ci sono profumi che non si dimenticano.</q><cite>— detto di locanda</cite>") + "</div></div>" +
       '<a class="um-f3c" href="' + fHref("attesa") + '">' + emblem("um-f3-emb") + '<span class="um-f3-dest"><b>Scegli il tuo destino.</b><b>Scrivi la tua leggenda.</b><span class="um-f3-sword">' + SPADA + "</span></span></a></section>";
 
-    home.innerHTML = hero + '<div class="um-col">' + strip + news2 + out + foot3 + "</div>";
+    home.innerHTML = hero + dash + '<div class="um-col">' + out + foot3 + "</div>";
     var cont = $(".container");
     cont.insertBefore(home, cont.firstChild);
     var tag = $(".container > div.tag");
-    if (tag) { var slot = el("section", "um-cap um-tagslot", chapter("✦", "Il fuoco", "la chiacchiera accanto al camino", "")); slot.appendChild(tag); $(".um-col", home).appendChild(slot); }
+    if (tag) { var slot = el("section", "um-cap um-tagslot", chapter(6, "Il fuoco", "la chiacchiera accanto al camino", "")); slot.appendChild(tag); $(".um-col", home).appendChild(slot); }
 
     /* gli effetti: i sensi da witcher sull'ingresso, il tempo sui luoghi */
     try { sensi($(".um-hero", home)); } catch (e) {}
@@ -1074,7 +1105,8 @@
       var t = d.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
       e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
     });
-    dots(home);
+    railDots(home);
+    home.addEventListener("click", function (e) { var sb = e.target.closest("[data-um-href]"); if (!sb) return; e.preventDefault(); e.stopPropagation(); location.href = sb.getAttribute("data-um-href"); });
     /* quante schede aspettano: la sottosezione si legge a parte */
     if (S.attesa && $("[data-um-reg]", home)) getDoc("/?f=" + S.attesa).then(function (doc) {
       var w = topicRows(doc).length, stt = $("[data-um-reg]", home), li = $('.um-sch-list a[href$="f=' + S.attesa + '"] span', home);
@@ -1084,14 +1116,15 @@
     /* il registro: volti e terre, dalle schede approvate */
     registry().then(function (reg) {
       var la = $('.um-sch-list a[href$="f=' + S.libro + '"] span', home); if (la && reg.list.length) la.textContent = reg.list.length;
-      var pg = $("[data-um-pg]", home); if (pg) pg.textContent = reg.list.length;
+      $$("[data-um-pg]", home).forEach(function (pg) { pg.textContent = reg.list.length; });
       if (!$("[data-um-wall]", home)) return null;
       var cnt = {};
       reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), p = PATRIE.filter(function (k) { return k.re.test(t); })[0]; if (p) cnt[p.k] = (cnt[p.k] || 0) + 1; });
-      var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home);
+      var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home), tr = $("[data-um-terre]", home);
+      if (tr) tr.textContent = abit;
       if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "personaggio approvato" : "personaggi approvati") + " / <b>" + abit + "</b> " + (abit === 1 ? "terra" : "terre") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
       $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
-      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
+      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 5);
       var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");
       return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
         var wall = $("[data-um-wall]", home), html = cs.map(function (c) {
@@ -1099,13 +1132,13 @@
           return '<a class="um-face" href="/?t=' + c.tid + '" style="--c:' + charCol(c) + '"><i>' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "<em>" + esc(patriaOf(c) ? patriaOf(c).n.charAt(0) : "✦") + "</em></i><b>" + esc(c.nome) + "</b><small>" + esc(c.titolo || profName(c)) + "</small></a>";
         }).join("");
         var k = cs.filter(Boolean).length;
-        wall.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("");
+        wall.innerHTML = html + [0, 1, 2, 3, 4].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }).join("");
       });
     }).catch(function () {});
   }
 
   /* i puntini a destra: un salto per ogni capitolo */
-  function dots(home) {
+  function railDots(home) {
     var parts = $$("section[id^=um-s]", home);
     if (parts.length < 2) return;
     var r = el("nav", "", parts.map(function (p) { var h = $("h2, h1", p); return '<a href="#' + p.id + '" title="' + esc(h ? h.textContent.replace(/\s+/g, " ").trim() : "") + '"></a>'; }).join(""));
@@ -1131,7 +1164,9 @@
     var s = secOf(id), r = s ? s.regno : null, cat = s ? CATOF[s.k] : null;
     var img = s ? s.img : CONTINENTE.img, col = s && s.col ? s.col : "";
     title = title || (s ? s.n : "");
-    var crumbs = '<p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
+    var par = s && PARENT[s.k] ? SEC[PARENT[s.k]] : null;
+    var crumbs = '<p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + (par ? '<i>◆</i><a href="' + fHref(par.k) + '">' + esc(par.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
+    var subs = s ? (SUBS[s.k] || []).filter(function (x) { return SEC[x] && SEC[x].id; }) : [];
     var info = "", now = new Date(), fx = r ? fxOf(r, now) : "";
     if (r && !small) {
       info = '<section class="um-info" style="--c:' + col + '"><header><b>■ ' + esc(r.n) + '</b><span class="um-k">' + esc(cat ? cat.n : "") + "</span>" + pericolo(r.lv) + "</header>" +
@@ -1143,9 +1178,10 @@
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (r ? " um-pros-regno" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + (fx ? ' data-fx="' + fx + '"' : "") + ">" +
       '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
-      '<div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
+      '<div class="um-pros-in"><div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
       ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") +
-      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + " ◆ pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p>" : "") + "</div></section>" + info;
+      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + " ◆ pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p>" : "") +
+      (subs.length ? '<p class="um-pros-sub"><span>Qui dentro</span>' + subs.map(function (x) { return '<a href="' + fHref(x) + '">' + icon("arrow") + esc(SEC[x].n) + "</a>"; }).join("") + "</p>" : "") + "</div></div></section>" + info;
   }
   function forumPage() {
     var fo = $(".forum");
@@ -1158,6 +1194,8 @@
     var t = $(".mback_center h1, .mtitle h1, .mback .mtitle", fo) || $("h1");
     var title = s ? s.n : t ? t.textContent.trim() : d.title;
     var wrap = el("div", "", proscenio(f, title, "", false)), hero = wrap.firstChild, ref = nav ? nav.nextSibling : cont.firstChild;
+    /* la testata va a tutta larghezza, fuori dalla colonna (come nelle Cronache) */
+    cont.parentNode.insertBefore(hero, cont);
     while (wrap.firstChild) cont.insertBefore(wrap.firstChild, ref);
     if (nav) nav.classList.add("um-nav-ff");
     var fx = hero.getAttribute("data-fx");
@@ -1169,7 +1207,7 @@
     });
     if (f === S.tomo) {
       var bk = el("div", "um-book-inline", "");
-      cont.insertBefore(bk, hero.nextSibling);
+      cont.insertBefore(bk, cont.firstChild);
       renderBook(bk, location.hash.replace(/^#c-/, ""));
       H.classList.add("um-p-book");
     }
@@ -1640,6 +1678,25 @@
       tc.parentNode.insertBefore(el("div", "um-pf", '<span class="um-pf-n">N° <b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc.nextSibling);
     }
   }
+  /* il capolettera miniato: la prima lettera del racconto (dopo eventuali caporali o virgolette) */
+  function illuminate(td) {
+    if (!td || $(".um-ini", td)) return;
+    var w = d.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), n, own = td.closest("table");
+    while ((n = w.nextNode())) {
+      var par = n.parentNode;
+      if (!par || par.closest("table") !== own || par.closest(".um-roll,.um-chip,.um-oro,.um-w,code,pre,.quote,.code,blockquote,small,sub,sup")) continue;
+      var v = n.nodeValue, m = v.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/);
+      if (!m) { if (/[^\s«»“”"'‘’(—–\-.…]/.test(v)) return; continue; }
+      if (/[^\s«“"'‘(—–\-…]/.test(v.slice(0, m.index))) return;
+      var mid = n.splitText(m.index);
+      mid.splitText(1);
+      var sp = d.createElement("span");
+      sp.className = "um-ini";
+      sp.textContent = mid.nodeValue;
+      mid.parentNode.replaceChild(sp, mid);
+      return;
+    }
+  }
   /* le battute tra «caporali» o “virgolette” in chiaro, come nei romanzi */
   function voices(td) {
     if (!td) return;
@@ -1697,12 +1754,14 @@
     var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
-    var s = secOf(sec), r = s ? s.regno : null, fx = r ? fxOf(r, new Date()) : "";
+    var s = secOf(sec), r = s ? s.regno : null, fx = r ? fxOf(r, new Date()) : "", par = s && PARENT[s.k] ? SEC[PARENT[s.k]] : null;
     var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CONTINENTE.img) + '\')"></div>' +
-      '<div class="um-th-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
-      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + (r ? pericolo(r.lv, true) : "") + "</div>");
+      '<div class="um-th-in"><div class="um-th-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (par ? '<i>◆</i><a href="' + fHref(par.k) + '">' + esc(par.n) + "</a>" : "") + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
+      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + (r ? pericolo(r.lv, true) : "") + "</div></div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
-    t.insertBefore(hd, t.firstChild);
+    /* a tutta larghezza, fuori dalla colonna */
+    var cont = $(".container");
+    if (cont && cont.parentNode) cont.parentNode.insertBefore(hd, cont); else t.insertBefore(hd, t.firstChild);
     if (fx) fxOn(hd, fx, 0.5);
   }
   function addCopy(root) {
@@ -1760,7 +1819,7 @@
         return Promise.all(everyone.map(function (p) { return charOf(p, reg).then(function (c) { p.c = c; }); })).then(function () {
           older.forEach(function (p) { runPost(p, g, false); });
           var place = SEC0 ? SEC0.n : "";
-          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place); });
+          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); illuminate(p.td); gameCard(p, st + i + 1, place); });
           everyone.forEach(function (p) { if (p.p) INFO.per[p.p.key] = (INFO.per[p.p.key] || 0) + 1; });
           INFO.count = everyone.length;
           INFO.first = everyone.length && st === 0 ? short(everyone[0].when) : older.length ? short(older[0].when) : "";
@@ -1913,25 +1972,299 @@
     H.classList.add("um-book-on");
   }
   function closeBook() { H.classList.remove("um-book-on"); }
+  /* ======================================================================
+     LE ALTRE PAGINE: la testata a tutta larghezza per le pagine di ForumFree (profilo, iscritti, chi c'è,
+     messaggi, ricerca, scrivi), il profilo come nelle Cronache, gli iscritti come schede,
+     i menu della barra in alto che si aprono in un pannello, i forum alleati e i titoli di coda
+     ====================================================================== */
+  var PAGE = {
+    profile: ["Il profilo", "chi viaggia nel Continente"],
+    members: ["Gli iscritti", "chi ha messo piede nel Continente"],
+    online: ["Chi è in strada", "gli utenti collegati adesso"],
+    msg: ["La corrispondenza", "lettere, sigilli e messaggi privati"],
+    search: ["La ricerca", "nei messaggi, nelle discussioni, nei nomi"],
+    post: ["Scrivi", "una discussione nuova o una risposta"],
+    usercp: ["Il mio account", "impostazioni, avatar, firma"],
+    notifications: ["Le notifiche", "quello che è successo mentre eri via"],
+    stats: ["Le statistiche", "i numeri del Continente"],
+    help: ["La guida", "come funziona ForumFree"]
+  };
+  function pageBand() {
+    if ($(".um-pros, .um-th") || H.classList.contains("um-p-home")) return;
+    var act = (param("act") || "").toLowerCase(), k = act === "userCP".toLowerCase() ? "usercp" : act === "notifications" || act === "notifiche" ? "notifications" : act;
+    var cont = $(".container");
+    if (!cont || !act) return;
+    var info = PAGE[k], mt = $(".container .mtitle");
+    var title = info ? info[0] : mt ? mt.textContent.trim() : d.title.split(" - ")[0];
+    var sub = info ? info[1] : "";
+    var f = param("f"), s = f ? secOf(f) : null;
+    if (k === "post" && s) { title = /CODE=0?2/i.test(location.search) ? "Rispondi" : "Scrivi"; sub = s.n; }
+    if (k === "profile") { var nk = $(".profile .nick"); if (nk) title = nk.textContent.trim(); sub = "il profilo"; }
+    var img = s ? s.img : CONTINENTE.img;
+    var band = el("section", "um-pros um-pros-s um-pros-page", '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
+      '<div class="um-pros-in"><div class="um-pros-t"><p class="um-crumbs"><a href="/">Lilac &amp; Gooseberries</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(info ? info[0] : title) + "</b></p>" +
+      "<h1>" + esc(title) + "</h1>" + (sub ? '<p class="um-pros-p">' + esc(sub) + "</p>" : "") + "</div></div>");
+    if (s && s.col) band.style.setProperty("--c", s.col);
+    cont.parentNode.insertBefore(band, cont);
+    var nav = $(".container > ul.nav");
+    if (nav) nav.classList.add("um-nav-ff");
+    H.classList.add("um-p-page", "um-p-" + (k || "x"));
+  }
+
+  /* ---------- il profilo, come nelle Cronache: testata, ritratto, personaggio, schede a linguette ---------- */
+  function profilePage() {
+    if (d.body.id !== "profile") return;
+    var pr = $(".profile");
+    if (!pr || $(".um-prof")) return;
+    var mid = param("MID") || "";
+    var nick = (($(".nick", pr) || {}).textContent || "").trim();
+    var stEl = $(".u_status dd", pr), st = stEl ? stEl.textContent.replace(/[*]/g, "").trim() : "";
+    var on = /online|✔/i.test(st + " " + (stEl ? stEl.innerHTML : "")) && !/offline/i.test(st);
+    var grp = (($(".profile-group dd", pr) || {}).textContent || "").trim();
+    if (/^(utente|member)/i.test(grp)) grp = "Viandante";
+    var av = $(".left .avatar img", pr), mpA = $(".profile-mp dd a", pr), postsA = $("a.member_posts", pr);
+    var u = me(), editA = u && String(u.id) === String(mid) ? $('a[href*="act=UserCP"][href*="CODE=01"], a[href*="CODE=01"]') : null;
+    var SKIP = /profile-(title|www|location|interests|credits)/;
+    var FI = { group: "shield", gender: "user", lang: "text", posts: "chat", joined: "calendar", lastaction: "clock", favs: "heart", lastforum: "eye", search: "scroll", mp: "mail", email: "mail", contacts: "users" };
+    function btn(a, ic, t) { return a ? '<a class="um-prof-btn" href="' + esc(a.getAttribute("href")) + '">' + icon(ic) + "<span>" + t + "</span></a>" : ""; }
+    function facts(list) {
+      var box = el("div", "um-prof-facts", "");
+      list.forEach(function (dl) {
+        if (!dl || !dl.className || SKIP.test(dl.className)) return;
+        var dt = $("dt", dl), dd = $("dd", dl), k = (dl.className.match(/profile-([a-z]+)/) || [])[1];
+        if (!dd) return;
+        var f = el("div", "um-prof-fact", icon(FI[k] || "seal") + "<span>" + esc(((dt || {}).textContent || "Discussioni").replace(/:\s*$/, "").trim()) + "</span><b></b>"), b = $("b", f);
+        while (dd.firstChild) b.appendChild(dd.firstChild);
+        if (k === "group" && /^(utente|member)$/i.test(b.textContent.trim())) b.textContent = "Viandante";
+        if (k === "posts") b.textContent = b.textContent.replace(/\s*[(][\s\S]*/, "");
+        if (!b.textContent.trim() && !$("img", b)) b.textContent = "-";
+        box.appendChild(f);
+      });
+      return box;
+    }
+    function dls(id) { var li = $("#" + id, pr); return li ? $$(":scope > dl", li) : []; }
+    var t1 = dls("tab1"), t2 = dls("tab2"), t3 = dls("tab3");
+    var main = t1.concat(t2.filter(function (x) { return /profile-(posts|joined|lastaction)/.test(x.className); }));
+    var rest = t2.filter(function (x) { return main.indexOf(x) < 0; });
+    var joined = (($(".profile-joined dd", pr) || {}).textContent || "").split(",")[0].trim();
+    var root = el("section", "um-prof",
+      '<header class="um-prof-hero"><span class="um-prof-wm" aria-hidden="true">' + rune(5) + '</span><div class="um-prof-who"><span class="um-prof-chip">Profilo</span><h2 class="um-prof-name">' + esc(nick) + "</h2>" +
+      '<p class="um-prof-sub"><span' + (on ? ' class="is-on"' : "") + "><i></i>" + (on ? "Online" : "Non in strada") + "</span>" + (grp ? "<span><b>" + esc(grp) + "</b></span>" : "") + (joined ? "<span>Iscritto dal " + esc(joined) + "</span>" : "") + "</p></div>" +
+      '<nav class="um-prof-acts">' + btn(mpA, "mail", "Messaggio") + btn(postsA, "chat", "Messaggi") + btn(editA, "edit", "Modifica") + "</nav></header>" +
+      '<div class="um-prof-body"><aside class="um-prof-side"><figure class="um-prof-pic">' + (av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "") + "</figure>" +
+      '<div class="um-prof-plate"><i>' + emblem() + "</i><b>" + esc(grp || "Viandante") + "</b><small>Gruppo</small></div></aside>" +
+      '<div class="um-prof-main"><div class="um-prof-char is-none"><span><small>Personaggio</small><b>Nessuna scheda approvata</b></span></div><nav class="um-prof-tabs">' +
+      ["Generale", "Statistiche", "Contatti", "Firma", "Tracker"].map(function (x, i) { return '<button type="button"' + (i ? "" : ' class="is-on"') + ">" + x + "</button>"; }).join("") + "</nav></div></div>");
+    var mainEl = $(".um-prof-main", root), panes = [];
+    function pane(kid) { var p = el("div", "um-prof-pane" + (panes.length ? "" : " is-on"), ""); if (kid) p.appendChild(kid); mainEl.appendChild(p); panes.push(p); return p; }
+    pane(facts(main));
+    pane(facts(rest));
+    pane(facts(t3));
+    var sig = $("#tab4", pr), q = el("div", "um-prof-sig", "");
+    if (sig) while (sig.firstChild) q.appendChild(sig.firstChild);
+    pane(q.textContent.trim() || $("img", q) ? q : el("p", "um-prof-empty", "Nessuna firma."));
+    var tw = pane(null), tb = $(".um-prof-tabs button:last-child", root);
+    function mvTr() { var tr = $("#tab102", pr); if (!tr) return false; tr.className = ""; tr.style.display = "block"; tw.appendChild(tr); tb.style.display = ""; return true; }
+    if (!mvTr()) {
+      tb.style.display = "none";
+      try { var mo = new MutationObserver(function () { if (mvTr()) mo.disconnect(); }); mo.observe(pr, { childList: true, subtree: true }); } catch (e) {}
+    }
+    $$(".um-prof-tabs button", root).forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        $$(".um-prof-tabs button", root).forEach(function (x, j) { x.classList.toggle("is-on", i === j); });
+        panes.forEach(function (p, j) { p.classList.toggle("is-on", i === j); });
+      });
+    });
+    pr.parentNode.insertBefore(root, pr);
+    pr.style.display = "none";
+    /* il personaggio: la prima scheda approvata di questo giocatore */
+    registry().then(function (reg) {
+      var mine = reg.byUser[mid] || reg.byNick[norm(nick)] || [];
+      if (!mine.length) {
+        if (editA) $(".um-prof-char", root).insertAdjacentHTML("beforeend", '<a class="um-prof-btn" href="' + fHref("attesa") + '">' + icon("quill") + "<span>Scrivi la scheda</span></a>");
+        return null;
+      }
+      return Promise.all(mine.slice(0, 4).map(function (x) { return sheet(x.tid); }));
+    }).then(function (cs) {
+      if (!cs) return;
+      cs = cs.filter(Boolean);
+      if (!cs.length) return;
+      var c = cs[0], p = patriaOf(c), col = charCol(c);
+      root.style.setProperty("--c", col);
+      $(".um-prof-plate", root).innerHTML = "<i>" + esc(p ? p.n.charAt(0) : "✦") + "</i><b>" + esc(p ? p.n : "Senza patria") + "</b><small>" + esc(profName(c) || grp) + "</small>";
+      var html = cs.map(function (x) {
+        var px = patriaOf(x);
+        return '<a class="um-prof-char" href="/?t=' + x.tid + '" style="--c:' + charCol(x) + '">' + (x.ritratto ? '<img src="' + esc(x.ritratto) + '" alt="">' : "") +
+          "<span><small>Personaggio</small><b>" + esc(x.nome) + "</b><em>" + esc([x.titolo || profName(x), px ? px.n : ""].filter(Boolean).join(" · ")) + "</em></span>" + icon("right") + "</a>";
+      }).join("");
+      var slot = $(".um-prof-char", root), wrap = el("div", "um-prof-chars", html);
+      slot.parentNode.replaceChild(wrap, slot);
+    }).catch(function () {});
+  }
+
+  /* ---------- gli iscritti come schede, con il personaggio ---------- */
+  function membersPage() {
+    if (d.body.id !== "members") return;
+    var ol = $(".members ol.big_list");
+    if (!ol || ol.classList.contains("um-mem")) return;
+    ol.classList.add("um-mem");
+    var rows = $$(":scope > li", ol);
+    registry().then(function (reg) {
+      rows.forEach(function (li) {
+        var m = li.className.match(/box_m(\d+)/), id = m ? m[1] : "", nk = $(".nick a", li);
+        var mine = (id && reg.byUser[id]) || (nk && reg.byNick[norm(nk.textContent)]) || [];
+        if (!mine.length || $(".um-mem-ch", li)) return;
+        sheet(mine[0].tid).then(function (c) {
+          if (!c) return;
+          var p = patriaOf(c), bb = $(".bb", li);
+          li.style.setProperty("--c", charCol(c));
+          (bb || li).insertAdjacentHTML("beforeend", '<a class="um-mem-ch" href="/?t=' + c.tid + '">' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="">' : "") + "<span><small>Gioca come</small><b>" + esc(c.nome) + "</b><em>" + esc(p ? p.n : profName(c)) + "</em></span></a>");
+        }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- la barra in alto: i menu si aprono con un clic, in un pannello ---------- */
+  var PK = { account: "Il mio account", msg: "La corrispondenza", disc: "Discussioni", admin: "Amministrazione", mod: "Moderazione" };
+  var PKI = { account: "user", msg: "mail", disc: "scroll", admin: "key", mod: "seal" };
+  var PW = [
+    [/esci|logout/, "out"], [/password/, "key"], [/avatar|album|logo|immagin|emotic/, "img"], [/upload/, "up"],
+    [/firma|modifica (profilo|titolo|nome)|modifica$/, "edit"], [/profilo|utente|convalida/, "user"],
+    [/impostaz|opzion|colori|skin|codice|script|grafica|tabs|men[uù]/, "gear"], [/email|newsletter|messagg|invia|rubrica|messenger/, "mail"],
+    [/notific/, "bell"], [/attive|popolari/, "flame"], [/cartell|archivi/, "folder"], [/chiudi|apri discus|blocca/, "lock"],
+    [/rilievo|annuncio|importante/, "pin"], [/spost|trasferisc|unisci|dividi/, "arrow"], [/elimin|cancell|ban\b/, "trash"],
+    [/gruppi|staff|utenti|membri|livelli/, "users"], [/cerca|search/, "search"], [/online/, "eye"], [/preferit|top /, "star"],
+    [/forumfree|crea il tuo|mobile|app|blog|forum/, "globe"], [/lette|approva/, "check"], [/discussion|post|iscrizion|sezion/, "scroll"],
+    [/pagine|wiki|guida|aiuto|categorie|regolam/, "book"], [/note|blocco/, "quill"]
+  ];
+  function pico(label) {
+    var f = norm(label);
+    for (var i = 0; i < PW.length; i++) if (PW[i][0].test(f)) return icon(PW[i][1]);
+    return icon("seal");
+  }
+  var POP = null, PLAST = null;
+  function closePop() {
+    if (!POP) return;
+    var p = POP;
+    p.classList.remove("is-open");
+    H.classList.remove("um-pop-on");
+    setTimeout(function () { if (p.parentNode && !p.classList.contains("is-open")) p.parentNode.removeChild(p); }, 220);
+    POP = null;
+    if (PLAST && PLAST.focus) PLAST.focus();
+  }
+  function kindOf(li) {
+    var a = $(":scope > a", li);
+    if (!a) return "";
+    if (li.classList.contains("um-li-me")) return "account";
+    var t = norm((a.getAttribute("title") || "") + " " + a.textContent);
+    if (/messenger/.test(t)) return "msg";
+    if (/amministraz/.test(t)) return "admin";
+    if (/moderaz/.test(t)) return "mod";
+    if (/discussioni/.test(t)) return "disc";
+    return "";
+  }
+  function openPop(li, kind, trigger) {
+    closePop();
+    var ul = $(":scope > ul", li), top = $(":scope > a", li);
+    if (!ul) return;
+    var groups = [{ h: "", items: [] }], links = [];
+    function add(a, label) {
+      links.push(a);
+      var href = a.getAttribute("href") || "#";
+      groups[groups.length - 1].items.push('<a class="um-pop-i" href="' + esc(/^javascript:/i.test(href) ? "#" : href) + '"' + (a.target ? ' target="' + esc(a.target) + '" rel="noopener"' : "") +
+        ' data-i="' + (links.length - 1) + '"><i>' + pico(label) + "</i><span>" + esc(label) + "</span></a>");
+    }
+    var th = top && (top.getAttribute("href") || "");
+    if (th && !/^(#|javascript:)/i.test(th) && (kind === "account" || kind === "msg")) add(top, kind === "account" ? "Il mio profilo" : "Apri la corrispondenza");
+    $$(":scope > li", ul).forEach(function (x) {
+      var sub = $(":scope > ul", x), a = $(":scope > a", x), label = (a ? a.textContent : x.textContent).trim().replace(/\s+/g, " ");
+      if (sub) {
+        groups.push({ h: label, items: [] });
+        $$("a", sub).forEach(function (s) { var tx = s.textContent.trim(); if (tx) add(s, tx); });
+        groups.push({ h: "", items: [] });
+        return;
+      }
+      if (a && label) { add(a, label); return; }
+      if (label) groups.push({ h: label, items: [] });
+      else if (groups[groups.length - 1].items.length) groups.push({ h: "", items: [] });
+    });
+    var u = me(), who = kind === "account" && u ? u.nick : PK[kind];
+    var pic = kind === "account" ? $(".um-me-pic img", top) || $(".avatar img", top) : null, plays = kind === "account" ? $(".um-me-t", top) : null;
+    var h = '<div class="um-pop-bg" data-x="1"></div><div class="um-pop-card" role="dialog" aria-modal="true" aria-labelledby="um-pop-t"><span class="um-pop-ghost" aria-hidden="true">' + emblem() + "</span>" +
+      '<header class="um-pop-h">' + (pic ? '<span class="um-pop-ava"><img src="' + esc(pic.getAttribute("src")) + '" alt=""></span>' : '<span class="um-pop-seal">' + icon(PKI[kind] || "seal") + "</span>") +
+      '<div class="um-pop-tt"><small>Il Continente · ' + esc(PK[kind] || "") + '</small><h2 id="um-pop-t">' + esc(who || "") + "</h2>" +
+      (plays && $("b", plays) && $("small", plays) && /gioca/i.test($("small", plays).textContent) ? "<p>Gioca come <b>" + esc($("b", plays).textContent) + "</b></p>" : "") +
+      '</div><button type="button" class="um-pop-x" data-x="1" aria-label="Chiudi">' + icon("x") + '</button></header><div class="um-pop-body">';
+    groups.forEach(function (g) { if (g.items.length) h += '<section class="um-pop-g">' + (g.h ? "<h3>" + esc(g.h) + "</h3>" : "") + '<div class="um-pop-grid">' + g.items.join("") + "</div></section>"; });
+    h += "</div></div>";
+    var p = el("div", "um-pop um-pop-" + kind, h);
+    d.body.appendChild(p);
+    POP = p;
+    PLAST = trigger;
+    H.classList.add("um-pop-on");
+    p.addEventListener("click", function (e) {
+      if (e.target.closest("[data-x]")) { e.preventDefault(); closePop(); return; }
+      var it = e.target.closest(".um-pop-i");
+      if (!it) return;
+      var orig = links[+it.getAttribute("data-i")];
+      if (!orig) return;
+      var hr = orig.getAttribute("href") || "", special = !hr || /^(#|javascript:)/i.test(hr) || orig.getAttribute("onclick");
+      if (special) { e.preventDefault(); closePop(); setTimeout(function () { orig.click(); }, 30); }
+    });
+    requestAnimationFrame(function () { p.classList.add("is-open"); var f = $(".um-pop-i", p); if (f) f.focus({ preventScroll: true }); });
+  }
+  function topMenus() {
+    $$(".menuwrap.um-mw li.menu").forEach(function (li) {
+      if (li.getAttribute("data-um-m")) return;
+      var kind = kindOf(li), top = $(":scope > a", li);
+      if (!kind || !top || !$(":scope > ul", li)) return;
+      li.setAttribute("data-um-m", kind);
+      li.classList.add("um-m");
+      top.setAttribute("aria-haspopup", "dialog");
+      if (!top.getAttribute("title")) top.setAttribute("title", PK[kind]);
+      top.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openPop(li, kind, top); }, true);
+    });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+  }
+
+  /* ---------- in fondo: i forum alleati e i titoli di coda (come in Oltre la Foschia e a Solaria) ---------- */
+  function partners() {
+    if ($("#um-partners") || d.body.classList.contains("guest") || !me()) return;
+    var cont = $(".container");
+    if (!cont) return;
+    var list = PARTNERS.filter(function (p) { return p && p.link; });
+    var cells = list.map(function (p) {
+      return '<a class="um-pt" href="' + esc(p.link) + '" target="_blank" rel="noopener" title="' + esc(p.nome || "") + '">' + (p.banner ? '<img src="' + esc(p.banner) + '" alt="' + esc(p.nome || "Forum alleato") + '" loading="lazy">' : "<span>" + esc(p.nome || p.link) + "</span>") + "</a>";
+    }).join("");
+    for (var i = list.length; i < 6; i++) cells += '<a class="um-pt um-pt-0" href="' + fHref("alleanze") + '"><span>Il tuo banner qui</span></a>';
+    var sec = el("section", "um-partners", '<div class="um-pt-h"><span class="um-k"><b>■</b> Alleanze</span><h3>Forum alleati</h3><a href="' + fHref("alleanze") + '">Chiedi l\'alleanza ' + icon("right") + '</a></div><div class="um-pt-g">' + cells + "</div>");
+    sec.id = "um-partners";
+    var home = $("#um-home .um-col");
+    (home || cont).appendChild(sec);
+  }
+  function credits() {
+    if ($("#um-cred")) return;
+    var c = el("section", "um-cred",
+      '<p class="um-cred-name" aria-hidden="true">Lilac &amp; Gooseberries</p>' +
+      '<div class="um-cred-row"><p>Skin e codice di <b>Skylark</b> per <span>Lilac &amp; Gooseberries</span></p>' +
+      "<p>Il Continente · " + ANNO + " · gdr play by forum<br>Sistema da <i>The Witcher - Gioco di Ruolo</i> (R. Talsorian Games), con parole nostre</p>" +
+      "<p>Foto Unsplash · gioco amatoriale e non ufficiale<br>ispirato alla saga di <i>The Witcher</i> di Andrzej Sapkowski</p></div>");
+    c.id = "um-cred";
+    var f = $(".footer"), ad = $("#ffAdStart, .container.skin_tbl_width");
+    var at = f || null;
+    if (at) at.parentNode.insertBefore(c, ad && ad.compareDocumentPosition(at) & 4 ? ad : at); else d.body.appendChild(c);
+  }
 
   /* ======================================================================
      AVVIO
      ====================================================================== */
-  function footer() {
-    var f = $(".footer");
-    var credit = el("div", "um-foot", emblem() + '<p><b>Lilac &amp; Gooseberries</b> · il Continente, ' + ANNO + "</p>" +
-      '<p class="um-foot-s">Gioco amatoriale e non ufficiale ispirato alla saga di <i>The Witcher</i> di Andrzej Sapkowski. Sistema: <i>The Witcher - Gioco di Ruolo</i> (R. Talsorian Games), riassunto con parole nostre. ' +
-      "Foto da Unsplash. Codice di Skylark.</p><button type=\"button\" class=\"um-theme\"></button>");
-    if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
-  }
   function start() {
     if (!d.body || H.classList.contains("um-locked")) return;
     H.classList.add("um-on");
     try { var an = $("#um-cfg [data-anno]"); if (an && +an.getAttribute("data-anno")) ANNO = +an.getAttribute("data-anno"); } catch (e) {}
     try { frame(); } catch (e) { if (W.console) console.warn("Lilac & Gooseberries: cornice", e); }
-    try { footer(); } catch (e) {}
     $$(".big_list > li[id^=f]").forEach(function (li) { var s = secOf(li.id.slice(1)); if (s && s.col) li.style.setProperty("--c", s.col); });
-    var run = [homePage, forumPage, topicPage];
+    var run = [homePage, forumPage, topicPage, profilePage, pageBand, membersPage, topMenus, partners, credits];
     if (/[?&]act=Post/i.test(location.search) && isGame(param("f"))) run.push(function () { ventaglio(null); });
     run.forEach(function (fn) { try { fn(); } catch (e) { if (W.console) console.warn("Lilac & Gooseberries", e); } });
     theme();
